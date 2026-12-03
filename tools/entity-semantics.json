@@ -1,0 +1,925 @@
+{
+  "source/crack_library/source/Entity.cpp::CEntity::CEntity": {
+    "purpose": "Initialize entity options, crack-orientation defaults, gap/tier settings and growth limits; mesh and cohesive objects are populated by later calls.",
+    "arguments": {}
+  },
+  "source/crack_library/source/Entity.cpp::CEntity::~CEntity": {
+    "purpose": "Destroy the entity by calling deleteEntity to release its owned mesh, adjacency and cohesive records.",
+    "arguments": {}
+  },
+  "source/crack_library/source/Entity.cpp::CEntity::deleteEntity": {
+    "purpose": "Delete owned node/element objects and their adjacency entries, clear their pointer lists, and release cohesive records.",
+    "arguments": {}
+  },
+  "source/crack_library/source/Entity.cpp::CEntity::deleteCohesive": {
+    "purpose": "Delete every cohesive-connection record and its element-index entries, then clear the cohesive list.",
+    "arguments": {}
+  },
+  "source/crack_library/source/Entity.cpp::CEntity::crossProduct": {
+    "purpose": "Calculate the three-component cross product v1 cross v2 and write v3.",
+    "arguments": {
+      "v1": "Three-component first input vector.",
+      "v2": "Three-component second input vector.",
+      "v3": "Three-component output cross-product vector."
+    }
+  },
+  "source/crack_library/source/Entity.cpp::CEntity::normalize": {
+    "purpose": "Normalize the supplied three-component vector in place when its magnitude is nonzero; leave a zero vector unchanged.",
+    "arguments": {
+      "v": "Three-component vector normalized in place."
+    }
+  },
+  "source/crack_library/source/Entity.cpp::CEntity::AddNocCoor": {
+    "purpose": "Append a node with position and first material vector, form its transverse auxiliary vector from nv1 cross nv2, and initialize crack sign/distance/zone/damage flags.",
+    "arguments": {
+      "p": "Three-component input position; in signDT this is a point on the crack plane.",
+      "nv1": "Three-component first material/fiber direction vector.",
+      "nv2": "Three-component second supplied direction; its cross product with nv1 defines the stored auxiliary orientation."
+    }
+  },
+  "source/crack_library/source/Entity.cpp::CEntity::AddHexElement": {
+    "purpose": "Append a hexahedral connectivity record and initialize crack/damage/tier state. The overload with direction vectors also stores the first material vector and their cross product.",
+    "arguments": {
+      "noc": "Zero-based element corner-node indices used by the C++ entity; outer Fortran wrappers convert one-based connectivity.",
+      "nv1": "Three-component first material/fiber direction vector.",
+      "nv2": "Three-component second supplied direction; its cross product with nv1 defines the stored auxiliary orientation."
+    }
+  },
+  "source/crack_library/source/Entity.cpp::CEntity::AddNeighbor": {
+    "purpose": "Populate node-to-element incidence and per-element neighbor lists by shared-node traversal, excluding self entries and duplicates.",
+    "arguments": {}
+  },
+  "source/crack_library/source/Entity.cpp::CEntity::IsNeighbor": {
+    "purpose": "Return whether element b is eligible to be appended to element a's neighbor list: false for self or an already listed neighbor, true otherwise. It does not independently test geometric adjacency.",
+    "arguments": {
+      "a": "Zero-based first element index.",
+      "b": "Zero-based second element index."
+    }
+  },
+  "source/crack_library/source/Entity.cpp::CEntity::InitCohesive": {
+    "purpose": "Initialize a candidate crack through element na and spatial point u, establishing nodal plane signs/distances and a cohesive record when element eligibility checks pass.",
+    "arguments": {
+      "na": "Zero-based element index in the entity mesh list.",
+      "u": "Three-component spatial crack-initiation point in model length units."
+    }
+  },
+  "source/crack_library/source/Entity.cpp::CEntity::AddCohesive": {
+    "purpose": "Operate on the cohesive list. The no-argument overload propagates the newest seed, updates zones/tiers/distances and returns its resulting list size or failure; the indexed overload appends one element entry using current nodal signs/distances and supplied tier.",
+    "arguments": {
+      "nc": "Zero-based cohesive/crack record index in Cohesive_list.",
+      "na": "Zero-based element index in the entity mesh list.",
+      "tier": "Crack-buffer tier associated with the element/entry."
+    }
+  },
+  "source/crack_library/source/Entity.cpp::CEntity::AddCohesiveElement": {
+    "purpose": "Traverse a crack's cohesive element list and append eligible neighboring elements, updating signed-distance state and applying insertion/growth, tier and damage restrictions; opt selects insertion versus existing-crack growth.",
+    "arguments": {
+      "nc": "Zero-based cohesive/crack record index in Cohesive_list.",
+      "opt": "Mode flag: zero inserts a new crack, one grows an existing crack in this implementation."
+    }
+  },
+  "source/crack_library/source/Entity.cpp::CEntity::signDT": {
+    "purpose": "For unsigned element nodes compute absolute distance to the plane through p with normal norm and assign the side sign; preserve already signed nodes. Near-zero distance uses a fixed side convention.",
+    "arguments": {
+      "Xp": "Element corner coordinates; three real components per corner.",
+      "p": "Three-component input position; in signDT this is a point on the crack plane.",
+      "norm": "Three-component crack normal, input or output according to the routine body.",
+      "sign": "Element-corner side-sign array; zero denotes a node whose side is not yet assigned.",
+      "dt": "Nodal distance array updated by plane-distance evaluation; length is the element corner count."
+    }
+  },
+  "source/crack_library/source/Entity.cpp::CEntity::Reset": {
+    "purpose": "Undo new element/nodal state associated with the selected cohesive record, delete that record's entries and remove the record from the list.",
+    "arguments": {
+      "nc": "Zero-based cohesive/crack record index in Cohesive_list."
+    }
+  },
+  "source/crack_library/source/Entity.cpp::CEntity::IsCohesive": {
+    "purpose": "Return true when an element edge has opposite endpoint plane signs, indicating that the current signed plane cuts the element.",
+    "arguments": {
+      "na": "Zero-based element index in the entity mesh list."
+    }
+  },
+  "source/crack_library/source/Entity.cpp::CEntity::SetCohesive": {
+    "purpose": "Propagate a crack plane into the indexed element using an existing crossed edge, local/parent normal orientation and interpolated intersection point; update nodal signs and distances.",
+    "arguments": {
+      "c": "Cohesive element-entry pointer containing element index, parent, normal, tier and signed-distance data."
+    }
+  },
+  "source/crack_library/source/Entity.cpp::CEntity::IsApplied": {
+    "purpose": "Return true when element na already appears in cohesive record nc, preventing duplicate entries.",
+    "arguments": {
+      "nc": "Zero-based cohesive/crack record index in Cohesive_list.",
+      "na": "Zero-based element index in the entity mesh list."
+    }
+  },
+  "source/crack_library/source/Entity.cpp::CEntity::zoneExtending": {
+    "purpose": "Append neighboring elements to a selected crack's buffer/zone list, with supplied zone and tier, starting from entry ibeg and skipping already marked elements.",
+    "arguments": {
+      "nc": "Zero-based cohesive/crack record index in Cohesive_list.",
+      "ibeg": "Starting entry offset within the selected cohesive record.",
+      "zone": "Zone label assigned to appended neighbor entries.",
+      "it": "Target neighbor tier/extension limit used by this pass."
+    }
+  },
+  "source/crack_library/source/Entity.cpp::CEntity::getNormal": {
+    "purpose": "Collect the element node coordinates and determine its crack normal from the chosen orientation mode: averaged nodal/element material vectors, fixed global normal, or evolving stored normal.",
+    "arguments": {
+      "na": "Zero-based element index in the entity mesh list.",
+      "norm": "Three-component crack normal, input or output according to the routine body.",
+      "Xp": "Element corner coordinates; three real components per corner."
+    }
+  },
+  "source/crack_library/source/Entity.cpp::CEntity::adjustAngle": {
+    "purpose": "Build an orthogonal direction basis around nz and rotate nx within that perpendicular plane through angle a in radians, normalizing the result.",
+    "arguments": {
+      "a": "Rotation angle in radians.",
+      "nz": "Three-component axis/material vector defining the rotation plane.",
+      "nx": "Three-component direction rotated/updated by adjustAngle."
+    }
+  },
+  "source/crack_library/source/Entity.cpp::CEntity::GrowCohesiveI": {
+    "purpose": "Run the multi-crack growth workflow that permits turning/merging, rebuilding distance, damage-zone, partition and nodal-zone information after propagation.",
+    "arguments": {}
+  },
+  "source/crack_library/source/Entity.cpp::CEntity::preDt": {
+    "purpose": "Reset temporary nodal signs/zones/distances and element zone markers, then restore the selected crack's stored normal/distance data for a fresh propagation pass.",
+    "arguments": {
+      "nc": "Zero-based cohesive/crack record index in Cohesive_list."
+    }
+  },
+  "source/crack_library/source/Entity.cpp::CEntity::preCV": {
+    "purpose": "Copy crack-normal vectors stored in cohesive entries back into the corresponding element records.",
+    "arguments": {}
+  },
+  "source/crack_library/source/Entity.cpp::CEntity::preDamage": {
+    "purpose": "Reset temporary nodal crack data and rebuild element marks from damage-zone membership, clearing zone labels outside the retained damage zone.",
+    "arguments": {}
+  },
+  "source/crack_library/source/Entity.cpp::CEntity::SetTierLevel": {
+    "purpose": "Transfer the minimum applicable cohesive-entry tier onto each element. The no-argument overload visits all crack records; the integer overload visits records through index n.",
+    "arguments": {
+      "n": "Inclusive zero-based final cohesive-record index to inspect."
+    }
+  },
+  "source/crack_library/source/Entity.cpp::CEntity::SetDtValue": {
+    "purpose": "Rebuild element marks and node-twin flags, then transfer stored cohesive signed-distance information to shared node records.",
+    "arguments": {}
+  },
+  "source/crack_library/source/Entity.cpp::CEntity::mySetCV": {
+    "purpose": "Update element crack-normal vectors at requested tier n using neighboring normals, while clearing remote normals beyond the gap region and preserving the protected damage zone.",
+    "arguments": {
+      "n": "Element buffer tier whose normal vectors are updated."
+    }
+  },
+  "source/crack_library/source/Entity.cpp::CEntity::updateCV": {
+    "purpose": "Copy current element crack-normal vectors into their corresponding cohesive-list entries.",
+    "arguments": {}
+  },
+  "source/crack_library/source/Entity.cpp::CEntity::coreCohesive": {
+    "purpose": "Remove and delete every nonzero-tier entry from cohesive record nc, retaining only its tier-zero core.",
+    "arguments": {
+      "nc": "Zero-based cohesive/crack record index in Cohesive_list."
+    }
+  },
+  "source/crack_library/source/Entity.cpp::CEntity::SetDamageZone": {
+    "purpose": "Construct the selected crack's surrounding damage/buffer zones by neighbor extension over nGap tiers, with zone behavior controlled by nTier.",
+    "arguments": {
+      "nc": "Zero-based cohesive/crack record index in Cohesive_list."
+    }
+  },
+  "source/crack_library/source/Entity.cpp::CEntity::getNewNormal": {
+    "purpose": "Return an element's existing nonzero crack normal; otherwise average neighboring stored normals, normalize, and store the reconstructed normal on the element.",
+    "arguments": {
+      "na": "Zero-based element index in the entity mesh list.",
+      "norm": "Three-component crack normal, input or output according to the routine body."
+    }
+  },
+  "source/crack_library/source/Entity.cpp::CEntity::ExtendSegment": {
+    "purpose": "Restore current crack-entry signs/distances to nodes and extend its signed segment information into neighboring buffer elements.",
+    "arguments": {
+      "nc": "Zero-based cohesive/crack record index in Cohesive_list."
+    }
+  },
+  "source/crack_library/source/Entity.cpp::CEntity::parTition": {
+    "purpose": "Reset element zone labels, reserve the base/damage region, and recursively label contiguous buffer-region components with distinct zone IDs.",
+    "arguments": {}
+  },
+  "source/crack_library/source/Entity.cpp::CEntity::Segmentation": {
+    "purpose": "Recursively label eligible neighboring buffer elements with zone nz, subject to gap/tier limits and the IsContiguous connectivity test.",
+    "arguments": {
+      "na": "Zero-based element index in the entity mesh list.",
+      "nz": "Integer connected-component zone label assigned recursively."
+    }
+  },
+  "source/crack_library/source/Entity.cpp::CEntity::IsContiguous": {
+    "purpose": "Count shared corner nodes of two elements and return true when more than one node is shared. This tests shared-edge-or-more connectivity, despite an older face-connection comment.",
+    "arguments": {
+      "na": "Zero-based element index in the entity mesh list.",
+      "nb": "Zero-based neighboring/second element index."
+    }
+  },
+  "source/crack_library/source/Entity.cpp::CEntity::myFillMultiZone": {
+    "purpose": "Rebuild nodal zone labels from partitioned elements, fill zone labels along each crack, and adjust remote/merged zone assignments.",
+    "arguments": {}
+  },
+  "source/crack_library/source/Entity.cpp::CEntity::myFill": {
+    "purpose": "Repeatedly propagate an existing nodal zone across same-sign element edges within the supplied crack record until no further node label changes.",
+    "arguments": {
+      "a": "Pointer to the cohesive connection whose element-entry list is traversed."
+    }
+  },
+  "source/crack_library/source/Entity.cpp::CEntity::mergeZone": {
+    "purpose": "Merge nodal zone labels. The single-crack-index form finds compatible boundary-zone pairs within that crack and merges them repeatedly; the two-zone form replaces every node labeled zj with zi.",
+    "arguments": {
+      "nc": "Zero-based cohesive/crack record index in Cohesive_list."
+    }
+  },
+  "source/crack_library/source/Entity.cpp::CEntity::IsMerged": {
+    "purpose": "Detect distinct nonzero nodal zones joined by a same-sign exposed element edge; return the pair in mp and true when a merge is indicated.",
+    "arguments": {
+      "na": "Zero-based element index in the entity mesh list.",
+      "mp": "Output pair of nodal zone labels identified for merging.",
+      "sign": "Element-corner side-sign array; zero denotes a node whose side is not yet assigned."
+    }
+  },
+  "source/crack_library/source/Entity.cpp::CEntity::IsEdge": {
+    "purpose": "Return true when the node pair is not a shared edge of any neighboring element, identifying an exposed edge relative to the stored neighbor list.",
+    "arguments": {
+      "n1": "Zero-based first node index for the exposed-edge test.",
+      "n2": "Zero-based second node index for the exposed-edge test.",
+      "na": "Zero-based element index in the entity mesh list."
+    }
+  },
+  "source/crack_library/source/Entity.cpp::CEntity::mergezone": {
+    "purpose": "Merge nodal zone labels. The single-crack-index form finds compatible boundary-zone pairs within that crack and merges them repeatedly; the two-zone form replaces every node labeled zj with zi.",
+    "arguments": {
+      "zi": "Nodal zone label to retain.",
+      "zj": "Nodal zone label to replace by zi."
+    }
+  },
+  "source/crack_library/source/Entity.cpp::CEntity::RemoveIdleCrack": {
+    "purpose": "Delete cohesive records whose elements all satisfy IsRemovable, then rebuild affected crack geometry/zones; return the implementation's removal status, with -1 when no removal occurs.",
+    "arguments": {}
+  },
+  "source/crack_library/source/Entity.cpp::CEntity::IsRemovable": {
+    "purpose": "Return true when every element in the supplied crack record has damage no greater than the entity's dmax cutoff.",
+    "arguments": {
+      "a": "Pointer to the cohesive connection whose element-entry list is traversed."
+    }
+  },
+  "source/crack_library/source/Entity.cpp::CEntity::SetTrueDt": {
+    "purpose": "Recompute nodal crack distances for the first three element tiers and clamp remaining negative sentinel distances to zero. The indexed overload performs the plane/tip distance reconstruction for one element and tier.",
+    "arguments": {
+      "n": "Zero-based mesh-element index for the indexed distance-reconstruction overload.",
+      "tier": "Crack-buffer tier associated with the element/entry."
+    }
+  },
+  "source/crack_library/source/Entity.cpp::CEntity::IsSharedEdge": {
+    "purpose": "Check whether two node indices appear as an actual edge of the specified hexahedral element using its local edge table.",
+    "arguments": {
+      "id": "Zero-based first node index for edge membership testing.",
+      "jd": "Zero-based second node index for edge membership testing.",
+      "na": "Zero-based element index in the entity mesh list."
+    }
+  },
+  "source/crack_library/source/Entity.cpp::CEntity::ModifyZone0": {
+    "purpose": "Force the nodes of every zone-zero element back to nodal zone zero.",
+    "arguments": {}
+  },
+  "source/crack_library/source/Entity.cpp::CEntity::TempResetZone": {
+    "purpose": "Apply the temporary two-side zone convention by merging higher zone IDs into zones 1/2 based on the seed crack signs and assigning negative distance on zone 1.",
+    "arguments": {}
+  },
+  "source/crack_library/source/Entity.cpp::CEntity::getSignZone0": {
+    "purpose": "Read an element's node zone/distance values into local temporaries; the shown body has no state mutation or returned result.",
+    "arguments": {
+      "a": "Pointer to the mesh element whose nodal zone/distance values are read."
+    }
+  },
+  "source/crack_library/source/Entity.cpp::CEntity::InitDt": {
+    "purpose": "Reset all nodal and element crack-distance, side, twin, mark, tier, damage and normal fields to their initial sentinel/default state.",
+    "arguments": {}
+  },
+  "source/crack_library/source/Entity.cpp::CEntity::updateVector": {
+    "purpose": "When orientation mode oriCrack equals 2, refresh stored cohesive normals from current element normals; otherwise return without changes.",
+    "arguments": {}
+  },
+  "source/crack_library/source/Entity.cpp::CEntity::GrowCohesiveII": {
+    "purpose": "Run growth of multiple existing cracks without merging: update nearby damage, process each crack, rebuild tiers/zones/distances and return the largest growth increment or -1 for an empty crack list.",
+    "arguments": {}
+  },
+  "source/crack_library/source/Entity.cpp::CEntity::preMark": {
+    "purpose": "Prepare one crack for growth by preserving other cracks as protected marks, trimming/rebuilding their damage zones and initializing temporary nodal data.",
+    "arguments": {
+      "nc": "Zero-based cohesive/crack record index in Cohesive_list."
+    }
+  },
+  "source/crack_library/source/Entity.cpp::CEntity::dzoneCohesive": {
+    "purpose": "Delete cohesive entries whose corresponding element is outside damage zone 1, retaining only the protected zone subset.",
+    "arguments": {
+      "nc": "Zero-based cohesive/crack record index in Cohesive_list."
+    }
+  },
+  "source/crack_library/source/Entity.cpp::CEntity::growCohesive": {
+    "purpose": "Restore one crack's stored element/nodal geometry, invoke the existing-crack propagation pass, and return the increase in its cohesive entry count.",
+    "arguments": {
+      "nc": "Zero-based cohesive/crack record index in Cohesive_list."
+    }
+  },
+  "source/crack_library/source/Entity.cpp::CEntity::flipNorm": {
+    "purpose": "Align n to reference pn: reverse n when their dot product is negative, then replace n by pn when their remaining alignment is below 0.7071.",
+    "arguments": {
+      "pn": "Three-component reference normal for orientation alignment.",
+      "n": "Three-component normal changed in place to align with reference pn."
+    }
+  },
+  "source/crack_library/source/Entity.cpp::CEntity::updateMicDmg": {
+    "purpose": "Inspect nodes of tier-1/2 cohesive elements and set the element damage flag to 1 when any associated nodal damage exceeds 0.9.",
+    "arguments": {}
+  },
+  "source/crack_library_reduced_spacing/source/Entity.cpp::CEntity::CEntity": {
+    "purpose": "Initialize entity options, crack-orientation defaults, gap/tier settings and growth limits; mesh and cohesive objects are populated by later calls.",
+    "arguments": {}
+  },
+  "source/crack_library_reduced_spacing/source/Entity.cpp::CEntity::~CEntity": {
+    "purpose": "Destroy the entity by calling deleteEntity to release its owned mesh, adjacency and cohesive records.",
+    "arguments": {}
+  },
+  "source/crack_library_reduced_spacing/source/Entity.cpp::CEntity::AddNocCoor": {
+    "purpose": "Append a node with position and first material vector, form its transverse auxiliary vector from nv1 cross nv2, and initialize crack sign/distance/zone/damage flags.",
+    "arguments": {
+      "p": "Three-component input position; in signDT this is a point on the crack plane.",
+      "nv1": "Three-component first material/fiber direction vector.",
+      "nv2": "Three-component second supplied direction; its cross product with nv1 defines the stored auxiliary orientation."
+    }
+  },
+  "source/crack_library_reduced_spacing/source/Entity.cpp::CEntity::AddHexElement": {
+    "purpose": "Append a hexahedral connectivity record and initialize crack/damage/tier state. The overload with direction vectors also stores the first material vector and their cross product.",
+    "arguments": {
+      "noc": "Zero-based element corner-node indices used by the C++ entity; outer Fortran wrappers convert one-based connectivity.",
+      "nv1": "Three-component first material/fiber direction vector.",
+      "nv2": "Three-component second supplied direction; its cross product with nv1 defines the stored auxiliary orientation."
+    }
+  },
+  "source/crack_library_reduced_spacing/source/Entity.cpp::CEntity::AddTetElement": {
+    "purpose": "Append a tetrahedral record with corner and midside connectivity and initial crack/damage/tier state; the orientation overload additionally stores material vectors.",
+    "arguments": {
+      "noc": "Zero-based element corner-node indices used by the C++ entity; outer Fortran wrappers convert one-based connectivity.",
+      "moc": "Zero-based midside-node indices for the quadratic tetrahedral connectivity.",
+      "nv1": "Three-component first material/fiber direction vector.",
+      "nv2": "Three-component second supplied direction; its cross product with nv1 defines the stored auxiliary orientation."
+    }
+  },
+  "source/crack_library_reduced_spacing/source/Entity.cpp::CEntity::deleteEntity": {
+    "purpose": "Delete owned node/element objects and their adjacency entries, clear their pointer lists, and release cohesive records.",
+    "arguments": {}
+  },
+  "source/crack_library_reduced_spacing/source/Entity.cpp::CEntity::AddNeighbor": {
+    "purpose": "Populate node-to-element incidence and per-element neighbor lists by shared-node traversal, excluding self entries and duplicates.",
+    "arguments": {}
+  },
+  "source/crack_library_reduced_spacing/source/Entity.cpp::CEntity::IsNeighbor": {
+    "purpose": "Return whether element b is eligible to be appended to element a's neighbor list: false for self or an already listed neighbor, true otherwise. It does not independently test geometric adjacency.",
+    "arguments": {
+      "a": "Zero-based first element index.",
+      "b": "Zero-based second element index."
+    }
+  },
+  "source/crack_library_reduced_spacing/source/Entity.cpp::CEntity::crossProduct": {
+    "purpose": "Calculate the three-component cross product v1 cross v2 and write v3.",
+    "arguments": {
+      "v1": "Three-component first input vector.",
+      "v2": "Three-component second input vector.",
+      "v3": "Three-component output cross-product vector."
+    }
+  },
+  "source/crack_library_tet/source/EntityTet.cpp::CEntity::CEntity": {
+    "purpose": "Initialize entity options, crack-orientation defaults, gap/tier settings and growth limits; mesh and cohesive objects are populated by later calls.",
+    "arguments": {}
+  },
+  "source/crack_library_tet/source/EntityTet.cpp::CEntity::~CEntity": {
+    "purpose": "Destroy the entity by calling deleteEntity to release its owned mesh, adjacency and cohesive records.",
+    "arguments": {}
+  },
+  "source/crack_library_tet/source/EntityTet.cpp::CEntity::deleteEntity": {
+    "purpose": "Delete owned node/element objects and their adjacency entries, clear their pointer lists, and release cohesive records.",
+    "arguments": {}
+  },
+  "source/crack_library_tet/source/EntityTet.cpp::CEntity::deleteCohesive": {
+    "purpose": "Delete every cohesive-connection record and its element-index entries, then clear the cohesive list.",
+    "arguments": {}
+  },
+  "source/crack_library_tet/source/EntityTet.cpp::CEntity::crossProduct": {
+    "purpose": "Calculate the three-component cross product v1 cross v2 and write v3.",
+    "arguments": {
+      "v1": "Three-component first input vector.",
+      "v2": "Three-component second input vector.",
+      "v3": "Three-component output cross-product vector."
+    }
+  },
+  "source/crack_library_tet/source/EntityTet.cpp::CEntity::normalize": {
+    "purpose": "Normalize the supplied three-component vector in place when its magnitude is nonzero; leave a zero vector unchanged.",
+    "arguments": {
+      "v": "Three-component vector normalized in place."
+    }
+  },
+  "source/crack_library_tet/source/EntityTet.cpp::CEntity::AddNocCoor": {
+    "purpose": "Append a node with position and first material vector, form its transverse auxiliary vector from nv1 cross nv2, and initialize crack sign/distance/zone/damage flags.",
+    "arguments": {
+      "p": "Three-component input position; in signDT this is a point on the crack plane.",
+      "nv1": "Three-component first material/fiber direction vector.",
+      "nv2": "Three-component second supplied direction; its cross product with nv1 defines the stored auxiliary orientation."
+    }
+  },
+  "source/crack_library_tet/source/EntityTet.cpp::CEntity::AddTetElement": {
+    "purpose": "Append a tetrahedral record with corner and midside connectivity and initial crack/damage/tier state; the orientation overload additionally stores material vectors.",
+    "arguments": {
+      "noc": "Zero-based element corner-node indices used by the C++ entity; outer Fortran wrappers convert one-based connectivity.",
+      "moc": "Zero-based midside-node indices for the quadratic tetrahedral connectivity.",
+      "nv1": "Three-component first material/fiber direction vector.",
+      "nv2": "Three-component second supplied direction; its cross product with nv1 defines the stored auxiliary orientation."
+    }
+  },
+  "source/crack_library_tet/source/EntityTet.cpp::CEntity::AddNeighbor": {
+    "purpose": "Populate node-to-element incidence and per-element neighbor lists by shared-node traversal, excluding self entries and duplicates.",
+    "arguments": {}
+  },
+  "source/crack_library_tet/source/EntityTet.cpp::CEntity::IsNeighbor": {
+    "purpose": "Return whether element b is eligible to be appended to element a's neighbor list: false for self or an already listed neighbor, true otherwise. It does not independently test geometric adjacency.",
+    "arguments": {
+      "a": "Zero-based first element index.",
+      "b": "Zero-based second element index."
+    }
+  },
+  "source/crack_library_tet/source/EntityTet.cpp::CEntity::InitCohesive": {
+    "purpose": "Forward tetrahedral crack-candidate initialization to InitCohesiveT(na,u) and return its Boolean status.",
+    "arguments": {
+      "na": "Zero-based element index in the entity mesh list.",
+      "u": "Three-component spatial crack-initiation point in model length units."
+    }
+  },
+  "source/crack_library_tet/source/EntityTet.cpp::CEntity::InitCohesiveT": {
+    "purpose": "Initialize a tetrahedral crack candidate through element na and point u, populate its corner-node signs/distances and append the seed cohesive record after eligibility checks.",
+    "arguments": {
+      "na": "Zero-based element index in the entity mesh list.",
+      "u": "Three-component spatial crack-initiation point in model length units."
+    }
+  },
+  "source/crack_library_tet/source/EntityTet.cpp::CEntity::AddCohesive": {
+    "purpose": "Operate on the cohesive list. The no-argument overload propagates the newest seed, updates zones/tiers/distances and returns its resulting list size or failure; the indexed overload appends one element entry using current nodal signs/distances and supplied tier.",
+    "arguments": {
+      "nc": "Zero-based cohesive/crack record index in Cohesive_list.",
+      "na": "Zero-based element index in the entity mesh list.",
+      "tier": "Crack-buffer tier associated with the element/entry."
+    }
+  },
+  "source/crack_library_tet/source/EntityTet.cpp::CEntity::AddCohesiveElement": {
+    "purpose": "Traverse a crack's cohesive element list and append eligible neighboring elements, updating signed-distance state and applying insertion/growth, tier and damage restrictions; opt selects insertion versus existing-crack growth.",
+    "arguments": {
+      "nc": "Zero-based cohesive/crack record index in Cohesive_list.",
+      "opt": "Mode flag: zero inserts a new crack, one grows an existing crack in this implementation."
+    }
+  },
+  "source/crack_library_tet/source/EntityTet.cpp::CEntity::signDT": {
+    "purpose": "For unsigned element nodes compute absolute distance to the plane through p with normal norm and assign the side sign; preserve already signed nodes. Near-zero distance uses a fixed side convention.",
+    "arguments": {
+      "Xp": "Element corner coordinates; three real components per corner.",
+      "p": "Three-component input position; in signDT this is a point on the crack plane.",
+      "norm": "Three-component crack normal, input or output according to the routine body.",
+      "sign": "Element-corner side-sign array; zero denotes a node whose side is not yet assigned.",
+      "dt": "Nodal distance array updated by plane-distance evaluation; length is the element corner count."
+    }
+  },
+  "source/crack_library_tet/source/EntityTet.cpp::CEntity::Reset": {
+    "purpose": "Undo new element/nodal state associated with the selected cohesive record, delete that record's entries and remove the record from the list.",
+    "arguments": {
+      "nc": "Zero-based cohesive/crack record index in Cohesive_list."
+    }
+  },
+  "source/crack_library_tet/source/EntityTet.cpp::CEntity::IsCohesive": {
+    "purpose": "Return true when an element edge has opposite endpoint plane signs, indicating that the current signed plane cuts the element.",
+    "arguments": {
+      "na": "Zero-based element index in the entity mesh list."
+    }
+  },
+  "source/crack_library_tet/source/EntityTet.cpp::CEntity::SetCohesiveT": {
+    "purpose": "Propagate the crack plane through a tetrahedral entry using the tetrahedral edge table, current/parent normals and edge interpolation; update local signs and distances.",
+    "arguments": {
+      "c": "Cohesive element-entry pointer containing element index, parent, normal, tier and signed-distance data."
+    }
+  },
+  "source/crack_library_tet/source/EntityTet.cpp::CEntity::IsApplied": {
+    "purpose": "Return true when element na already appears in cohesive record nc, preventing duplicate entries.",
+    "arguments": {
+      "nc": "Zero-based cohesive/crack record index in Cohesive_list.",
+      "na": "Zero-based element index in the entity mesh list."
+    }
+  },
+  "source/crack_library_tet/source/EntityTet.cpp::CEntity::zoneExtendingT": {
+    "purpose": "Extend the selected crack's buffer/zone list through tetrahedral neighbors, assigning the requested zone/tier and orienting new normals consistently with the parent.",
+    "arguments": {
+      "nc": "Zero-based cohesive/crack record index in Cohesive_list.",
+      "ibeg": "Starting entry offset within the selected cohesive record.",
+      "zone": "Zone label assigned to appended neighbor entries.",
+      "it": "Target neighbor tier/extension limit used by this pass."
+    }
+  },
+  "source/crack_library_tet/source/EntityTet.cpp::CEntity::getNormal": {
+    "purpose": "Collect the element node coordinates and determine its crack normal from the chosen orientation mode: averaged nodal/element material vectors, fixed global normal, or evolving stored normal.",
+    "arguments": {
+      "na": "Zero-based element index in the entity mesh list.",
+      "norm": "Three-component crack normal, input or output according to the routine body.",
+      "Xp": "Element corner coordinates; three real components per corner."
+    }
+  },
+  "source/crack_library_tet/source/EntityTet.cpp::CEntity::adjustAngle": {
+    "purpose": "Build an orthogonal direction basis around nz and rotate nx within that perpendicular plane through angle a in radians, normalizing the result.",
+    "arguments": {
+      "a": "Rotation angle in radians.",
+      "nz": "Three-component axis/material vector defining the rotation plane.",
+      "nx": "Three-component direction rotated/updated by adjustAngle."
+    }
+  },
+  "source/crack_library_tet/source/EntityTet.cpp::CEntity::GrowCohesiveI": {
+    "purpose": "Run the multi-crack growth workflow that permits turning/merging, rebuilding distance, damage-zone, partition and nodal-zone information after propagation.",
+    "arguments": {}
+  },
+  "source/crack_library_tet/source/EntityTet.cpp::CEntity::preDt": {
+    "purpose": "Reset temporary nodal signs/zones/distances and element zone markers, then restore the selected crack's stored normal/distance data for a fresh propagation pass.",
+    "arguments": {
+      "nc": "Zero-based cohesive/crack record index in Cohesive_list."
+    }
+  },
+  "source/crack_library_tet/source/EntityTet.cpp::CEntity::preCV": {
+    "purpose": "Copy crack-normal vectors stored in cohesive entries back into the corresponding element records.",
+    "arguments": {}
+  },
+  "source/crack_library_tet/source/EntityTet.cpp::CEntity::preDamage": {
+    "purpose": "Reset temporary nodal crack data and rebuild element marks from damage-zone membership, clearing zone labels outside the retained damage zone.",
+    "arguments": {}
+  },
+  "source/crack_library_tet/source/EntityTet.cpp::CEntity::SetTierLevel": {
+    "purpose": "Transfer the minimum applicable cohesive-entry tier onto each element. The no-argument overload visits all crack records; the integer overload visits records through index n.",
+    "arguments": {
+      "n": "Inclusive zero-based final cohesive-record index to inspect."
+    }
+  },
+  "source/crack_library_tet/source/EntityTet.cpp::CEntity::SetDtValue": {
+    "purpose": "Rebuild element marks and node-twin flags, then transfer stored cohesive signed-distance information to shared node records.",
+    "arguments": {}
+  },
+  "source/crack_library_tet/source/EntityTet.cpp::CEntity::mySetCV": {
+    "purpose": "Update element crack-normal vectors at requested tier n using neighboring normals, while clearing remote normals beyond the gap region and preserving the protected damage zone.",
+    "arguments": {
+      "n": "Element buffer tier whose normal vectors are updated."
+    }
+  },
+  "source/crack_library_tet/source/EntityTet.cpp::CEntity::updateCV": {
+    "purpose": "Copy current element crack-normal vectors into their corresponding cohesive-list entries.",
+    "arguments": {}
+  },
+  "source/crack_library_tet/source/EntityTet.cpp::CEntity::coreCohesive": {
+    "purpose": "Remove and delete every nonzero-tier entry from cohesive record nc, retaining only its tier-zero core.",
+    "arguments": {
+      "nc": "Zero-based cohesive/crack record index in Cohesive_list."
+    }
+  },
+  "source/crack_library_tet/source/EntityTet.cpp::CEntity::SetDamageZone": {
+    "purpose": "Construct the selected crack's surrounding damage/buffer zones by neighbor extension over nGap tiers, with zone behavior controlled by nTier.",
+    "arguments": {
+      "nc": "Zero-based cohesive/crack record index in Cohesive_list."
+    }
+  },
+  "source/crack_library_tet/source/EntityTet.cpp::CEntity::getNewNormal": {
+    "purpose": "Return an element's existing nonzero crack normal; otherwise average neighboring stored normals, normalize, and store the reconstructed normal on the element.",
+    "arguments": {
+      "na": "Zero-based element index in the entity mesh list.",
+      "norm": "Three-component crack normal, input or output according to the routine body."
+    }
+  },
+  "source/crack_library_tet/source/EntityTet.cpp::CEntity::ExtendSegment": {
+    "purpose": "Restore current crack-entry signs/distances to nodes and extend its signed segment information into neighboring buffer elements.",
+    "arguments": {
+      "nc": "Zero-based cohesive/crack record index in Cohesive_list."
+    }
+  },
+  "source/crack_library_tet/source/EntityTet.cpp::CEntity::parTition": {
+    "purpose": "Reset element zone labels, reserve the base/damage region, and recursively label contiguous buffer-region components with distinct zone IDs.",
+    "arguments": {}
+  },
+  "source/crack_library_tet/source/EntityTet.cpp::CEntity::Segmentation": {
+    "purpose": "Recursively label eligible neighboring buffer elements with zone nz, subject to gap/tier limits and the IsContiguous connectivity test.",
+    "arguments": {
+      "na": "Zero-based element index in the entity mesh list.",
+      "nz": "Integer connected-component zone label assigned recursively."
+    }
+  },
+  "source/crack_library_tet/source/EntityTet.cpp::CEntity::IsContiguous": {
+    "purpose": "Count shared corner nodes of two elements and return true when more than one node is shared. This tests shared-edge-or-more connectivity, despite an older face-connection comment.",
+    "arguments": {
+      "na": "Zero-based element index in the entity mesh list.",
+      "nb": "Zero-based neighboring/second element index."
+    }
+  },
+  "source/crack_library_tet/source/EntityTet.cpp::CEntity::myFillMultiZone": {
+    "purpose": "Rebuild nodal zone labels from partitioned elements, fill zone labels along each crack, and adjust remote/merged zone assignments.",
+    "arguments": {}
+  },
+  "source/crack_library_tet/source/EntityTet.cpp::CEntity::myFillT": {
+    "purpose": "Repeatedly propagate nodal zones across same-sign tetrahedral edges in the supplied crack record until the zone fill reaches a fixed point.",
+    "arguments": {
+      "a": "Pointer to the cohesive connection whose element-entry list is traversed."
+    }
+  },
+  "source/crack_library_tet/source/EntityTet.cpp::CEntity::mergeZoneT": {
+    "purpose": "Repeatedly find compatible same-side nodal-zone pairs on tetrahedral boundary edges and merge the detected labels for crack record nc.",
+    "arguments": {
+      "nc": "Zero-based cohesive/crack record index in Cohesive_list."
+    }
+  },
+  "source/crack_library_tet/source/EntityTet.cpp::CEntity::IsMergedT": {
+    "purpose": "Detect a compatible zone pair on a same-sign exposed tetrahedral edge and return the two zone labels in mp.",
+    "arguments": {
+      "na": "Zero-based element index in the entity mesh list.",
+      "mp": "Output pair of nodal zone labels identified for merging.",
+      "sign": "Element-corner side-sign array; zero denotes a node whose side is not yet assigned."
+    }
+  },
+  "source/crack_library_tet/source/EntityTet.cpp::CEntity::IsEdgeT": {
+    "purpose": "Return true when the supplied node pair is not an edge in any neighboring tetrahedron.",
+    "arguments": {
+      "n1": "Zero-based first node index for the exposed-edge test.",
+      "n2": "Zero-based second node index for the exposed-edge test.",
+      "na": "Zero-based element index in the entity mesh list."
+    }
+  },
+  "source/crack_library_tet/source/EntityTet.cpp::CEntity::mergezone": {
+    "purpose": "Merge nodal zone labels. The single-crack-index form finds compatible boundary-zone pairs within that crack and merges them repeatedly; the two-zone form replaces every node labeled zj with zi.",
+    "arguments": {
+      "zi": "Nodal zone label to retain.",
+      "zj": "Nodal zone label to replace by zi."
+    }
+  },
+  "source/crack_library_tet/source/EntityTet.cpp::CEntity::RemoveIdleCrack": {
+    "purpose": "Delete cohesive records whose elements all satisfy IsRemovable, then rebuild affected crack geometry/zones; return the implementation's removal status, with -1 when no removal occurs.",
+    "arguments": {}
+  },
+  "source/crack_library_tet/source/EntityTet.cpp::CEntity::IsRemovable": {
+    "purpose": "Return true when every element in the supplied crack record has damage no greater than the entity's dmax cutoff.",
+    "arguments": {
+      "a": "Pointer to the cohesive connection whose element-entry list is traversed."
+    }
+  },
+  "source/crack_library_tet/source/EntityTet.cpp::CEntity::SetTrueDt": {
+    "purpose": "Recompute nodal crack distances for the first three element tiers and clamp remaining negative sentinel distances to zero. The indexed overload performs the plane/tip distance reconstruction for one element and tier.",
+    "arguments": {}
+  },
+  "source/crack_library_tet/source/EntityTet.cpp::CEntity::SetTrueDtT": {
+    "purpose": "Reconstruct tetrahedral nodal distances from a crossed-edge intersection and stored normal, with special handling of tip/zone configuration and midside data.",
+    "arguments": {
+      "n": "Zero-based tetrahedral element index for distance reconstruction.",
+      "tier": "Crack-buffer tier associated with the element/entry."
+    }
+  },
+  "source/crack_library_tet/source/EntityTet.cpp::CEntity::IsSharedEdgeT": {
+    "purpose": "Check whether two node indices form an edge of the specified tetrahedron using edgeListT.",
+    "arguments": {
+      "id": "Zero-based first node index for edge membership testing.",
+      "jd": "Zero-based second node index for edge membership testing.",
+      "na": "Zero-based element index in the entity mesh list."
+    }
+  },
+  "source/crack_library_tet/source/EntityTet.cpp::CEntity::ModifyZone0": {
+    "purpose": "Force the nodes of every zone-zero element back to nodal zone zero.",
+    "arguments": {}
+  },
+  "source/crack_library_tet/source/EntityTet.cpp::CEntity::TempResetZone": {
+    "purpose": "Apply the temporary two-side zone convention by merging higher zone IDs into zones 1/2 based on the seed crack signs and assigning negative distance on zone 1.",
+    "arguments": {}
+  },
+  "source/crack_library_tet/source/EntityTet.cpp::CEntity::getSignZone0": {
+    "purpose": "Read an element's node zone/distance values into local temporaries; the shown body has no state mutation or returned result.",
+    "arguments": {
+      "a": "Pointer to the mesh element whose nodal zone/distance values are read."
+    }
+  },
+  "source/crack_library_tet/source/EntityTet.cpp::CEntity::InitDt": {
+    "purpose": "Reset all nodal and element crack-distance, side, twin, mark, tier, damage and normal fields to their initial sentinel/default state.",
+    "arguments": {}
+  },
+  "source/crack_library_tet/source/EntityTet.cpp::CEntity::updateVector": {
+    "purpose": "When orientation mode oriCrack equals 2, refresh stored cohesive normals from current element normals; otherwise return without changes.",
+    "arguments": {}
+  },
+  "source/crack_library_tet/source/EntityTet.cpp::CEntity::GrowCohesiveII": {
+    "purpose": "Run growth of multiple existing cracks without merging: update nearby damage, process each crack, rebuild tiers/zones/distances and return the largest growth increment or -1 for an empty crack list.",
+    "arguments": {}
+  },
+  "source/crack_library_tet/source/EntityTet.cpp::CEntity::preMark": {
+    "purpose": "Prepare one crack for growth by preserving other cracks as protected marks, trimming/rebuilding their damage zones and initializing temporary nodal data.",
+    "arguments": {
+      "nc": "Zero-based cohesive/crack record index in Cohesive_list."
+    }
+  },
+  "source/crack_library_tet/source/EntityTet.cpp::CEntity::dzoneCohesive": {
+    "purpose": "Delete cohesive entries whose corresponding element is outside damage zone 1, retaining only the protected zone subset.",
+    "arguments": {
+      "nc": "Zero-based cohesive/crack record index in Cohesive_list."
+    }
+  },
+  "source/crack_library_tet/source/EntityTet.cpp::CEntity::growCohesive": {
+    "purpose": "Restore one crack's stored element/nodal geometry, invoke the existing-crack propagation pass, and return the increase in its cohesive entry count.",
+    "arguments": {
+      "nc": "Zero-based cohesive/crack record index in Cohesive_list."
+    }
+  },
+  "source/crack_library_tet/source/EntityTet.cpp::CEntity::flipNorm": {
+    "purpose": "Align n to reference pn: reverse n when their dot product is negative, then replace n by pn when their remaining alignment is below 0.7071.",
+    "arguments": {
+      "pn": "Three-component reference normal for orientation alignment.",
+      "n": "Three-component normal changed in place to align with reference pn."
+    }
+  },
+  "source/crack_library_tet/source/EntityTet.cpp::CEntity::updateMicDmg": {
+    "purpose": "Inspect nodes of tier-1/2 cohesive elements and set the element damage flag to 1 when any associated nodal damage exceeds 0.9.",
+    "arguments": {}
+  },
+  "source/libbsam/mod_fe_elem_c3d10.f90::c3d10_shl_lin_1": {
+    "purpose": "Evaluate the four corner-linear tetrahedral shape values and the coded natural-coordinate derivative table at one point; snap near-zero shape values to zero. The derivative assignments for xi/eta/zeta corner functions are negative in this local body, unlike c3d4; do not assume the table is mathematically corrected.",
+    "arguments": {
+      "xi_1": "Three dimensionless natural coordinates xi,eta,zeta.",
+      "shp_lin": "Output four shape values (1-xi-eta-zeta,xi,eta,zeta).",
+      "shl_lin": "Output 3-by-4 coded natural derivatives, indexed coordinate then corner."
+    }
+  },
+  "source/libbsam/mod_fe_elem_c3d10.f90::c3d10_CFV_damage": {
+    "purpose": "Apply CFV-threshold-controlled integration-point damage settings and update each fiber history by its maximum with current damage. Stop if the selected CFV output record is not CFV-enabled.",
+    "arguments": {
+      "elem": "Working element whose dmg and fiber_histi arrays are changed.",
+      "output_id": "Output-record index supplying damage and fiber settings.",
+      "fe_cfv_out": "CFV output-record index supplying critical-volume thresholds; not a Boolean."
+    }
+  },
+  "source/libbsam/mod_fe_elem_c3d10.f90::determinant4x4Matrix": {
+    "purpose": "Evaluate the explicit scalar determinant expansion of a 4-by-4 matrix stored as 16 entries.",
+    "arguments": {
+      "a": "Real array of 16 matrix entries in the sequential layout used by the tetrahedral coordinate tests."
+    }
+  },
+  "source/libbsam/mod_fe_elem_c3d10.f90::c3d10_point_in_element": {
+    "purpose": "Classify a spatial point using determinants formed from the four corner vertices: -1 outside, 0 interior, 1-4 face cases, 5-10 edge cases, and 11-14 corner cases. Quadratic midside geometry is not included in this corner test.",
+    "arguments": {
+      "elem": "Tetrahedral element supplying the first four corner coordinates.",
+      "point": "Three-component spatial coordinate in model length units.",
+      "tolerance": "Absolute threshold for determinant magnitudes in this test; determinant scale follows coordinate cubed, rather than a dimensionless parametric tolerance."
+    }
+  },
+  "source/libbsam/mod_fe_elem_c3d10.f90::determinant3x3Matrix": {
+    "purpose": "Return the scalar triple-product determinant of the three supplied 3-vectors.",
+    "arguments": {
+      "a1": "Real three-component matrix vector; together a1,a2,a3 define the determinant.",
+      "a2": "Real three-component matrix vector; together a1,a2,a3 define the determinant.",
+      "a3": "Real three-component matrix vector; together a1,a2,a3 define the determinant."
+    }
+  },
+  "source/libbsam/mod_fe_elem_c3d10.f90::areaTriangle": {
+    "purpose": "Evaluate the coded half-cross-product area expression from two edge vectors. The local formula sums squared cross components 1,2,1 instead of 1,2,3, so it is not a generally correct triangle area for arbitrary vectors.",
+    "arguments": {
+      "v1": "First length-valued triangle edge vector.",
+      "v2": "Second length-valued triangle edge vector."
+    }
+  },
+  "source/libbsam/mod_fe_elem_c3d10.f90::c3d10_on_face_of_element": {
+    "purpose": "Identify whether a point lies on one of the four corner-defined tetrahedral faces using determinant coplanarity and triangle-area checks; return face code 1-4 or zero. Accuracy inherits the local areaTriangle formula concern.",
+    "arguments": {
+      "elem": "Element supplying its four corner coordinates.",
+      "point": "Three-component spatial point.",
+      "tolerance": "Threshold applied to determinant/area comparisons in this implementation; inspect dimensional scaling before reuse."
+    }
+  },
+  "source/libbsam/mod_fe_elem_c3d4.f90::c3d4_shl_lin_1": {
+    "purpose": "Evaluate the four corner-linear tetrahedral shape values and the coded natural-coordinate derivative table at one point; snap near-zero shape values to zero.",
+    "arguments": {
+      "xi_1": "Three dimensionless natural coordinates xi,eta,zeta.",
+      "shp_lin": "Output four shape values (1-xi-eta-zeta,xi,eta,zeta).",
+      "shl_lin": "Output 3-by-4 coded natural derivatives, indexed coordinate then corner."
+    }
+  },
+  "source/libbsam/mod_fe_elem_c3d4.f90::c3d4_CFV_damage": {
+    "purpose": "Apply CFV-threshold-controlled integration-point damage settings and update each fiber history by its maximum with current damage. Stop if the selected CFV output record is not CFV-enabled.",
+    "arguments": {
+      "elem": "Working element whose dmg and fiber_histi arrays are changed.",
+      "output_id": "Output-record index supplying damage and fiber settings.",
+      "fe_cfv_out": "CFV output-record index supplying critical-volume thresholds; not a Boolean."
+    }
+  },
+  "source/libbsam/mod_fe_elem_c3d4.f90::determinant4x4Matrix": {
+    "purpose": "Evaluate the explicit scalar determinant expansion of a 4-by-4 matrix stored as 16 entries.",
+    "arguments": {
+      "a": "Real array of 16 matrix entries in the sequential layout used by the tetrahedral coordinate tests."
+    }
+  },
+  "source/libbsam/mod_fe_elem_c3d4.f90::c3d4_point_in_element": {
+    "purpose": "Classify a spatial point using determinants formed from the four corner vertices: -1 outside, 0 interior, 1-4 face cases, 5-10 edge cases, and 11-14 corner cases. Quadratic midside geometry is not included in this corner test.",
+    "arguments": {
+      "elem": "Tetrahedral element supplying the first four corner coordinates.",
+      "point": "Three-component spatial coordinate in model length units.",
+      "tolerance": "Absolute threshold for determinant magnitudes in this test; determinant scale follows coordinate cubed, rather than a dimensionless parametric tolerance."
+    }
+  },
+  "source/libbsam/mod_fe_elem_c3d4.f90::determinant3x3Matrix": {
+    "purpose": "Return the scalar triple-product determinant of the three supplied 3-vectors.",
+    "arguments": {
+      "a1": "Real three-component matrix vector; together a1,a2,a3 define the determinant.",
+      "a2": "Real three-component matrix vector; together a1,a2,a3 define the determinant.",
+      "a3": "Real three-component matrix vector; together a1,a2,a3 define the determinant."
+    }
+  },
+  "source/libbsam/mod_fe_elem_c3d4.f90::areaTriangle": {
+    "purpose": "Evaluate the coded half-cross-product area expression from two edge vectors. The local formula sums squared cross components 1,2,1 instead of 1,2,3, so it is not a generally correct triangle area for arbitrary vectors.",
+    "arguments": {
+      "v1": "First length-valued triangle edge vector.",
+      "v2": "Second length-valued triangle edge vector."
+    }
+  },
+  "source/libbsam/mod_fe_elem_c3d4.f90::c3d4_on_face_of_element": {
+    "purpose": "Identify whether a point lies on one of the four corner-defined tetrahedral faces using determinant coplanarity and triangle-area checks; return face code 1-4 or zero. Accuracy inherits the local areaTriangle formula concern.",
+    "arguments": {
+      "elem": "Element supplying its four corner coordinates.",
+      "point": "Three-component spatial point.",
+      "tolerance": "Threshold applied to determinant/area comparisons in this implementation; inspect dimensional scaling before reuse."
+    }
+  },
+  "source/libbsam/mod_fe_input.f90::fe_apply_exclusions": {
+    "purpose": "Walk the group's linked exclusion list in order and apply every rule through fe_apply_exclusion.",
+    "arguments": {
+      "group": "Mesh group whose element eligibility flags and previous-crack exclusion setting are mutated."
+    }
+  },
+  "source/libbsam/mod_fe_input.f90::CRACK_SPACING_INPUT": {
+    "purpose": "Parse mesh-local STRICT, RELAXED or positive VALUE spacing controls and assign group%spacing, then read the next command line.",
+    "arguments": {
+      "iunit": "Already open Fortran input unit.",
+      "group": "Current FE group receiving crack-control/eligibility settings.",
+      "firstword": "Linked keyword/value list for this command; reader advances its pointer while consuming parameters.",
+      "nextline": "Output buffer containing the next input command after this block.",
+      "eof": "Output logical indicating end-of-file while reading the next line."
+    }
+  },
+  "source/libbsam/mod_fe_input.f90::CRACK_INITIATION_INPUT": {
+    "purpose": "Parse LOCATION and set group%crack_initation to integration points(0), nodes(1) or center(2), then read the next command.",
+    "arguments": {
+      "iunit": "Already open Fortran input unit.",
+      "group": "Current FE group receiving crack-control/eligibility settings.",
+      "firstword": "Linked keyword/value list for this command; reader advances its pointer while consuming parameters.",
+      "nextline": "Output buffer containing the next input command after this block.",
+      "eof": "Output logical indicating end-of-file while reading the next line."
+    }
+  },
+  "source/libbsam/mod_fe_input.f90::CRACK_REGION_INPUT": {
+    "purpose": "Set element allow_cracks flags by REPLACE/ADD/REMOVE and element set, box, sphere or finite cylinder selection; geometric payloads are read from the input stream.",
+    "arguments": {
+      "iunit": "Already open Fortran input unit.",
+      "group": "Current FE group receiving crack-control/eligibility settings.",
+      "firstword": "Linked keyword/value list for this command; reader advances its pointer while consuming parameters.",
+      "nextline": "Output buffer containing the next input command after this block.",
+      "eof": "Output logical indicating end-of-file while reading the next line."
+    }
+  },
+  "source/libbsam/mod_fe_input.f90::poly": {
+    "purpose": "Evaluate polynomial a(1)+a(2)*x+...+a(n+1)*x**n by direct powers.",
+    "arguments": {
+      "x": "Real independent variable.",
+      "n": "Polynomial degree, requiring n+1 coefficient entries.",
+      "a": "Coefficient array ordered constant through degree-n term."
+    }
+  },
+  "source/libbsam/mod_fe_module.f90::fe_pf_intpoints": {
+    "purpose": "Build the MIC integration-point sparse interpolation/metadata structure and a 3-by-shape-function DOF map, including twin signs, normals, weighted regularization, constitutive ID and moisture. Also update boundary MIC point/element mappings; return early when no MIC law is attached.",
+    "arguments": {
+      "group": "Current FE group with shape functions, twins, coordinates and DOF mapping initialized.",
+      "crack_id": "Crack context argument retained by this implementation interface; current body uses element/twin crack normals directly.",
+      "constit_id": "Bulk constitutive index used to resolve its MIC law.",
+      "pf": "Output sparse interpolation structure; rows are element integration points, metadata is encoded in additional row entries.",
+      "coef": "Output allocated integer 3-by-nsp map from each node/twin shape identity to component DOFs.",
+      "boundary_id": "Boundary problem receiving P_coord_mic and P_e_mic mappings."
+    }
+  },
+  "source/libbsam/mod_fe_module.f90::fe_point_to_box": {
+    "purpose": "Return the largest coordinate-wise distance outside an axis-aligned box normalized by that axis's box extent; return zero for a point inside all bounds. Zero box extents can cause division by zero.",
+    "arguments": {
+      "pnt": "Three-component spatial point.",
+      "boxmin": "Three lower coordinate bounds.",
+      "boxmax": "Three upper bounds; upper-minus-lower scales each outside distance."
+    }
+  },
+  "source/libbsam/mod_fe_module.f90::dot_fl": {
+    "purpose": "Return the ordinary double-precision dot product of the first n entries of a and b.",
+    "arguments": {
+      "a": "First real array, length at least n.",
+      "b": "Second real array, length at least n.",
+      "n": "Number of multiplied-and-summed entries."
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "source/crack_library/test_CCrack/test_ctpa.cc::Animal": {
+    "purpose": "Default-construct the test Animal object, initialize its type/name/age from arguments, or copy those fields from another object, according to the displayed overload. Used only in the pointer-array test harness.",
+    "arguments": {
+      "type": "Test animal category string.",
+      "name": "Test animal name string.",
+      "age": "Test integer age.",
+      "other": "Source test object for copy construction."
+    }
+  },
+  "source/crack_library/test_CCrack/test_ctpa.cc::~Animal": {
+    "purpose": "Destroy a test Animal object; the body is empty and standard string members handle their own destruction.",
+    "arguments": {}
+  },
+  "source/crack_library/test_CCrack/test_ctpa.cc::printArray": {
+    "purpose": "Print pointer-array size/capacity and each pointed-to value, writing N for null entries. It cannot detect dangling pointers. Overloads select the printed test element type.",
+    "arguments": {
+      "arr": "Pointer container to inspect; its contents are dereferenced for printing."
+    }
+  },
+  "source/crack_library/test_CCrack/test_ctpa.cc::main": {
+    "purpose": "Run the standalone CTypedPtrArray demonstration/tests covering pointer storage, copying, resizing, insertion/removal and ownership operations. This is test support, not the BSAM analysis executable.",
+    "arguments": {}
+  },
+  "source/crack_library_tet/test_CCrack_tet/test_ctpa.cc::Animal": {
+    "purpose": "Default-construct the test Animal object, initialize its type/name/age from arguments, or copy those fields from another object, according to the displayed overload. Used only in the pointer-array test harness.",
+    "arguments": {
+      "type": "Test animal category string.",
+      "name": "Test animal name string.",
+      "age": "Test integer age.",
+      "other": "Source test object for copy construction."
+    }
+  },
+  "source/crack_library_tet/test_CCrack_tet/test_ctpa.cc::~Animal": {
+    "purpose": "Destroy a test Animal object; the body is empty and standard string members handle their own destruction.",
+    "arguments": {}
+  },
+  "source/crack_library_tet/test_CCrack_tet/test_ctpa.cc::printArray": {
+    "purpose": "Print pointer-array size/capacity and each pointed-to value, writing N for null entries. It cannot detect dangling pointers. Overloads select the printed test element type.",
+    "arguments": {
+      "arr": "Pointer container to inspect; its contents are dereferenced for printing."
+    }
+  },
+  "source/crack_library_tet/test_CCrack_tet/test_ctpa.cc::main": {
+    "purpose": "Run the standalone CTypedPtrArray demonstration/tests covering pointer storage, copying, resizing, insertion/removal and ownership operations. This is test support, not the BSAM analysis executable.",
+    "arguments": {}
+  },
+  "source/license_generator/main.cpp::main": {
+    "purpose": "Run the separate interactive license-administration utility: collect authorized license information, construct the feature license and write its encrypted representation. It is not the structural solver driver or a model-building API. No key material is reproduced by this reference.",
+    "arguments": {}
+  }
+}

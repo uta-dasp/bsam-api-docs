@@ -1,0 +1,136 @@
+{
+  "source/crack_library/test_CCrack/test_ctpa.cc::CIndex": {
+    "purpose": "Default-construct the pointer-container test index object. The constructor body is empty, so its scalar x is not assigned by construction.",
+    "arguments": {}
+  },
+  "source/crack_library/test_CCrack/test_ctpa.cc::~CIndex": {
+    "purpose": "Destroy the pointer-container test index object; the explicit body is empty.",
+    "arguments": {}
+  },
+  "source/crack_library/test_CCrack/test_ctpa.cc::CValue": {
+    "purpose": "Construct the pointer-container test value object by assigning the supplied integer to its value member.",
+    "arguments": {
+      "val": "Integer value stored in this test object."
+    }
+  },
+  "source/crack_library_tet/test_CCrack_tet/test_ctpa.cc::CIndex": {
+    "purpose": "Default-construct the pointer-container test index object. The constructor body is empty, so its scalar x is not assigned by construction.",
+    "arguments": {}
+  },
+  "source/crack_library_tet/test_CCrack_tet/test_ctpa.cc::~CIndex": {
+    "purpose": "Destroy the pointer-container test index object; the explicit body is empty.",
+    "arguments": {}
+  },
+  "source/crack_library_tet/test_CCrack_tet/test_ctpa.cc::CValue": {
+    "purpose": "Construct the pointer-container test value object by assigning the supplied integer to its value member.",
+    "arguments": {
+      "val": "Integer value stored in this test object."
+    }
+  },
+  "c3d8_CFV_damage": {
+    "purpose": "Apply CFV-controlled continuum-damage updates at this element type's integration points. Require a CFV output object, form the threshold from Qc_c0*CFV_max, update damage when the failure criterion exceeds it, and retain fiber damage history. Uses shared material/output state.",
+    "arguments": {
+      "elem": "Working finite element whose damage/history fields are changed.",
+      "output_id": "Output configuration supplying damage and fiber-degradation values.",
+      "fe_CFV_out": "Output object with positive cwv, supplying CFV thresholds and load-control state."
+    }
+  },
+  "x3d8_CFV_damage": {
+    "purpose": "Apply CFV-controlled continuum-damage updates at this element type's integration points. Require a CFV output object, form the threshold from Qc_c0*CFV_max, update damage when the failure criterion exceeds it, and retain fiber damage history. Uses shared material/output state.",
+    "arguments": {
+      "elem": "Working finite element whose damage/history fields are changed.",
+      "output_id": "Output configuration supplying damage and fiber-degradation values.",
+      "fe_CFV_out": "Output object with positive cwv, supplying CFV thresholds and load-control state."
+    }
+  },
+  "y3d8_CFV_damage": {
+    "purpose": "Apply CFV-controlled continuum-damage updates at this element type's integration points. Require a CFV output object, form the threshold from Qc_c0*CFV_max, update damage when the failure criterion exceeds it, and retain fiber damage history. Uses shared material/output state.",
+    "arguments": {
+      "elem": "Working finite element whose damage/history fields are changed.",
+      "output_id": "Output configuration supplying damage and fiber-degradation values.",
+      "fe_CFV_out": "Output object with positive cwv, supplying CFV thresholds and load-control state."
+    }
+  },
+  "paraplus": {
+    "purpose": "Map integer subdivision position i to the parent coordinate 2*i/ref-1. This is an arithmetic helper for layered-element interpolation, not a material law.",
+    "arguments": {
+      "i": "Subdivision position; i=0 maps to -1 and i=ref maps to +1.",
+      "ref": "Nonzero reference subdivision count used as the divisor."
+    }
+  },
+  "lc3d8_apply_section": {
+    "purpose": "Allocate eight integration points per layered section layer and map 2x2x2 Gaussian locations into each layer's thickness fraction on parent z in [-1,1]. Assumes elem%section is associated and its thickness fractions define the layering.",
+    "arguments": {
+      "elem": "Layered solid element receiving integration-array allocation and layer-mapped integration points."
+    }
+  },
+  "lc3d8_update": {
+    "purpose": "Assign elem%dmg at each integration point to elem%fiber_histi. This copies current damage directly; this particular routine does not independently enforce a maximum history.",
+    "arguments": {
+      "elem": "Working layered element whose fiber damage history is overwritten from current damage."
+    }
+  },
+  "source/libbsam/deprecated/dss_sym_D.f90::DSSolver": {
+    "purpose": "Historical Intel MKL DSS symmetric sparse-system driver: create structure, reorder, factor, solve one RHS, report determinant, write DSS.DIS, and delete solver state. It overwrites rowindex(ncols+1)=rowindex(ncols)+1 and is excluded from the current top-level libbsam source glob.",
+    "arguments": {
+      "ncols": "Number of equations/rows/columns.",
+      "nnonzeros": "Number of stored matrix entries.",
+      "rowindex": "CSR row pointer of ncols+1 entries; final pointer is modified by the routine.",
+      "columns": "Stored column indices.",
+      "rhs": "Right-hand-side vector of ncols values.",
+      "values": "Stored symmetric matrix coefficients.",
+      "solution": "Solution vector written by MKL DSS."
+    }
+  },
+  "source/libbsam/deprecated/mat_stf.f90::MAT_STF": {
+    "purpose": "Historical combined material stiffness/nonmechanical-strain/damage dispatcher, superseded by split current stiffness paths. Its optional e123 path assigns e123 even when absent, so the declared optional contract is not safely honored. Excluded from the active library source glob.",
+    "arguments": {
+      "material_id": "Legacy material-array index.",
+      "failure_id": "Legacy failure-criterion index.",
+      "B": "Local constitutive stiffness matrix, updated in place.",
+      "S": "Packed incoming thermal/damage/volume/moisture state, replaced with nonmechanical strain according to the material branch.",
+      "e123": "Optional strain vector carrying/outputting damage information; absence is not safe in the shown implementation."
+    }
+  },
+  "source/libbsam/deprecated/sf_dine.f::QUAT3": {
+    "purpose": "Clear the cubic spline coefficient array and, for an admitted basis index, call KUB(I1S-3,...) to obtain cubic interval coefficients. Historical spline path excluded from the current libbsam source glob.",
+    "arguments": {
+      "NORD": "Coefficient matrix extent/order control.",
+      "I1S": "Basis-function index; zero or values greater than M20+NORD return zero coefficients.",
+      "B": "Coefficient matrix cleared then filled through KUB.",
+      "DL": "Interval/spacing data passed to KUB.",
+      "M20": "Interval-count/basis-range control passed to KUB."
+    }
+  },
+  "source/libbsam/deprecated/spl_valn.f::SPL_VALn": {
+    "purpose": "Evaluate historical spline basis values and derivatives at input points, allocate compressed point-to-function index/value arrays, and record interval information. Calls SPL_IDE and discretization helpers; excluded from the active library source glob.",
+    "arguments": {
+      "spline_id": "Spline definition index.",
+      "NPO": "Number of evaluation points.",
+      "XPO": "Point-coordinate array; legacy declaration exposes its first entry and caller supplies the full point data.",
+      "n_tot": "Total basis-function count returned by SPL_IDE.",
+      "XLS": "Point record offsets and interval metadata, allocated here.",
+      "ADJ": "Basis-function indices aligned with SVAL/SDER entries, allocated here.",
+      "SVAL": "Basis function values, allocated here.",
+      "SDER": "Corresponding basis derivatives, allocated here."
+    }
+  },
+  "source/libbsam/deprecated/Unit_box.f::above_the_edge": {
+    "purpose": "Test a unit-box face's positive-coordinate half-space using tolerance 1e-8: upper faces require coordinate >=1-tol; lower faces require coordinate >=-tol. Despite its name it is not a symmetric outside-box test. An unrecognized face number falls through true.",
+    "arguments": {
+      "xyz": "Local unit-box coordinate triple.",
+      "nside": "Face selector: 1 ymin,2 xmax,3 ymax,4 xmin,5 zmin,6 zmax."
+    }
+  },
+  "source/libbsam/deprecated/Unit_box.f::outside_the_edge": {
+    "purpose": "Test the outward side of a specified unit-box face with tolerance 1e-8: upper faces require coordinate >=1-tol and lower faces coordinate <=tol. An unrecognized face number falls through true.",
+    "arguments": {
+      "xyz": "Local unit-box coordinate triple.",
+      "nside": "Face selector: 1 ymin,2 xmax,3 ymax,4 xmin,5 zmin,6 zmax."
+    }
+  },
+  "source/unit_tests/libbsam/test_cluster_solver.f90::root_setup_and_solve": {
+    "purpose": "Set up a known sparse system on the root rank and exercise the cluster sparse-solver test lifecycle, including initialization, factorization/solve and numerical result checks. This is unit-test support rather than a user input API.",
+    "arguments": {}
+  }
+}

@@ -1,0 +1,258 @@
+{
+  "sheff_modules/first_party/bsam_sheff_interface/fortran_wrappers/wrapsheff_connection.cpp::SHE_connection_create_state_from_mesh_info": {
+    "purpose": "C interoperability adapter for connection::create_state_from_mesh_info. Copy the supplied cluster meshes into an opaque SHEFF connection-search state and build search data. Coordinates are packed cluster by cluster in triples; connectivity uses one-based local node positions. Release the handle with destruct_state.",
+    "arguments": {
+      "n_clusters": "Number of clusters represented by the count arrays.",
+      "n_nodes_per_cluster": "Integer array of n_clusters node counts; controls coordinate packing boundaries.",
+      "nodes": "Double array of 3*sum(n_nodes_per_cluster) coordinates, ordered x,y,z for each node within successive clusters.",
+      "n_elements_per_cluster": "Integer array of n_clusters element counts.",
+      "element_connectivities": "Concatenated element connectivity for each cluster, with one-based local node positions; C++ subtracts one. Sparse user labels must be remapped before calling.",
+      "n_nodes_per_element_by_cluster": "One topology/node count per cluster; C++ recognizes 4,8,10,20 and assumes that count for every element in the cluster."
+    }
+  },
+  "sheff_modules/first_party/bsam_sheff_interface/fortran_wrappers/wrapsheff_connection.cpp::SHE_connection_create_surface_quadrature_bufferify": {
+    "purpose": "C interoperability adapter for connection::create_surface_quadrature. Trim fixed-width strings and/or marshal vector outputs into Shroud descriptors as required by this signature. Generate surface quadrature on faces whose complete node list belongs to the supplied node set. Returns integer status and geometry arrays; Fortran-friendly wrapper allocates/copies outputs from temporary C++ vectors.",
+    "arguments": {
+      "state": "Opaque search-state handle from create_state_from_mesh_info.",
+      "surface_cluster_index": "One-based cluster position containing the selected surface.",
+      "n_nodes_in_surface_set": "Length of nodes_in_surface_set.",
+      "nodes_in_surface_set": "One-based local node positions defining eligible complete element faces.",
+      "n_surface_quad_points": "Output quadrature count q.",
+      "parent_element_for_quad_points": "q one-based parent volume-element positions in the surface cluster.",
+      "parent_element_parametric_coord_for_quad_points": "3*q dimensionless natural coordinates, packed in triples.",
+      "coordinates_for_quad_points": "3*q global length-valued coordinates, packed x,y,z per point.",
+      "jxw_term_for_quad_points": "q surface Jacobian-times-quadrature-weight terms, with area units.",
+      "normals_for_quad_points": "3*q outward normal components, packed in triples.",
+      "SHT_parent_element_for_quad_points_cdesc": "Output Shroud array descriptor containing data address, size, type and C++ ownership capsule for parent element for quad points. Use the matching copy/free helpers to release the vector.",
+      "SHT_parent_element_parametric_coord_for_quad_points_cdesc": "Output Shroud array descriptor containing data address, size, type and C++ ownership capsule for parent element parametric coord for quad points. Use the matching copy/free helpers to release the vector.",
+      "SHT_coordinates_for_quad_points_cdesc": "Output Shroud array descriptor containing data address, size, type and C++ ownership capsule for coordinates for quad points. Use the matching copy/free helpers to release the vector.",
+      "SHT_jxw_term_for_quad_points_cdesc": "Output Shroud array descriptor containing data address, size, type and C++ ownership capsule for jxw term for quad points. Use the matching copy/free helpers to release the vector.",
+      "SHT_normals_for_quad_points_cdesc": "Output Shroud array descriptor containing data address, size, type and C++ ownership capsule for normals for quad points. Use the matching copy/free helpers to release the vector."
+    }
+  },
+  "sheff_modules/first_party/bsam_sheff_interface/fortran_wrappers/wrapsheff_connection.cpp::SHE_connection_find_connections_bufferify": {
+    "purpose": "C interoperability adapter for connection::find_connections. Trim fixed-width strings and/or marshal vector outputs into Shroud descriptors as required by this signature. Search point triples against selected clusters and return every matching element/point association plus natural coordinates. The current implementation uses one-based indices and cluster offsets of length n_clusters_to_check+1, correcting an older shorter count in the header comment.",
+    "arguments": {
+      "state": "Opaque search state containing cluster geometry and acceleration structures.",
+      "n_points": "Number of spatial points to search.",
+      "points": "3*n_points double coordinates in x,y,z triples, in model length units.",
+      "n_clusters_to_check": "Number of target clusters listed in clusters_to_check.",
+      "clusters_to_check": "n_clusters_to_check one-based cluster positions.",
+      "search_tolerance": "Dimensionless tolerance in element natural/parametric coordinates, rather than a universal physical gap distance.",
+      "connection_cluster_offsets": "Output one-based starts of connection ranges, length n_clusters_to_check+1; final sentinel is total_connections+1.",
+      "connection_point_indices": "One-based original point index for each returned connection; multiple entries for one point are possible.",
+      "connected_element_indices": "One-based element position in the target cluster for each connection.",
+      "parametric_coordinates_in_connected_elements": "Three natural-coordinate values per returned connection.",
+      "SHT_connection_cluster_offsets_cdesc": "Output Shroud array descriptor containing data address, size, type and C++ ownership capsule for connection cluster offsets. Use the matching copy/free helpers to release the vector.",
+      "SHT_connection_point_indices_cdesc": "Output Shroud array descriptor containing data address, size, type and C++ ownership capsule for connection point indices. Use the matching copy/free helpers to release the vector.",
+      "SHT_connected_element_indices_cdesc": "Output Shroud array descriptor containing data address, size, type and C++ ownership capsule for connected element indices. Use the matching copy/free helpers to release the vector.",
+      "SHT_parametric_coordinates_in_connected_elements_cdesc": "Output Shroud array descriptor containing data address, size, type and C++ ownership capsule for parametric coordinates in connected elements. Use the matching copy/free helpers to release the vector."
+    }
+  },
+  "sheff_modules/first_party/bsam_sheff_interface/fortran_wrappers/wrapsheff_connection.cpp::SHE_connection_find_unique_set_bufferify": {
+    "purpose": "C interoperability adapter for connection::find_unique_set. Trim fixed-width strings and/or marshal vector outputs into Shroud descriptors as required by this signature. Return a sorted distinct subset of integer values, its count and integer status; the shown C++ implementation returns zero on success. This does not resolve or validate mesh references.",
+    "arguments": {
+      "n_values": "Input integer count.",
+      "values": "Input integer array of n_values entries.",
+      "n_unique_values": "Output number of distinct values.",
+      "unique_values": "Output sorted integer values; the Fortran wrapper allocates/copies this array.",
+      "SHT_unique_values_cdesc": "Output Shroud array descriptor containing data address, size, type and C++ ownership capsule for unique values. Use the matching copy/free helpers to release the vector."
+    }
+  },
+  "sheff_modules/first_party/bsam_sheff_interface/fortran_wrappers/wrapsheff_connection.cpp::SHE_connection_destruct_state": {
+    "purpose": "C interoperability adapter for connection::destruct_state. Delete the opaque SHEFF connection-search state created by create_state_from_mesh_info. The caller must not use the handle after destruction.",
+    "arguments": {
+      "connection_state": "Search-state C_PTR/void pointer being destroyed.",
+      "state": "Search-state pointer being destroyed in the C++ implementation."
+    }
+  },
+  "sheff_modules/first_party/bsam_sheff_interface/fortran_wrappers/wrapsheff_output.cpp::SHE_output_init_output_bufferify": {
+    "purpose": "C interoperability adapter for output::init_output. Trim fixed-width strings and/or marshal vector outputs into Shroud descriptors as required by this signature. Create an opaque enriched-mesh output object for a declared cluster count and destination path. Cluster initialization, geometry/data transfer and finalize_output must follow.",
+    "arguments": {
+      "n_clusters": "Number of output clusters, establishing per-cluster storage.",
+      "filepath": "Output destination/stem string; the Fortran wrapper supplies its character length explicitly.",
+      "SHT_filepath_len": "Fixed character-buffer width in bytes used to trim trailing blanks before constructing C++ strings."
+    }
+  },
+  "sheff_modules/first_party/bsam_sheff_interface/fortran_wrappers/wrapsheff_output.cpp::SHE_output_finalize_output": {
+    "purpose": "C interoperability adapter for output::finalize_output. Perform actual output file I/O after all enriched geometry, sets and field values have been transferred. The implementation sanitizes the destination stem and writes the configured output formats.",
+    "arguments": {
+      "sheff_output_file": "Completed output object returned by init_output; all required fields/geometry must have been supplied."
+    }
+  },
+  "sheff_modules/first_party/bsam_sheff_interface/fortran_wrappers/wrapsheff_output.cpp::SHE_output_init_cluster": {
+    "purpose": "C interoperability adapter for output::init_cluster. Allocate one output cluster's enriched nodes/elements before transferring geometry or data. This initialization operation is serial/thread-unsafe. Call end_init_cluster after all clusters are initialized.",
+    "arguments": {
+      "sheff_output_file": "Opaque output object returned by init_output.",
+      "cluster_id": "One-based output cluster position.",
+      "n_node_twins": "Number of output nodes including enriched twins and ordinary nodes.",
+      "n_elements": "Fortran interface name for the number of output element twins/ordinary elements.",
+      "n_element_twins": "C++ interface name for the number of output enriched element records.",
+      "n_nodes_per_element": "Common output element connectivity count; implementation maps 4,8,10,20 to supported geometry."
+    }
+  },
+  "sheff_modules/first_party/bsam_sheff_interface/fortran_wrappers/wrapsheff_output.cpp::SHE_output_end_init_cluster": {
+    "purpose": "C interoperability adapter for output::end_init_cluster. Compute cross-cluster global node/element offsets after all output cluster capacities have been initialized, before geometry/set/data transfer.",
+    "arguments": {
+      "sheff_output_file": "Initialized output object whose per-cluster counts are complete."
+    }
+  },
+  "sheff_modules/first_party/bsam_sheff_interface/fortran_wrappers/wrapsheff_output.cpp::SHE_output_add_node_set": {
+    "purpose": "C interoperability adapter for output::add_node_set. Add a named node set to an output cluster using output twin IDs. This is serial/thread-unsafe; an enriched set must contain applicable twins, not only parent ordinary-node IDs.",
+    "arguments": {
+      "sheff_output_file": "Output object after cluster initialization.",
+      "cluster_id": "One-based cluster position.",
+      "set_name": "Set label unique within the output cluster.",
+      "n_node_twins_in_set": "Length of the output node ID list.",
+      "node_twin_ids": "One-based local output node/twin IDs. C++ subtracts one for set membership."
+    }
+  },
+  "sheff_modules/first_party/bsam_sheff_interface/fortran_wrappers/wrapsheff_output.cpp::SHE_output_add_node_set_bufferify": {
+    "purpose": "C interoperability adapter for output::add_node_set. Trim fixed-width strings and/or marshal vector outputs into Shroud descriptors as required by this signature. Add a named node set to an output cluster using output twin IDs. This is serial/thread-unsafe; an enriched set must contain applicable twins, not only parent ordinary-node IDs.",
+    "arguments": {
+      "sheff_output_file": "Output object after cluster initialization.",
+      "cluster_id": "One-based cluster position.",
+      "set_name": "Set label unique within the output cluster.",
+      "n_node_twins_in_set": "Length of the output node ID list.",
+      "node_twin_ids": "One-based local output node/twin IDs. C++ subtracts one for set membership.",
+      "SHT_set_name_len": "Fixed character-buffer width in bytes used to trim trailing blanks before constructing C++ strings."
+    }
+  },
+  "sheff_modules/first_party/bsam_sheff_interface/fortran_wrappers/wrapsheff_output.cpp::SHE_output_add_element_set": {
+    "purpose": "C interoperability adapter for output::add_element_set. Add an output element set from enriched element IDs. Serial/thread-unsafe. The local C++ implementation subtracts global_element_index_offsets_by_cluster[i] using the membership-loop index i, which is a source-visible indexing concern; do not infer a validated arbitrary multi-cluster set conversion.",
+    "arguments": {
+      "sheff_output_file": "Output object after all cluster capacities are initialized.",
+      "cluster_id": "One-based output cluster position.",
+      "set_name": "Set label unique within the output cluster.",
+      "n_element_twins_in_set": "Number of supplied enriched element IDs.",
+      "element_twin_ids": "Element/twin ID list. Header describes one-based twin IDs; the shown C++ body additionally subtracts cluster offsets with a suspect loop index. Follow verified call-site conventions."
+    }
+  },
+  "sheff_modules/first_party/bsam_sheff_interface/fortran_wrappers/wrapsheff_output.cpp::SHE_output_add_element_set_bufferify": {
+    "purpose": "C interoperability adapter for output::add_element_set. Trim fixed-width strings and/or marshal vector outputs into Shroud descriptors as required by this signature. Add an output element set from enriched element IDs. Serial/thread-unsafe. The local C++ implementation subtracts global_element_index_offsets_by_cluster[i] using the membership-loop index i, which is a source-visible indexing concern; do not infer a validated arbitrary multi-cluster set conversion.",
+    "arguments": {
+      "sheff_output_file": "Output object after all cluster capacities are initialized.",
+      "cluster_id": "One-based output cluster position.",
+      "set_name": "Set label unique within the output cluster.",
+      "n_element_twins_in_set": "Number of supplied enriched element IDs.",
+      "element_twin_ids": "Element/twin ID list. Header describes one-based twin IDs; the shown C++ body additionally subtracts cluster offsets with a suspect loop index. Follow verified call-site conventions.",
+      "SHT_set_name_len": "Fixed character-buffer width in bytes used to trim trailing blanks before constructing C++ strings."
+    }
+  },
+  "sheff_modules/first_party/bsam_sheff_interface/fortran_wrappers/wrapsheff_output.cpp::SHE_output_set_node_twin_info": {
+    "purpose": "C interoperability adapter for output::set_node_twin_info. Transfer one enriched or ordinary output node's geometry and parent relationship after output cluster initialization. Documented thread-safe after the serial setup phase.",
+    "arguments": {
+      "sheff_output_file": "Opaque output object.",
+      "cluster_id": "One-based output cluster index.",
+      "node_twin_id": "One-based local output node/twin ID; C++ stores at position id-1.",
+      "parent_node_id": "One-based parent ordinary-node identity; equal to twin ID for an unenriched node under the documented convention.",
+      "coordinate": "Three double coordinate values x,y,z in model length units."
+    }
+  },
+  "sheff_modules/first_party/bsam_sheff_interface/fortran_wrappers/wrapsheff_output.cpp::SHE_output_set_element_twin_info": {
+    "purpose": "C interoperability adapter for output::set_element_twin_info. Transfer one enriched or ordinary output element's connectivity and parent relationship. Connectivity references output twin node IDs, preserving crack discontinuities.",
+    "arguments": {
+      "sheff_output_file": "Opaque output object after cluster initialization.",
+      "cluster_id": "One-based output cluster index.",
+      "element_twin_id": "One-based local output element/twin ID.",
+      "parent_element_id": "Parent ordinary-element identity stored as original_id.",
+      "connectivity": "One-based local output node/twin IDs, length equal to the cluster's nodes-per-element count; C++ subtracts one."
+    }
+  },
+  "sheff_modules/first_party/bsam_sheff_interface/fortran_wrappers/wrapsheff_output.cpp::SHE_output_init_float_node_data_bufferify": {
+    "purpose": "C interoperability adapter for output::init_float_node_data. Trim fixed-width strings and/or marshal vector outputs into Shroud descriptors as required by this signature. Register a double-valued nodal field on every output cluster and return its zero-based data index. Field registration is serial/thread-unsafe.",
+    "arguments": {
+      "sheff_output_file": "Output object with cluster node/twin capacities established.",
+      "data_label": "Human-readable field label.",
+      "component_names": "Character/string array naming field components; Fortran wrapper forwards count and fixed character length.",
+      "n_components": "Number of values per output node/twin; one denotes a scalar field.",
+      "SHT_data_label_len": "Fixed character-buffer width in bytes used to trim trailing blanks before constructing C++ strings.",
+      "SHT_component_names_size": "Number of fixed-width string entries packed in the corresponding character buffer.",
+      "SHT_component_names_len": "Fixed character-buffer width in bytes used to trim trailing blanks before constructing C++ strings."
+    }
+  },
+  "sheff_modules/first_party/bsam_sheff_interface/fortran_wrappers/wrapsheff_output.cpp::SHE_output_set_float_node_data": {
+    "purpose": "C interoperability adapter for output::set_float_node_data. Set one output node/twin's registered floating-point field values. The data index is zero-based while cluster/node IDs are one-based; documented thread-safe after setup.",
+    "arguments": {
+      "sheff_output_file": "Opaque output object.",
+      "data_index": "Zero-based index returned by init_float_node_data.",
+      "cluster_id": "One-based output cluster position.",
+      "node_twin_id": "One-based local output node/twin ID.",
+      "data": "Double array with the n_components length used during field registration."
+    }
+  },
+  "sheff_modules/first_party/bsam_sheff_interface/fortran_wrappers/wrapsheff_output.cpp::SHE_output_init_int_node_data_bufferify": {
+    "purpose": "C interoperability adapter for output::init_int_node_data. Trim fixed-width strings and/or marshal vector outputs into Shroud descriptors as required by this signature. Invoke the init int node data operation in the output implementation.",
+    "arguments": {
+      "SHT_data_label_len": "Fixed character-buffer width in bytes used to trim trailing blanks before constructing C++ strings.",
+      "SHT_component_names_size": "Number of fixed-width string entries packed in the corresponding character buffer.",
+      "SHT_component_names_len": "Fixed character-buffer width in bytes used to trim trailing blanks before constructing C++ strings."
+    }
+  },
+  "sheff_modules/first_party/bsam_sheff_interface/fortran_wrappers/wrapsheff_output.cpp::SHE_output_set_int_node_data": {
+    "purpose": "C interoperability adapter for output::set_int_node_data. Invoke the set int node data operation in the output implementation.",
+    "arguments": {}
+  },
+  "sheff_modules/first_party/bsam_sheff_interface/fortran_wrappers/wrapsheff_output.cpp::SHE_output_init_float_element_data_bufferify": {
+    "purpose": "C interoperability adapter for output::init_float_element_data. Trim fixed-width strings and/or marshal vector outputs into Shroud descriptors as required by this signature. Invoke the init float element data operation in the output implementation.",
+    "arguments": {
+      "SHT_data_label_len": "Fixed character-buffer width in bytes used to trim trailing blanks before constructing C++ strings.",
+      "SHT_component_names_size": "Number of fixed-width string entries packed in the corresponding character buffer.",
+      "SHT_component_names_len": "Fixed character-buffer width in bytes used to trim trailing blanks before constructing C++ strings."
+    }
+  },
+  "sheff_modules/first_party/bsam_sheff_interface/fortran_wrappers/wrapsheff_output.cpp::SHE_output_set_float_element_data": {
+    "purpose": "C interoperability adapter for output::set_float_element_data. Invoke the set float element data operation in the output implementation.",
+    "arguments": {}
+  },
+  "sheff_modules/first_party/bsam_sheff_interface/fortran_wrappers/wrapsheff_solvers.cpp::SHE_solvers_solve_non_root": {
+    "purpose": "C interoperability adapter for solvers::solve_non_root. Invoke the solve non root operation in the solvers implementation.",
+    "arguments": {}
+  },
+  "sheff_modules/first_party/bsam_sheff_interface/fortran_wrappers/wrapsheff_solvers.cpp::SHE_solvers_solve_non_root_bufferify": {
+    "purpose": "C interoperability adapter for solvers::solve_non_root. Trim fixed-width strings and/or marshal vector outputs into Shroud descriptors as required by this signature. Invoke the solve non root operation in the solvers implementation.",
+    "arguments": {
+      "SHT_backend_len": "Fixed character-buffer width in bytes used to trim trailing blanks before constructing C++ strings.",
+      "SHT_solver_len": "Fixed character-buffer width in bytes used to trim trailing blanks before constructing C++ strings.",
+      "SHT_pc_len": "Fixed character-buffer width in bytes used to trim trailing blanks before constructing C++ strings.",
+      "SHT_petsc_opts_len": "Fixed character-buffer width in bytes used to trim trailing blanks before constructing C++ strings.",
+      "SHT_debug_opts_len": "Fixed character-buffer width in bytes used to trim trailing blanks before constructing C++ strings."
+    }
+  },
+  "sheff_modules/first_party/bsam_sheff_interface/include/bsam_sheff_interface/Defines.h::BsamSheffInterfaceGlobalOptions": {
+    "purpose": "Default/move constructor or explicitly deleted copy constructor for BsamSheffInterfaceGlobalOptions. The precise signature states the overload. This type owns the connection-search or output state/options used by the surrounding module; deleted copies prevent duplicating ownership.",
+    "arguments": {}
+  },
+  "sheff_modules/first_party/bsam_sheff_interface/source/Connection.cpp::BSAMConnectionState": {
+    "purpose": "Default/move constructor or explicitly deleted copy constructor for BSAMConnectionState. The precise signature states the overload. This type owns the connection-search or output state/options used by the surrounding module; deleted copies prevent duplicating ownership.",
+    "arguments": {}
+  },
+  "sheff_modules/first_party/bsam_sheff_interface/source/Output.cpp::serialize": {
+    "purpose": "Write cluster count, each cluster mesh, and each cluster-associated result dataset through the supplied serializer.",
+    "arguments": {
+      "s": "Serializer receiving named mesh and mesh-data fields in cluster order."
+    }
+  },
+  "sheff_modules/first_party/bsam_sheff_interface/source/Output.cpp::deserialize": {
+    "purpose": "Read cluster count, resize mesh/result arrays, then read each mesh and dataset in the serializer stream order.",
+    "arguments": {
+      "s": "Deserializer containing the matching serialized cluster structure."
+    }
+  },
+  "sheff_modules/first_party/bsam_sheff_interface/source/Output.cpp::BSAMOutputState": {
+    "purpose": "Default/move constructor or explicitly deleted copy constructor for BSAMOutputState. The precise signature states the overload. This type owns the connection-search or output state/options used by the surrounding module; deleted copies prevent duplicating ownership.",
+    "arguments": {}
+  },
+  "sheff_modules/first_party/bsam_sheff_interface/source/Solvers.cpp::parse_options": {
+    "purpose": "Remove quote characters, tokenize an option string, and join subsequent value tokens to the most recent token beginning with a hyphen. A value before any option triggers an assertion.",
+    "arguments": {
+      "opts_str": "Input backend/debug option command string; modified by value within this function."
+    }
+  },
+  "sheff_modules/first_party/bsam_sheff_interface/source/Solvers.cpp::opts_array_to_map": {
+    "purpose": "Split each option entry at its first space and map option key to its remaining value substring; duplicate keys overwrite earlier values.",
+    "arguments": {
+      "opts_list": "List of option-plus-value strings returned by parse_options; value substrings retain the separating space."
+    }
+  }
+}

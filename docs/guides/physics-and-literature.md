@@ -1,0 +1,69 @@
+# Physics and literature behind the BSAM interface
+
+[Documentation home](../../README.md) · [Materials and constitutive laws](../reference/materials.md) · [Failure and cracks](../reference/failure-and-cracks.md)
+
+BSAM's implementation determines accepted syntax and argument packing. Literature explains the physical models behind those choices. A paper's equations do not establish an undocumented selector, input order, software default, or validated combination. The links below are primary papers or institutional technical reports, checked during preparation of this documentation on 2026-12-03. Summaries are original explanations, not reproductions of the papers.
+
+## Relating model objects to mechanics
+
+An approximation/cluster contains finite elements and interpolation information. A constitutive entry specifies orientation and associations to material/failure data. A bulk material relates strain to stress; a cohesive material relates displacement jump to traction. A connection couples regions or applies an interface law. A crack definition controls insertion and geometric growth of an enriched discontinuity. A load schedule and nonlinear solver advance equilibrium and state variables.
+
+In an elastic calculation, BSAM assembles an equilibrium problem schematically written `K u = f`. Nonlinear constitutive response, interface softening, contact, and damage make the internal-force relation depend on displacement and history. Iterations then seek equilibrium while respecting the selected state-update algorithm. A low force residual alone does not prove that material inputs, crack placement, or failure calibration are correct. These relationships are engineering interpretation of the source organization, especially `con_elem.f90`, `mat_stiffness.f90`, `ibn_nonlinear.f90`, and `mod_fe_solver.f90`.
+
+## Mesh-independent cracking and regularized enrichment
+
+Iarve, Gurvich, Mollenhauer, Rose, and Dávila describe matrix cracking and delamination using regularized enrichment. Crack directions can differ from mesh directions; a smooth approximation replaces the ideal discontinuous enrichment so existing Gaussian integration locations can be retained. Intra-ply crack opening and inter-ply delamination use cohesive descriptions. This is the most direct foundational reference for interpreting BSAM's MIC/Rx-FEM controls. [Iarve et al., “Mesh-independent matrix cracking and delamination modeling in laminated composites,” *International Journal for Numerical Methods in Engineering* 88 (2011), 749–773, DOI 10.1002/nme.3195](https://onlinelibrary.wiley.com/doi/abs/10.1002/nme.3195).
+
+In BSAM, relate that framework to global `CRACK` types 101/201/301, mesh-local crack commands, enriched/twin element structures, and MIC interface evaluation. “Mesh-independent” describes the freedom to represent a crack's path; it does not promise that a result is independent of mesh resolution, enrichment length, numerical tolerances, or crack-spacing parameters. That latter statement is an inference from the separate discretization and insertion controls in `crk_ini.f90` and the finite-element library, not a quotation from the paper.
+
+For independently meshed textile constituents, Iarve, Mollenhauer, Zhou, Breitzman, and Whitney describe coupling tow meshes with a matrix representation. This helps explain the distinction between independent cluster geometry and connections enforcing mechanical interaction. [“Independent mesh method-based prediction of local and volume average fields in textile composites,” *Composites Part A* 40 (2009), 1880–1890, DOI 10.1016/j.compositesa.2009.04.034](https://www.sciencedirect.com/science/article/pii/S1359835X09001651). The reference supports the modeling concept, not a guarantee that each current connection selector duplicates that publication's implementation.
+
+## Orthotropic elasticity and frame transformations
+
+An orthotropic ply has three principal Young's moduli, three shear moduli, and three independent Poisson ratios. BSAM's input order uses `E11 E22 E33`, ratios `nu13 nu23 nu12`, and shear moduli `G13 G23 G12` on separate legacy records. Orientation defines how this material frame sits in global coordinates. Source `transformation_matrices.f90` converts supplied rotation angles from degrees to radians internally; use the documented input degrees rather than copying a radian value from a derivation.
+
+Thermal and swelling strains are nonmechanical strain contributions. A simple material-frame expression is `epsilon_mechanical = epsilon_total - alpha*deltaT - beta*deltaM`; current BSAM also contains prescribed load/nonmechanical strain vectors and material-specific reference temperatures. Table lookup temperature is an absolute state variable, while `deltaT` represents a difference relative to the applicable stress-free state. The precise source path determines their relationship; they are not interchangeable arguments merely because both have temperature units. Evidence: `material.f90`, `mat_stiffness.f90`, and the documented temperature table mapping in `table.f90`.
+
+## LaRC03 and LaRC04: failure modes and directions
+
+LaRC03 separates fiber and matrix mechanisms and incorporates fracture-plane reasoning rather than treating every component as an independent maximum-stress check. Under transverse compression it searches a critical plane using effective stresses; fiber kinking uses a misaligned frame. This provides physical context for a criterion returning both an index and a direction. [Dávila and Camanho, *Failure Criteria for FRP Laminates in Plane Stress*, NASA/TM-2003-212663 (2003)](https://ntrs.nasa.gov/citations/20040001363).
+
+LaRC04 extends physical failure-mode modeling to three-dimensional stress and nonlinear shear, including matrix compression and fiber kinking. It helps explain why shear curves, compressive strengths, angle limits, and orientation are coupled inputs. [Pinho, Dávila, Camanho, Iannucci, and Robinson, *Failure Models and Criteria for FRP Under In-Plane or Three-Dimensional Stress States Including Shear Non-Linearity*, NASA/TM-2005-213530 (2005)](https://ntrs.nasa.gov/citations/20050110223).
+
+BSAM FAILURE type 20 is labeled LaRC03 and type 26 LaRC04/LaRC-3D. Bulk type 999's default `*cdm` string is `LaRC04`. Their controls remain implementation-specific: type 26's source default `CFACTOR=10` differs from nearby comments and should be set explicitly when comparing calculations. A failure initiation criterion and a CDM evolution law serve different roles; selecting LaRC04 alone does not define all post-initiation stiffness loss. Evidence: `fai_ini.f90:222–282`, `material.f90:67–68`, `mat_stiffness.f90`.
+
+## Cohesive laws: strength, stiffness, and fracture energy
+
+A cohesive law relates traction to displacement jump. Initial penalty stiffness controls the pre-damage slope; strength defines onset; the work under the traction–separation curve defines fracture energy. These are three distinct quantities with three different dimensions. Mixed-mode rules combine opening and shear contributions and use history to prevent inappropriate restoration of an already damaged interface. [Camanho and Dávila, *Mixed-Mode Decohesion Finite Elements for the Simulation of Delamination in Composite Materials*, NASA/TM-2002-211737 (2002)](https://ntrs.nasa.gov/citations/20020053651).
+
+Turon, Camanho, Costa, and Renart analyze how changing mode mix affects energy dissipation and how cohesive strength/penalty choices influence consistency with fracture mechanics. This is useful when interpreting why an arbitrarily large penalty or a copied strength ratio is not automatically appropriate for another mixed-mode law. [“Accurate simulation of delamination growth under mixed-mode loading using cohesive elements: Definition of interlaminar strengths and elastic stiffness,” *Composite Structures* 92 (2010), 1857–1864, DOI 10.1016/j.compstruct.2010.01.012](https://www.sciencedirect.com/science/article/pii/S026382231000022X).
+
+Turon, González, Sarrado, Guillamet, and Maimí update a mixed-mode cohesive formulation using mode-dependent penalty stiffness. This is the relevant 2018 reference for BSAM selectors explicitly labeled “Turon 2018”; it is distinct from unrelated fatigue papers published in the same year. [“Accurate simulation of delamination under mixed-mode loading using a cohesive model with a mode-dependent penalty stiffness,” *Composite Structures* (2018), 506–511, DOI 10.1016/j.compstruct.2017.10.017](https://www.sciencedirect.com/science/article/pii/S0263822317320044).
+
+BSAM includes several related but separate implementations (17,24,28,31–36). Their state packing, derivative treatment, fatigue options, and normal/shear conventions can differ. The short selector names establish a model family, not mathematical equivalence under every loading history. Source `fai_crt.f90`, `Cohesive_davila.f90`, and `pligcoe_bsam.f90` determine the active calculation. That implementation mapping is separate evidence from the publications.
+
+The piecewise-linear PliGCOE approach permits different mode-I and shear traction–separation shapes and scales their response using a mixed-mode fracture criterion. This supplies context for BSAM's type-34 law and named curve-knot access. [De Carvalho, Czabaj, and Ratcliffe, “Piecewise-linear generalizable cohesive element approach for simulating mixed-mode delamination,” *Engineering Fracture Mechanics* 242 (2021), 107484, DOI 10.1016/j.engfracmech.2020.107484](https://www.sciencedirect.com/science/article/abs/pii/S0013794420310468). The source contributor list and the paper's author list differ; they identify software contributions and publication authorship respectively.
+
+## Fatigue initiation and propagation
+
+Dávila's mixed-mode cohesive fatigue model connects idealized S–N information to fatigue damage within a quasi-static cohesive envelope. The paper analyzes a simplified cycle treatment and distinguishes effects of stress ratio and load/displacement control. It provides context for an interface storing both static fracture properties and fatigue controls. [Dávila, *From S-N to the Paris Law with a New Mixed-Mode Cohesive Fatigue Model*, NASA/TP-2018-219838 (2018)](https://ntrs.nasa.gov/citations/20180004395).
+
+In the BSAM input interface, `S1 S2 eta1` belong to initiation-related input and `C1 M1 C2 M2 eta2` to legacy Paris propagation input. A current reduced-input CZM may use a different subset. Material stress ratio, global loading history, cycle increment, and wrapper associations also matter. The same coefficient symbols can refer to different fitted representations, so attach units and the exact selected law to a calibration dataset. Evidence: `mat_ini.f90:451–465,831–859`, `interface_material.f90:31–40`, and `fai_ini.f90:229–257`.
+
+## Fiber CDM and length regularization
+
+Bulk fiber CDM reduces continuum stiffness with an evolving damage variable. In contrast, a MIC crack introduces an enriched opening description and a cohesive response. Both can use fracture-energy calibration, but their state variables and geometric measures differ. BSAM's fiber models use tensile/compressive energies, curve shape parameters, and a thickness/length quantity to relate softening work to a finite element's size. This explains why the historical `rho` field is used as thickness in CDM paths, despite its density name. Evidence: `material.f90:37–40`, `mat_stiffness.f90:1206,1417,1605`, `mat_strng.f90:158,248`.
+
+A calibrated softening law should be checked against changes in mesh size, element aspect ratio, and the direction of localization. The presence of a fracture-energy input alone does not establish objective behavior for arbitrary meshes. This is an engineering inference from the explicit length dependence of the source, rather than a claim of a validation study in this documentation.
+
+## Weibull statistics and spatial correlation
+
+The source's named statistical distribution is a multiplicative Weibull-type field with shape `alpha`, reference volume `v0`, seeding windows, mesh volume, and a reproducible MT19937 entry value. Its normalization uses `Gamma(1+1/alpha)`. Each seed shares one random multiplier across its assigned integration points, so one field applied to several properties creates correlated changes. This explanation follows `statistical_dist.f90:290–510`; it does not assume that a generic Weibull distribution uniquely determines BSAM's seeding algorithm.
+
+The model's correlation length comes from seeding geometry, while the reference-volume scaling adjusts the multiplier. Refining a mesh, changing seed dimensions, or changing volume accumulation can alter statistics. The [functions reference](../reference/functions-and-tables.md) records current implementation limitations, including the fiber-seeding volume-loop concern and the `generation=0` dummy path.
+
+## How to use these references when assessing a model
+
+Keep a record of the source revision, input deck, referenced mesh/data files, property calibration, unit system, and selected solver. Compare a simple elastic baseline before enabling damage; then compare the selected mechanism to an appropriate coupon or analytical problem. For a cohesive model, a double-cantilever beam, end-notched flexure, or mixed-mode bending case tests different parts of the law. For MIC, inspect actual crack directions, spacing and mesh dependence in addition to the global load–displacement response. This is a suggested engineering workflow, not a claim that those verification cases were run for every selector in this repository.
+
+The local manuals are supporting sources and are inventoried elsewhere in this documentation. Their numerical examples and diagrams are not republished here. The literature links support the physical explanation; the implementation references support the API contract.

@@ -1,0 +1,37 @@
+name: Validate documentation site
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require a private repository
+        env:
+          REPOSITORY_PRIVATE: ${{ github.event.repository.private }}
+        run: test "$REPOSITORY_PRIVATE" = "true"
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: tools/site-requirements.txt
+      - name: Install site builder
+        run: python -m pip install -r tools/site-requirements.txt
+      - name: Validate source documentation
+        run: python tools/validate_docs.py
+      - name: Build searchable static documentation
+        run: python tools/build_site.py
+      - name: Retain site for authenticated repository users
+        uses: actions/upload-artifact@v4
+        with:
+          name: bsam-documentation-site
+          path: .site
+          retention-days: 7
+
+      # Build only. A private repository does not guarantee a private Pages site.
+      # Deployment must be added only after private Pages visibility is verified.

@@ -1,0 +1,96 @@
+site_name: BSAM Reference
+site_description: Structural analysis solver input, implementation and physics reference.
+docs_dir: .site-source
+site_dir: .site
+use_directory_urls: true
+
+theme:
+  name: material
+  language: en
+  font: false
+  icon:
+    logo: material/cube-outline
+  palette:
+    - scheme: default
+      primary: custom
+      accent: teal
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - scheme: slate
+      primary: custom
+      accent: teal
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+
+plugins:
+  - search:
+      lang: en
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.superfences
+
+extra_css:
+  - assets/stylesheets/bsam.css
+
+extra:
+  generator: false
+
+validation:
+  nav:
+    omitted_files: ignore
+  links:
+    not_found: warn
+    anchors: warn
+    unrecognized_links: warn
+
+nav:
+  - Overview: index.md
+  - Input API:
+      - Input language: docs/reference/input-format.md
+      - Geometry and clusters: docs/reference/geometry-and-clusters.md
+      - Inclusions and approximation: docs/reference/inclusions-and-approximation.md
+      - Connections: docs/reference/connections.md
+      - Solver and boundary controls: docs/reference/solver-controls.md
+      - Materials: docs/reference/materials.md
+      - Failure and cracks: docs/reference/failure-and-cracks.md
+      - Functions and tables: docs/reference/functions-and-tables.md
+      - Moisture coupling: docs/reference/moisture.md
+      - Outputs: docs/reference/outputs.md
+  - Guides:
+      - Running and building: docs/guides/running-and-building.md
+      - Worked examples: docs/guides/worked-examples.md
+      - Physics and literature: docs/guides/physics-and-literature.md
+      - Library API: docs/guides/library-api.md
+  - Source API:
+      - Source-file catalogue: docs/source-api/index.md
+      - Alphabetical routine index: docs/appendices/routine-index.md
+      - Parser records: docs/appendices/parser-records.md
+  - Evidence:
+      - Evidence and scope: docs/appendices/evidence-and-scope.md
+      - Known differences: docs/appendices/known-differences.md
+      - Primary input corpus: docs/appendices/input-corpus.md
+      - Auxiliary input corpus: docs/appendices/auxiliary-input-corpus.md
+      - Documentation validation: docs/appendices/documentation-validation.md
+      - Example validation: docs/appendices/example-validation.md
+  - Maintaining:
+      - Contributions: CONTRIBUTING.md
+      - Private hosting: HOSTING.md
+      - Attribution: NOTICE.md

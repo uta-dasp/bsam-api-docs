@@ -1,0 +1,90 @@
+# Original synthetic BSAM API documentation example.
+# Unit cube, E=1000, nu=0.25, axial prescribed displacement 0.001.
+# Source-reviewed; see docs/guides/worked-examples.md for validation status.
+INPUT
+3
+END INPUT
+
+SOLVER
+8
+2
+END SOLVER
+
+BOUNDARY
+*type
+mechanical
+*status
+new run
+*name
+elastic_cube
+*boundary conditions
+type=disp, comp=x, name=left_x, value=0, nset=cube.left
+type=disp, comp=x, name=right_x, value=0.001, nset=cube.right
+type=disp, comp=y, name=origin_y, value=0, nset=cube.origin
+type=disp, comp=z, name=origin_z, value=0, nset=cube.origin
+type=disp, comp=z, name=edge_z, value=0, nset=cube.edgepoint
+*loading sequence
+type=static, name=ramp, nstep=10, incr=0.1
+*convergence
+relative=1e-8
+maxiterations=50
+*output
+type=data_file, clusters=all, format=tecplot, intermediate=0
+type=sum_force, nsets=cube.right
+END BOUNDARY
+
+CONSTITUTIVE
+1
+1 1 0
+END CONSTITUTIVE
+
+FAILURE
+4
+END FAILURE
+
+MATERIALS
+10
+1000 0.25 0
+1000000 1000000 1000000
+END MATERIALS
+
+CLUSTERS
+*TYPE
+solid
+*DIMENSION
+8 1 4 0
+*NAME
+cube
+*CONSTITUTIVE
+1
+*NODE
+1, 0, 0, 0
+2, 1, 0, 0
+3, 1, 1, 0
+4, 0, 1, 0
+5, 0, 0, 1
+6, 1, 0, 1
+7, 1, 1, 1
+8, 0, 1, 1
+*ELEMENT, TYPE=C3D8, ELSET=all
+1, 1, 2, 3, 4, 5, 6, 7, 8
+*NSET, NSET=left
+1,4,5,8
+*NSET, NSET=right
+2,3,6,7
+*NSET, NSET=origin
+1
+*NSET, NSET=edgepoint
+4
+*ORIENTATION, NAME=ORI-ELE
+all, 1,0,0, 0,0,1, 0.5
+*SELECTION, ID=1, TYPE=NODE
+left
+*SELECTION, ID=2, TYPE=NODE
+right
+*SELECTION, ID=3, TYPE=NODE
+origin
+*SELECTION, ID=4, TYPE=NODE
+edgepoint
+*STOP
+END CLUSTERS

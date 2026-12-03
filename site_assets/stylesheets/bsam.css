@@ -1,0 +1,30 @@
+:root {
+  --md-primary-fg-color: #102c42;
+  --md-primary-fg-color--light: #244a65;
+  --md-primary-fg-color--dark: #071e2e;
+  --md-accent-fg-color: #008c87;
+  --md-text-font: "Segoe UI", system-ui, -apple-system, sans-serif;
+  --md-code-font: Consolas, "Cascadia Mono", monospace;
+}
+
+.md-typeset { font-size: .85rem; line-height: 1.65; }
+.md-typeset h1 { color: var(--md-primary-fg-color); font-weight: 700; letter-spacing: -.035em; }
+[data-md-color-scheme="slate"] .md-typeset h1 { color: #e5f3fa; }
+.md-typeset h2 { font-weight: 650; letter-spacing: -.02em; }
+.md-typeset code { font-size: .86em; }
+.md-typeset pre code { line-height: 1.65; }
+.md-typeset table:not([class]) { font-size: .75rem; }
+.md-typeset table:not([class]) th { background: #102c42; color: #fff; }
+.md-typeset table:not([class]) tbody tr:hover { background: rgb(0 140 135 / 5%); }
+.md-header { box-shadow: 0 2px 12px rgb(7 30 46 / 16%); }
+.md-header__title { font-weight: 700; letter-spacing: -.02em; }
+.md-grid { max-width: 88rem; }
+.md-sidebar--secondary { font-size: .75rem; }
+.md-typeset a { text-underline-offset: .18em; }
+.md-typeset a:hover { text-decoration: underline; }
+.md-typeset .admonition { font-size: .8rem; }
+
+@media (max-width: 44.99em) {
+  .md-typeset { font-size: .82rem; }
+  .md-typeset table:not([class]) { font-size: .72rem; }
+}

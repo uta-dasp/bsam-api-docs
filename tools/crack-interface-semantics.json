@@ -1,0 +1,1078 @@
+{
+  "source/crack_library/source/CPreCrack.cpp::init_": {
+    "purpose": "Append a eight-node hexahedral crack entity, copy nodal coordinates and nodal material directions, convert supplied 1-based connectivity to zero-based, and build element-neighbor information. Uses global state; call the matching DELETEENTITY variant to release it.",
+    "arguments": {
+      "*n": "Input number of nodes; Nod, v1 and v2 each contain 3*n contiguous double entries.",
+      "n": "Input number of nodes; Nod, v1 and v2 each contain 3*n contiguous double entries.",
+      "*e": "Input number of elements.",
+      "e": "Input number of elements.",
+      "*Hex": "Input 8*e connectivity integers, eight node positions per hexahedron, each 1-based.",
+      "hex": "Input 8*e connectivity integers, eight node positions per hexahedron, each 1-based.",
+      "*Nod": "Input coordinates laid out x,y,z for node 1, then node 2, and so on; 3*n entries in model length units.",
+      "nod": "Input coordinates laid out x,y,z for node 1, then node 2, and so on; 3*n entries in model length units.",
+      "*v1": "Input first/material direction laid out as three components per node; used by fiber-based crack orientation.",
+      "v1": "Input first/material direction laid out as three components per node; used by fiber-based crack orientation.",
+      "*v2": "Input second direction laid out as three components per node; stored as nx for crack-plane construction.",
+      "v2": "Input second direction laid out as three components per node; stored as nx for crack-plane construction.",
+      "*opt": "Input crack-zone/length rule stored as opt_zone; 0 selects finite tier-limited propagation in the shown growth code.",
+      "opt": "Input crack-zone/length rule stored as opt_zone; 0 selects finite tier-limited propagation in the shown growth code.",
+      "*min": "Input lower bound g_Min on the discrete growth-tier limit; INSERTCRACK clamps its g argument to at least this value.",
+      "min": "Input lower bound g_Min on the discrete growth-tier limit; INSERTCRACK clamps its g argument to at least this value."
+    }
+  },
+  "source/crack_library/source/CPreCrack.cpp::INIT": {
+    "purpose": "Append a eight-node hexahedral crack entity, copy nodal coordinates and nodal material directions, convert supplied 1-based connectivity to zero-based, and build element-neighbor information. Uses global state; call the matching DELETEENTITY variant to release it.",
+    "arguments": {
+      "*n": "Input number of nodes; Nod, v1 and v2 each contain 3*n contiguous double entries.",
+      "n": "Input number of nodes; Nod, v1 and v2 each contain 3*n contiguous double entries.",
+      "*e": "Input number of elements.",
+      "e": "Input number of elements.",
+      "*Hex": "Input 8*e connectivity integers, eight node positions per hexahedron, each 1-based.",
+      "hex": "Input 8*e connectivity integers, eight node positions per hexahedron, each 1-based.",
+      "*Nod": "Input coordinates laid out x,y,z for node 1, then node 2, and so on; 3*n entries in model length units.",
+      "nod": "Input coordinates laid out x,y,z for node 1, then node 2, and so on; 3*n entries in model length units.",
+      "*v1": "Input first/material direction laid out as three components per node; used by fiber-based crack orientation.",
+      "v1": "Input first/material direction laid out as three components per node; used by fiber-based crack orientation.",
+      "*v2": "Input second direction laid out as three components per node; stored as nx for crack-plane construction.",
+      "v2": "Input second direction laid out as three components per node; stored as nx for crack-plane construction.",
+      "*opt": "Input crack-zone/length rule stored as opt_zone; 0 selects finite tier-limited propagation in the shown growth code.",
+      "opt": "Input crack-zone/length rule stored as opt_zone; 0 selects finite tier-limited propagation in the shown growth code.",
+      "*min": "Input lower bound g_Min on the discrete growth-tier limit; INSERTCRACK clamps its g argument to at least this value.",
+      "min": "Input lower bound g_Min on the discrete growth-tier limit; INSERTCRACK clamps its g argument to at least this value."
+    }
+  },
+  "source/crack_library/source/CPreCrack.cpp::init_ele_": {
+    "purpose": "Append a eight-node hexahedral crack entity with element-based material directions. Nodal direction vectors are zeroed; v1/v2 supply three components for each element rather than each node. Builds element-neighbor information.",
+    "arguments": {
+      "*n": "Input number of nodes; Nod contains 3*n doubles.",
+      "n": "Input number of nodes; Nod contains 3*n doubles.",
+      "*e": "Input number of elements; v1 and v2 each contain 3*e doubles.",
+      "e": "Input number of elements; v1 and v2 each contain 3*e doubles.",
+      "*Hex": "Input 8*e connectivity integers, eight node positions per hexahedron, each 1-based.",
+      "hex": "Input 8*e connectivity integers, eight node positions per hexahedron, each 1-based.",
+      "*Nod": "Input coordinates laid out x,y,z for node 1, then node 2, and so on; 3*n entries in model length units.",
+      "nod": "Input coordinates laid out x,y,z for node 1, then node 2, and so on; 3*n entries in model length units.",
+      "*v1": "Input first/material direction, three contiguous components per element (3*e doubles).",
+      "v1": "Input first/material direction, three contiguous components per element (3*e doubles).",
+      "*v2": "Input second direction, three contiguous components per element (3*e doubles).",
+      "v2": "Input second direction, three contiguous components per element (3*e doubles).",
+      "*opt": "Input crack-zone/length rule stored as opt_zone; 0 selects finite tier-limited propagation in the shown growth code.",
+      "opt": "Input crack-zone/length rule stored as opt_zone; 0 selects finite tier-limited propagation in the shown growth code.",
+      "*min": "Input lower bound g_Min on the discrete growth-tier limit; INSERTCRACK clamps its g argument to at least this value.",
+      "min": "Input lower bound g_Min on the discrete growth-tier limit; INSERTCRACK clamps its g argument to at least this value."
+    }
+  },
+  "source/crack_library/source/CPreCrack.cpp::INIT_ELE": {
+    "purpose": "Append a eight-node hexahedral crack entity with element-based material directions. Nodal direction vectors are zeroed; v1/v2 supply three components for each element rather than each node. Builds element-neighbor information.",
+    "arguments": {
+      "*n": "Input number of nodes; Nod contains 3*n doubles.",
+      "n": "Input number of nodes; Nod contains 3*n doubles.",
+      "*e": "Input number of elements; v1 and v2 each contain 3*e doubles.",
+      "e": "Input number of elements; v1 and v2 each contain 3*e doubles.",
+      "*Hex": "Input 8*e connectivity integers, eight node positions per hexahedron, each 1-based.",
+      "hex": "Input 8*e connectivity integers, eight node positions per hexahedron, each 1-based.",
+      "*Nod": "Input coordinates laid out x,y,z for node 1, then node 2, and so on; 3*n entries in model length units.",
+      "nod": "Input coordinates laid out x,y,z for node 1, then node 2, and so on; 3*n entries in model length units.",
+      "*v1": "Input first/material direction, three contiguous components per element (3*e doubles).",
+      "v1": "Input first/material direction, three contiguous components per element (3*e doubles).",
+      "*v2": "Input second direction, three contiguous components per element (3*e doubles).",
+      "v2": "Input second direction, three contiguous components per element (3*e doubles).",
+      "*opt": "Input crack-zone/length rule stored as opt_zone; 0 selects finite tier-limited propagation in the shown growth code.",
+      "opt": "Input crack-zone/length rule stored as opt_zone; 0 selects finite tier-limited propagation in the shown growth code.",
+      "*min": "Input lower bound g_Min on the discrete growth-tier limit; INSERTCRACK clamps its g argument to at least this value.",
+      "min": "Input lower bound g_Min on the discrete growth-tier limit; INSERTCRACK clamps its g argument to at least this value."
+    }
+  },
+  "source/crack_library/source/CPreCrack.cpp::insertcrack_": {
+    "purpose": "Initialize a cohesive crack at the selected element and insertion point, enforce the entity minimum growth-tier limit, then extend/partition the crack geometry. Sets dmin=0.2 and refreshes orientation vectors. If InitCohesive rejects insertion, f is left unchanged; initialize it before calling.",
+    "arguments": {
+      "*np": "Input discrete crack-gap/neighborhood tier parameter stored as nGap; this is not a physical length in model units.",
+      "np": "Input discrete crack-gap/neighborhood tier parameter stored as nGap; this is not a physical length in model units.",
+      "*n": "Input 1-based entity index in this crack library's global Entity_list, established by the corresponding INIT call; converted to zero-based internally. It is not automatically the same as a BSAM cluster number when only a subset has crack entities.",
+      "n": "Input 1-based entity index in this crack library's global Entity_list, established by the corresponding INIT call; converted to zero-based internally. It is not automatically the same as a BSAM cluster number when only a subset has crack entities.",
+      "*e": "Input 1-based element position within this entity; converted to zero-based. This indexes the initialization order, not an arbitrary element label.",
+      "e": "Input 1-based element position within this entity; converted to zero-based. This indexes the initialization order, not an arbitrary element label.",
+      "*g": "Input discrete growth-tier limit g_Rate, clamped to at least the entity g_Min.",
+      "g": "Input discrete growth-tier limit g_Rate, clamped to at least the entity g_Min.",
+      "u[3]": "Input three-component insertion point in the same coordinate system and length units as Nod.",
+      "u": "Input three-component insertion point in the same coordinate system and length units as Nod.",
+      "*f": "Output AddCohesive result only when initialization succeeds: positive cohesive-list element count on success, -1 on failed addition. Otherwise unchanged by this wrapper.",
+      "f": "Output AddCohesive result only when initialization succeeds: positive cohesive-list element count on success, -1 on failed addition. Otherwise unchanged by this wrapper."
+    }
+  },
+  "source/crack_library/source/CPreCrack.cpp::INSERTCRACK": {
+    "purpose": "Initialize a cohesive crack at the selected element and insertion point, enforce the entity minimum growth-tier limit, then extend/partition the crack geometry. Sets dmin=0.2 and refreshes orientation vectors. If InitCohesive rejects insertion, f is left unchanged; initialize it before calling.",
+    "arguments": {
+      "*np": "Input discrete crack-gap/neighborhood tier parameter stored as nGap; this is not a physical length in model units.",
+      "np": "Input discrete crack-gap/neighborhood tier parameter stored as nGap; this is not a physical length in model units.",
+      "*n": "Input 1-based entity index in this crack library's global Entity_list, established by the corresponding INIT call; converted to zero-based internally. It is not automatically the same as a BSAM cluster number when only a subset has crack entities.",
+      "n": "Input 1-based entity index in this crack library's global Entity_list, established by the corresponding INIT call; converted to zero-based internally. It is not automatically the same as a BSAM cluster number when only a subset has crack entities.",
+      "*e": "Input 1-based element position within this entity; converted to zero-based. This indexes the initialization order, not an arbitrary element label.",
+      "e": "Input 1-based element position within this entity; converted to zero-based. This indexes the initialization order, not an arbitrary element label.",
+      "*g": "Input discrete growth-tier limit g_Rate, clamped to at least the entity g_Min.",
+      "g": "Input discrete growth-tier limit g_Rate, clamped to at least the entity g_Min.",
+      "u[3]": "Input three-component insertion point in the same coordinate system and length units as Nod.",
+      "u": "Input three-component insertion point in the same coordinate system and length units as Nod.",
+      "*f": "Output AddCohesive result only when initialization succeeds: positive cohesive-list element count on success, -1 on failed addition. Otherwise unchanged by this wrapper.",
+      "f": "Output AddCohesive result only when initialization succeeds: positive cohesive-list element count on success, -1 on failed addition. Otherwise unchanged by this wrapper."
+    }
+  },
+  "source/crack_library/source/CPreCrack.cpp::deleteentity_": {
+    "purpose": "Delete all crack entities, their owned geometry/cohesive data, and clear this library's global Entity_list. Invalidates entity/node/element references from prior initialization; takes no selector.",
+    "arguments": {}
+  },
+  "source/crack_library/source/CPreCrack.cpp::DELETEENTITY": {
+    "purpose": "Delete all crack entities, their owned geometry/cohesive data, and clear this library's global Entity_list. Invalidates entity/node/element references from prior initialization; takes no selector.",
+    "arguments": {}
+  },
+  "source/crack_library/source/CPreCrack.cpp::setoption_": {
+    "purpose": "Set orientation mode, rotation angle and fixed normal for one existing crack entity. It stores these values for subsequent insertion/growth; it does not itself insert a crack.",
+    "arguments": {
+      "*n": "Input 1-based entity index in this crack library's global Entity_list, established by the corresponding INIT call; converted to zero-based internally. It is not automatically the same as a BSAM cluster number when only a subset has crack entities.",
+      "n": "Input 1-based entity index in this crack library's global Entity_list, established by the corresponding INIT call; converted to zero-based internally. It is not automatically the same as a BSAM cluster number when only a subset has crack entities.",
+      "*ori": "Input orientation rule: 0 derives the crack plane from material/fiber directions with angular rotation, 1 uses a fixed supplied normal, 2 uses evolving element normals.",
+      "ori": "Input orientation rule: 0 derives the crack plane from material/fiber directions with angular rotation, 1 uses a fixed supplied normal, 2 uses evolving element normals.",
+      "*ang": "Input orientation rotation angle in radians, consumed by adjustAngle; distinct from degree-valued input-deck angles that the Fortran caller may convert.",
+      "ang": "Input orientation rotation angle in radians, consumed by adjustAngle; distinct from degree-valued input-deck angles that the Fortran caller may convert.",
+      "norm[3]": "Input Three-component crack-normal vector in the mesh/global Cartesian frame; dimensionless direction components.",
+      "norm": "Input Three-component crack-normal vector in the mesh/global Cartesian frame; dimensionless direction components."
+    }
+  },
+  "source/crack_library/source/CPreCrack.cpp::SETOPTION": {
+    "purpose": "Set orientation mode, rotation angle and fixed normal for one existing crack entity. It stores these values for subsequent insertion/growth; it does not itself insert a crack.",
+    "arguments": {
+      "*n": "Input 1-based entity index in this crack library's global Entity_list, established by the corresponding INIT call; converted to zero-based internally. It is not automatically the same as a BSAM cluster number when only a subset has crack entities.",
+      "n": "Input 1-based entity index in this crack library's global Entity_list, established by the corresponding INIT call; converted to zero-based internally. It is not automatically the same as a BSAM cluster number when only a subset has crack entities.",
+      "*ori": "Input orientation rule: 0 derives the crack plane from material/fiber directions with angular rotation, 1 uses a fixed supplied normal, 2 uses evolving element normals.",
+      "ori": "Input orientation rule: 0 derives the crack plane from material/fiber directions with angular rotation, 1 uses a fixed supplied normal, 2 uses evolving element normals.",
+      "*ang": "Input orientation rotation angle in radians, consumed by adjustAngle; distinct from degree-valued input-deck angles that the Fortran caller may convert.",
+      "ang": "Input orientation rotation angle in radians, consumed by adjustAngle; distinct from degree-valued input-deck angles that the Fortran caller may convert.",
+      "norm[3]": "Input Three-component crack-normal vector in the mesh/global Cartesian frame; dimensionless direction components.",
+      "norm": "Input Three-component crack-normal vector in the mesh/global Cartesian frame; dimensionless direction components."
+    }
+  },
+  "source/crack_library/source/CPreCrack.cpp::getnodalvalue_": {
+    "purpose": "Return the node's signed crack-distance value and current zone code. Zone 1 forces negative absolute distance, zone 2 forces positive absolute distance; other zones preserve the stored sign.",
+    "arguments": {
+      "*n": "Input 1-based entity index in this crack library's global Entity_list, established by the corresponding INIT call; converted to zero-based internally. It is not automatically the same as a BSAM cluster number when only a subset has crack entities.",
+      "n": "Input 1-based entity index in this crack library's global Entity_list, established by the corresponding INIT call; converted to zero-based internally. It is not automatically the same as a BSAM cluster number when only a subset has crack entities.",
+      "*e": "Input 1-based node position within this entity; converted to zero-based. This indexes the initialization order, not an arbitrary mesh label.",
+      "e": "Input 1-based node position within this entity; converted to zero-based. This indexes the initialization order, not an arbitrary mesh label.",
+      "*dt": "Output signed distance/level-set value from CNoc::dt, in model length units where it represents distance. The wrapper enforces sign by zone for codes 1 and 2.",
+      "dt": "Output signed distance/level-set value from CNoc::dt, in model length units where it represents distance. The wrapper enforces sign by zone for codes 1 and 2.",
+      "*z": "Output nodal zone code stored by crack partitioning; 1 and 2 denote opposite crack sides and 0 is neutral/unsigned.",
+      "z": "Output nodal zone code stored by crack partitioning; 1 and 2 denote opposite crack sides and 0 is neutral/unsigned."
+    }
+  },
+  "source/crack_library/source/CPreCrack.cpp::GETNODALVALUE": {
+    "purpose": "Return the node's signed crack-distance value and current zone code. Zone 1 forces negative absolute distance, zone 2 forces positive absolute distance; other zones preserve the stored sign.",
+    "arguments": {
+      "*n": "Input 1-based entity index in this crack library's global Entity_list, established by the corresponding INIT call; converted to zero-based internally. It is not automatically the same as a BSAM cluster number when only a subset has crack entities.",
+      "n": "Input 1-based entity index in this crack library's global Entity_list, established by the corresponding INIT call; converted to zero-based internally. It is not automatically the same as a BSAM cluster number when only a subset has crack entities.",
+      "*e": "Input 1-based node position within this entity; converted to zero-based. This indexes the initialization order, not an arbitrary mesh label.",
+      "e": "Input 1-based node position within this entity; converted to zero-based. This indexes the initialization order, not an arbitrary mesh label.",
+      "*dt": "Output signed distance/level-set value from CNoc::dt, in model length units where it represents distance. The wrapper enforces sign by zone for codes 1 and 2.",
+      "dt": "Output signed distance/level-set value from CNoc::dt, in model length units where it represents distance. The wrapper enforces sign by zone for codes 1 and 2.",
+      "*z": "Output nodal zone code stored by crack partitioning; 1 and 2 denote opposite crack sides and 0 is neutral/unsigned.",
+      "z": "Output nodal zone code stored by crack partitioning; 1 and 2 denote opposite crack sides and 0 is neutral/unsigned."
+    }
+  },
+  "source/crack_library/source/CPreCrack.cpp::getelevalue_": {
+    "purpose": "Return the selected element's stored crack-normal vector and zone/twin indicator without changing state.",
+    "arguments": {
+      "*n": "Input 1-based entity index in this crack library's global Entity_list, established by the corresponding INIT call; converted to zero-based internally. It is not automatically the same as a BSAM cluster number when only a subset has crack entities.",
+      "n": "Input 1-based entity index in this crack library's global Entity_list, established by the corresponding INIT call; converted to zero-based internally. It is not automatically the same as a BSAM cluster number when only a subset has crack entities.",
+      "*e": "Input 1-based element position within this entity; converted to zero-based. This indexes the initialization order, not an arbitrary element label.",
+      "e": "Input 1-based element position within this entity; converted to zero-based. This indexes the initialization order, not an arbitrary element label.",
+      "*norm": "Output Three-component crack-normal vector in the mesh/global Cartesian frame; dimensionless direction components.",
+      "norm": "Output Three-component crack-normal vector in the mesh/global Cartesian frame; dimensionless direction components.",
+      "*twin": "Output element zone value. Despite its name it is not the number of enriched twins.",
+      "twin": "Output element zone value. Despite its name it is not the number of enriched twins."
+    }
+  },
+  "source/crack_library/source/CPreCrack.cpp::GETELEVALUE": {
+    "purpose": "Return the selected element's stored crack-normal vector and zone/twin indicator without changing state.",
+    "arguments": {
+      "*n": "Input 1-based entity index in this crack library's global Entity_list, established by the corresponding INIT call; converted to zero-based internally. It is not automatically the same as a BSAM cluster number when only a subset has crack entities.",
+      "n": "Input 1-based entity index in this crack library's global Entity_list, established by the corresponding INIT call; converted to zero-based internally. It is not automatically the same as a BSAM cluster number when only a subset has crack entities.",
+      "*e": "Input 1-based element position within this entity; converted to zero-based. This indexes the initialization order, not an arbitrary element label.",
+      "e": "Input 1-based element position within this entity; converted to zero-based. This indexes the initialization order, not an arbitrary element label.",
+      "*norm": "Output Three-component crack-normal vector in the mesh/global Cartesian frame; dimensionless direction components.",
+      "norm": "Output Three-component crack-normal vector in the mesh/global Cartesian frame; dimensionless direction components.",
+      "*twin": "Output element zone value. Despite its name it is not the number of enriched twins.",
+      "twin": "Output element zone value. Despite its name it is not the number of enriched twins."
+    }
+  },
+  "source/crack_library/source/CPreCrack.cpp::removecrack_": {
+    "purpose": "Remove idle cohesive crack groups whose constituent element damage does not exceed the supplied threshold, rebuild crack/zone geometry, and return whether removal occurred. This is a state-changing topology operation.",
+    "arguments": {
+      "*n": "Input 1-based entity index in this crack library's global Entity_list, established by the corresponding INIT call; converted to zero-based internally. It is not automatically the same as a BSAM cluster number when only a subset has crack entities.",
+      "n": "Input 1-based entity index in this crack library's global Entity_list, established by the corresponding INIT call; converted to zero-based internally. It is not automatically the same as a BSAM cluster number when only a subset has crack entities.",
+      "*val": "Input damage threshold stored as dmax; a crack is removable when no constituent element has damage greater than this value.",
+      "val": "Input damage threshold stored as dmax; a crack is removable when no constituent element has damage greater than this value.",
+      "*f": "Output 1 when at least one crack group was removed; -1 when none was removable.",
+      "f": "Output 1 when at least one crack group was removed; -1 when none was removable."
+    }
+  },
+  "source/crack_library/source/CPreCrack.cpp::REMOVECRACK": {
+    "purpose": "Remove idle cohesive crack groups whose constituent element damage does not exceed the supplied threshold, rebuild crack/zone geometry, and return whether removal occurred. This is a state-changing topology operation.",
+    "arguments": {
+      "*n": "Input 1-based entity index in this crack library's global Entity_list, established by the corresponding INIT call; converted to zero-based internally. It is not automatically the same as a BSAM cluster number when only a subset has crack entities.",
+      "n": "Input 1-based entity index in this crack library's global Entity_list, established by the corresponding INIT call; converted to zero-based internally. It is not automatically the same as a BSAM cluster number when only a subset has crack entities.",
+      "*val": "Input damage threshold stored as dmax; a crack is removable when no constituent element has damage greater than this value.",
+      "val": "Input damage threshold stored as dmax; a crack is removable when no constituent element has damage greater than this value.",
+      "*f": "Output 1 when at least one crack group was removed; -1 when none was removable.",
+      "f": "Output 1 when at least one crack group was removed; -1 when none was removable."
+    }
+  },
+  "source/crack_library/source/CPreCrack.cpp::writecrack_": {
+    "purpose": "Write all entities' crack restart geometry to a textual file: entity/node/element/crack counts, nodal zones and distances, element zone/damage-zone/tier/normals, and cohesive element/tier lists. Does not serialize the original mesh or all material damage state. Returns without writing when no entities exist; no explicit I/O status is returned.",
+    "arguments": {
+      "*str": "Input filename character pointer. The implementation constructs std::string(str) before truncating, so this C++ path expects a NUL-terminated accessible string; trim trailing Fortran padding deliberately.",
+      "str": "Input filename character pointer. The implementation constructs std::string(str) before truncating, so this C++ path expects a NUL-terminated accessible string; trim trailing Fortran padding deliberately.",
+      "str_len": "Input filename substring length passed by value as unsigned int; ordinary Fortran calls rely on a compiler-specific trailing character-length ABI, not a portable BIND(C) declaration."
+    }
+  },
+  "source/crack_library/source/CPreCrack.cpp::WRITECRACK": {
+    "purpose": "Write all entities' crack restart geometry to a textual file: entity/node/element/crack counts, nodal zones and distances, element zone/damage-zone/tier/normals, and cohesive element/tier lists. Does not serialize the original mesh or all material damage state. Returns without writing when no entities exist; no explicit I/O status is returned.",
+    "arguments": {
+      "*str": "Input filename character pointer. The implementation constructs std::string(str) before truncating, so this C++ path expects a NUL-terminated accessible string; trim trailing Fortran padding deliberately.",
+      "str": "Input filename character pointer. The implementation constructs std::string(str) before truncating, so this C++ path expects a NUL-terminated accessible string; trim trailing Fortran padding deliberately.",
+      "str_len": "Input filename substring length passed by value as unsigned int; ordinary Fortran calls rely on a compiler-specific trailing character-length ABI, not a portable BIND(C) declaration."
+    }
+  },
+  "source/crack_library/source/CPreCrack.cpp::readcrack_": {
+    "purpose": "Load crack geometry into already initialized entities of matching node/element counts. Deletes existing cohesive lists before attempting file open/validation, restores nodal signed zones/distances and cohesive topology, then marks active crack elements. Formatted extraction is used even though the stream is opened with ios::binary; this is the textual WRITECRACK format, not a portable binary schema.",
+    "arguments": {
+      "*str": "Input filename character pointer. The implementation constructs std::string(str) before truncating, so this C++ path expects a NUL-terminated accessible string; trim trailing Fortran padding deliberately.",
+      "str": "Input filename character pointer. The implementation constructs std::string(str) before truncating, so this C++ path expects a NUL-terminated accessible string; trim trailing Fortran padding deliberately.",
+      "*flg": "Output status: 1 initially/success path, -1 if no initialized entities, -2 if file open fails, -3 if entity count mismatches, -4 if a node/element count mismatches. Midstream malformed/truncated records are not comprehensively checked. Existing cohesive lists may already have been cleared when an error is returned.",
+      "flg": "Output status: 1 initially/success path, -1 if no initialized entities, -2 if file open fails, -3 if entity count mismatches, -4 if a node/element count mismatches. Midstream malformed/truncated records are not comprehensively checked. Existing cohesive lists may already have been cleared when an error is returned.",
+      "str_len": "Input filename substring length passed by value as unsigned int; ordinary Fortran calls rely on a compiler-specific trailing character-length ABI, not a portable BIND(C) declaration."
+    }
+  },
+  "source/crack_library/source/CPreCrack.cpp::READCRACK": {
+    "purpose": "Load crack geometry into already initialized entities of matching node/element counts. Deletes existing cohesive lists before attempting file open/validation, restores nodal signed zones/distances and cohesive topology, then marks active crack elements. Formatted extraction is used even though the stream is opened with ios::binary; this is the textual WRITECRACK format, not a portable binary schema.",
+    "arguments": {
+      "*str": "Input filename character pointer. The implementation constructs std::string(str) before truncating, so this C++ path expects a NUL-terminated accessible string; trim trailing Fortran padding deliberately.",
+      "str": "Input filename character pointer. The implementation constructs std::string(str) before truncating, so this C++ path expects a NUL-terminated accessible string; trim trailing Fortran padding deliberately.",
+      "*flg": "Output status: 1 initially/success path, -1 if no initialized entities, -2 if file open fails, -3 if entity count mismatches, -4 if a node/element count mismatches. Midstream malformed/truncated records are not comprehensively checked. Existing cohesive lists may already have been cleared when an error is returned.",
+      "flg": "Output status: 1 initially/success path, -1 if no initialized entities, -2 if file open fails, -3 if entity count mismatches, -4 if a node/element count mismatches. Midstream malformed/truncated records are not comprehensively checked. Existing cohesive lists may already have been cleared when an error is returned.",
+      "str_len": "Input filename substring length passed by value as unsigned int; ordinary Fortran calls rely on a compiler-specific trailing character-length ABI, not a portable BIND(C) declaration."
+    }
+  },
+  "source/crack_library/source/CPreCrack.cpp::putelevalue_": {
+    "purpose": "Update one element's damage scalar and, unless its tier is zero or damage-zone code is one, its evolving crack normal. A damage update still occurs when the normal-update guard returns early.",
+    "arguments": {
+      "*n": "Input 1-based entity index in this crack library's global Entity_list, established by the corresponding INIT call; converted to zero-based internally. It is not automatically the same as a BSAM cluster number when only a subset has crack entities.",
+      "n": "Input 1-based entity index in this crack library's global Entity_list, established by the corresponding INIT call; converted to zero-based internally. It is not automatically the same as a BSAM cluster number when only a subset has crack entities.",
+      "*e": "Input 1-based element position within this entity; converted to zero-based. This indexes the initialization order, not an arbitrary element label.",
+      "e": "Input 1-based element position within this entity; converted to zero-based. This indexes the initialization order, not an arbitrary element label.",
+      "*norm": "Input Three-component crack-normal vector in the mesh/global Cartesian frame; dimensionless direction components. Ignored for normal replacement when tier==0 or dzone==1.",
+      "norm": "Input Three-component crack-normal vector in the mesh/global Cartesian frame; dimensionless direction components. Ignored for normal replacement when tier==0 or dzone==1.",
+      "*damage": "Input element damage scalar copied to the crack library's element damage field; consumed by subsequent propagation/removal logic.",
+      "damage": "Input element damage scalar copied to the crack library's element damage field; consumed by subsequent propagation/removal logic."
+    }
+  },
+  "source/crack_library/source/CPreCrack.cpp::PUTELEVALUE": {
+    "purpose": "Update one element's damage scalar and, unless its tier is zero or damage-zone code is one, its evolving crack normal. A damage update still occurs when the normal-update guard returns early.",
+    "arguments": {
+      "*n": "Input 1-based entity index in this crack library's global Entity_list, established by the corresponding INIT call; converted to zero-based internally. It is not automatically the same as a BSAM cluster number when only a subset has crack entities.",
+      "n": "Input 1-based entity index in this crack library's global Entity_list, established by the corresponding INIT call; converted to zero-based internally. It is not automatically the same as a BSAM cluster number when only a subset has crack entities.",
+      "*e": "Input 1-based element position within this entity; converted to zero-based. This indexes the initialization order, not an arbitrary element label.",
+      "e": "Input 1-based element position within this entity; converted to zero-based. This indexes the initialization order, not an arbitrary element label.",
+      "*norm": "Input Three-component crack-normal vector in the mesh/global Cartesian frame; dimensionless direction components. Ignored for normal replacement when tier==0 or dzone==1.",
+      "norm": "Input Three-component crack-normal vector in the mesh/global Cartesian frame; dimensionless direction components. Ignored for normal replacement when tier==0 or dzone==1.",
+      "*damage": "Input element damage scalar copied to the crack library's element damage field; consumed by subsequent propagation/removal logic.",
+      "damage": "Input element damage scalar copied to the crack library's element damage field; consumed by subsequent propagation/removal logic."
+    }
+  },
+  "source/crack_library/source/CPreCrack.cpp::growcracks_": {
+    "purpose": "Propagate existing cohesive cracks in one entity through GrowCohesiveII, updating crack zones, distances, normals and damage neighborhoods. Its internal algorithm grows multiple cracks without merging; no new seed point is provided here.",
+    "arguments": {
+      "*n": "Input 1-based entity index in this crack library's global Entity_list, established by the corresponding INIT call; converted to zero-based internally. It is not automatically the same as a BSAM cluster number when only a subset has crack entities.",
+      "n": "Input 1-based entity index in this crack library's global Entity_list, established by the corresponding INIT call; converted to zero-based internally. It is not automatically the same as a BSAM cluster number when only a subset has crack entities.",
+      "*f": "Output -1 if no cohesive crack groups exist, otherwise the largest per-crack growth return from this update (zero when no growth). It is not a sum over all cracks.",
+      "f": "Output -1 if no cohesive crack groups exist, otherwise the largest per-crack growth return from this update (zero when no growth). It is not a sum over all cracks."
+    }
+  },
+  "source/crack_library/source/CPreCrack.cpp::GROWCRACKS": {
+    "purpose": "Propagate existing cohesive cracks in one entity through GrowCohesiveII, updating crack zones, distances, normals and damage neighborhoods. Its internal algorithm grows multiple cracks without merging; no new seed point is provided here.",
+    "arguments": {
+      "*n": "Input 1-based entity index in this crack library's global Entity_list, established by the corresponding INIT call; converted to zero-based internally. It is not automatically the same as a BSAM cluster number when only a subset has crack entities.",
+      "n": "Input 1-based entity index in this crack library's global Entity_list, established by the corresponding INIT call; converted to zero-based internally. It is not automatically the same as a BSAM cluster number when only a subset has crack entities.",
+      "*f": "Output -1 if no cohesive crack groups exist, otherwise the largest per-crack growth return from this update (zero when no growth). It is not a sum over all cracks.",
+      "f": "Output -1 if no cohesive crack groups exist, otherwise the largest per-crack growth return from this update (zero when no growth). It is not a sum over all cracks."
+    }
+  },
+  "source/crack_library/source/CPreCrack.cpp::putnodaldamage_": {
+    "purpose": "Store one nodal damage scalar for subsequent crack propagation/damage updates; this wrapper does not itself advance a crack.",
+    "arguments": {
+      "*n": "Input 1-based entity index in this crack library's global Entity_list, established by the corresponding INIT call; converted to zero-based internally. It is not automatically the same as a BSAM cluster number when only a subset has crack entities.",
+      "n": "Input 1-based entity index in this crack library's global Entity_list, established by the corresponding INIT call; converted to zero-based internally. It is not automatically the same as a BSAM cluster number when only a subset has crack entities.",
+      "*e": "Input 1-based node position within this entity; converted to zero-based. This indexes the initialization order, not an arbitrary mesh label.",
+      "e": "Input 1-based node position within this entity; converted to zero-based. This indexes the initialization order, not an arbitrary mesh label.",
+      "*dmg": "Input nodal damage value copied directly into CNoc::dmg; no range clamp is performed by this wrapper.",
+      "dmg": "Input nodal damage value copied directly into CNoc::dmg; no range clamp is performed by this wrapper."
+    }
+  },
+  "source/crack_library/source/CPreCrack.cpp::PUTNODALDAMAGE": {
+    "purpose": "Store one nodal damage scalar for subsequent crack propagation/damage updates; this wrapper does not itself advance a crack.",
+    "arguments": {
+      "*n": "Input 1-based entity index in this crack library's global Entity_list, established by the corresponding INIT call; converted to zero-based internally. It is not automatically the same as a BSAM cluster number when only a subset has crack entities.",
+      "n": "Input 1-based entity index in this crack library's global Entity_list, established by the corresponding INIT call; converted to zero-based internally. It is not automatically the same as a BSAM cluster number when only a subset has crack entities.",
+      "*e": "Input 1-based node position within this entity; converted to zero-based. This indexes the initialization order, not an arbitrary mesh label.",
+      "e": "Input 1-based node position within this entity; converted to zero-based. This indexes the initialization order, not an arbitrary mesh label.",
+      "*dmg": "Input nodal damage value copied directly into CNoc::dmg; no range clamp is performed by this wrapper.",
+      "dmg": "Input nodal damage value copied directly into CNoc::dmg; no range clamp is performed by this wrapper."
+    }
+  },
+  "source/crack_library_reduced_spacing/source/CPreCrack.cpp::init_s_": {
+    "purpose": "Append a reduced-spacing C3D8 crack entity, store coordinates/connectivity and nodal material directions, set the shared step-conversion option, and build neighbors. C3D8 and C3D10 entities share this reduced-spacing library's Entity_list.",
+    "arguments": {
+      "*n": "Input node count; Nod contains 3*n doubles.",
+      "n": "Input node count; Nod contains 3*n doubles.",
+      "*e": "Input element count.",
+      "e": "Input element count.",
+      "*Hex": "Input eight 1-based node positions per C3D8 element, 8*e integers.",
+      "hex": "Input eight 1-based node positions per C3D8 element, 8*e integers.",
+      "*Nod": "Input nodal coordinates, three contiguous doubles per node, in model length units.",
+      "nod": "Input nodal coordinates, three contiguous doubles per node, in model length units.",
+      "*v1": "Input first/material direction, three doubles per node (3*n entries).",
+      "v1": "Input first/material direction, three doubles per node (3*n entries).",
+      "*v2": "Input second/surface direction, three doubles per node (3*n entries).",
+      "v2": "Input second/surface direction, three doubles per node (3*n entries).",
+      "*h_opt": "Input step-function conversion option stored on the shared CCrack object and used when converting nodal crack-distance fields into enrichment step values.",
+      "h_opt": "Input step-function conversion option stored on the shared CCrack object and used when converting nodal crack-distance fields into enrichment step values."
+    }
+  },
+  "source/crack_library_reduced_spacing/source/CPreCrack.cpp::INIT_S": {
+    "purpose": "Append a reduced-spacing C3D8 crack entity, store coordinates/connectivity and nodal material directions, set the shared step-conversion option, and build neighbors. C3D8 and C3D10 entities share this reduced-spacing library's Entity_list.",
+    "arguments": {
+      "*n": "Input node count; Nod contains 3*n doubles.",
+      "n": "Input node count; Nod contains 3*n doubles.",
+      "*e": "Input element count.",
+      "e": "Input element count.",
+      "*Hex": "Input eight 1-based node positions per C3D8 element, 8*e integers.",
+      "hex": "Input eight 1-based node positions per C3D8 element, 8*e integers.",
+      "*Nod": "Input nodal coordinates, three contiguous doubles per node, in model length units.",
+      "nod": "Input nodal coordinates, three contiguous doubles per node, in model length units.",
+      "*v1": "Input first/material direction, three doubles per node (3*n entries).",
+      "v1": "Input first/material direction, three doubles per node (3*n entries).",
+      "*v2": "Input second/surface direction, three doubles per node (3*n entries).",
+      "v2": "Input second/surface direction, three doubles per node (3*n entries).",
+      "*h_opt": "Input step-function conversion option stored on the shared CCrack object and used when converting nodal crack-distance fields into enrichment step values.",
+      "h_opt": "Input step-function conversion option stored on the shared CCrack object and used when converting nodal crack-distance fields into enrichment step values."
+    }
+  },
+  "source/crack_library_reduced_spacing/source/CPreCrack.cpp::init_ele_s_": {
+    "purpose": "Append a reduced-spacing C3D8 crack entity, store coordinates/connectivity and element-based material directions, set the shared step-conversion option, and build neighbors. C3D8 and C3D10 entities share this reduced-spacing library's Entity_list.",
+    "arguments": {
+      "*n": "Input node count; Nod contains 3*n doubles.",
+      "n": "Input node count; Nod contains 3*n doubles.",
+      "*e": "Input element count.",
+      "e": "Input element count.",
+      "*Hex": "Input eight 1-based node positions per C3D8 element, 8*e integers.",
+      "hex": "Input eight 1-based node positions per C3D8 element, 8*e integers.",
+      "*Nod": "Input nodal coordinates, three contiguous doubles per node, in model length units.",
+      "nod": "Input nodal coordinates, three contiguous doubles per node, in model length units.",
+      "*v1": "Input first/material direction, three doubles per element (3*e entries).",
+      "v1": "Input first/material direction, three doubles per element (3*e entries).",
+      "*v2": "Input second/surface direction, three doubles per element (3*e entries).",
+      "v2": "Input second/surface direction, three doubles per element (3*e entries).",
+      "*h_opt": "Input step-function conversion option stored on the shared CCrack object and used when converting nodal crack-distance fields into enrichment step values.",
+      "h_opt": "Input step-function conversion option stored on the shared CCrack object and used when converting nodal crack-distance fields into enrichment step values."
+    }
+  },
+  "source/crack_library_reduced_spacing/source/CPreCrack.cpp::INIT_ELE_S": {
+    "purpose": "Append a reduced-spacing C3D8 crack entity, store coordinates/connectivity and element-based material directions, set the shared step-conversion option, and build neighbors. C3D8 and C3D10 entities share this reduced-spacing library's Entity_list.",
+    "arguments": {
+      "*n": "Input node count; Nod contains 3*n doubles.",
+      "n": "Input node count; Nod contains 3*n doubles.",
+      "*e": "Input element count.",
+      "e": "Input element count.",
+      "*Hex": "Input eight 1-based node positions per C3D8 element, 8*e integers.",
+      "hex": "Input eight 1-based node positions per C3D8 element, 8*e integers.",
+      "*Nod": "Input nodal coordinates, three contiguous doubles per node, in model length units.",
+      "nod": "Input nodal coordinates, three contiguous doubles per node, in model length units.",
+      "*v1": "Input first/material direction, three doubles per element (3*e entries).",
+      "v1": "Input first/material direction, three doubles per element (3*e entries).",
+      "*v2": "Input second/surface direction, three doubles per element (3*e entries).",
+      "v2": "Input second/surface direction, three doubles per element (3*e entries).",
+      "*h_opt": "Input step-function conversion option stored on the shared CCrack object and used when converting nodal crack-distance fields into enrichment step values.",
+      "h_opt": "Input step-function conversion option stored on the shared CCrack object and used when converting nodal crack-distance fields into enrichment step values."
+    }
+  },
+  "source/crack_library_reduced_spacing/source/CPreCrack.cpp::init_ts_": {
+    "purpose": "Append a reduced-spacing C3D10 crack entity, store coordinates/connectivity and nodal material directions, set the shared step-conversion option, and build neighbors. C3D8 and C3D10 entities share this reduced-spacing library's Entity_list.",
+    "arguments": {
+      "* n": "Input node count; Nod contains 3*n doubles.",
+      "n": "Input node count; Nod contains 3*n doubles.",
+      "* e": "Input element count.",
+      "e": "Input element count.",
+      "* Tet": "Input four 1-based corner positions and six midside positions per C3D10 element, 10*e integers.",
+      "tet": "Input four 1-based corner positions and six midside positions per C3D10 element, 10*e integers.",
+      "* Nod": "Input nodal coordinates, three contiguous doubles per node, in model length units.",
+      "nod": "Input nodal coordinates, three contiguous doubles per node, in model length units.",
+      "* v1": "Input first/material direction, three doubles per node (3*n entries).",
+      "v1": "Input first/material direction, three doubles per node (3*n entries).",
+      "* v2": "Input second/surface direction, three doubles per node (3*n entries).",
+      "v2": "Input second/surface direction, three doubles per node (3*n entries).",
+      "* h_opt": "Input step-function conversion option stored on the shared CCrack object and used when converting nodal crack-distance fields into enrichment step values.",
+      "h_opt": "Input step-function conversion option stored on the shared CCrack object and used when converting nodal crack-distance fields into enrichment step values."
+    }
+  },
+  "source/crack_library_reduced_spacing/source/CPreCrack.cpp::INIT_TS": {
+    "purpose": "Append a reduced-spacing C3D10 crack entity, store coordinates/connectivity and nodal material directions, set the shared step-conversion option, and build neighbors. C3D8 and C3D10 entities share this reduced-spacing library's Entity_list.",
+    "arguments": {
+      "* n": "Input node count; Nod contains 3*n doubles.",
+      "n": "Input node count; Nod contains 3*n doubles.",
+      "* e": "Input element count.",
+      "e": "Input element count.",
+      "* Tet": "Input four 1-based corner positions and six midside positions per C3D10 element, 10*e integers.",
+      "tet": "Input four 1-based corner positions and six midside positions per C3D10 element, 10*e integers.",
+      "* Nod": "Input nodal coordinates, three contiguous doubles per node, in model length units.",
+      "nod": "Input nodal coordinates, three contiguous doubles per node, in model length units.",
+      "* v1": "Input first/material direction, three doubles per node (3*n entries).",
+      "v1": "Input first/material direction, three doubles per node (3*n entries).",
+      "* v2": "Input second/surface direction, three doubles per node (3*n entries).",
+      "v2": "Input second/surface direction, three doubles per node (3*n entries).",
+      "* h_opt": "Input step-function conversion option stored on the shared CCrack object and used when converting nodal crack-distance fields into enrichment step values.",
+      "h_opt": "Input step-function conversion option stored on the shared CCrack object and used when converting nodal crack-distance fields into enrichment step values."
+    }
+  },
+  "source/crack_library_reduced_spacing/source/CPreCrack.cpp::init_ele_ts_": {
+    "purpose": "Append a reduced-spacing C3D10 crack entity, store coordinates/connectivity and element-based material directions, set the shared step-conversion option, and build neighbors. C3D8 and C3D10 entities share this reduced-spacing library's Entity_list.",
+    "arguments": {
+      "* n": "Input node count; Nod contains 3*n doubles.",
+      "n": "Input node count; Nod contains 3*n doubles.",
+      "* e": "Input element count.",
+      "e": "Input element count.",
+      "* Tet": "Input four 1-based corner positions and six midside positions per C3D10 element, 10*e integers.",
+      "tet": "Input four 1-based corner positions and six midside positions per C3D10 element, 10*e integers.",
+      "* Nod": "Input nodal coordinates, three contiguous doubles per node, in model length units.",
+      "nod": "Input nodal coordinates, three contiguous doubles per node, in model length units.",
+      "* v1": "Input first/material direction, three doubles per element (3*e entries).",
+      "v1": "Input first/material direction, three doubles per element (3*e entries).",
+      "* v2": "Input second/surface direction, three doubles per element (3*e entries).",
+      "v2": "Input second/surface direction, three doubles per element (3*e entries).",
+      "* h_opt": "Input step-function conversion option stored on the shared CCrack object and used when converting nodal crack-distance fields into enrichment step values.",
+      "h_opt": "Input step-function conversion option stored on the shared CCrack object and used when converting nodal crack-distance fields into enrichment step values."
+    }
+  },
+  "source/crack_library_reduced_spacing/source/CPreCrack.cpp::INIT_ELE_TS": {
+    "purpose": "Append a reduced-spacing C3D10 crack entity, store coordinates/connectivity and element-based material directions, set the shared step-conversion option, and build neighbors. C3D8 and C3D10 entities share this reduced-spacing library's Entity_list.",
+    "arguments": {
+      "* n": "Input node count; Nod contains 3*n doubles.",
+      "n": "Input node count; Nod contains 3*n doubles.",
+      "* e": "Input element count.",
+      "e": "Input element count.",
+      "* Tet": "Input four 1-based corner positions and six midside positions per C3D10 element, 10*e integers.",
+      "tet": "Input four 1-based corner positions and six midside positions per C3D10 element, 10*e integers.",
+      "* Nod": "Input nodal coordinates, three contiguous doubles per node, in model length units.",
+      "nod": "Input nodal coordinates, three contiguous doubles per node, in model length units.",
+      "* v1": "Input first/material direction, three doubles per element (3*e entries).",
+      "v1": "Input first/material direction, three doubles per element (3*e entries).",
+      "* v2": "Input second/surface direction, three doubles per element (3*e entries).",
+      "v2": "Input second/surface direction, three doubles per element (3*e entries).",
+      "* h_opt": "Input step-function conversion option stored on the shared CCrack object and used when converting nodal crack-distance fields into enrichment step values.",
+      "h_opt": "Input step-function conversion option stored on the shared CCrack object and used when converting nodal crack-distance fields into enrichment step values."
+    }
+  },
+  "source/crack_library_reduced_spacing/source/CPreCrack.cpp::insertcrack_s_": {
+    "purpose": "Seed a reduced-spacing crack for a C3D8/C3D10 entity, set spacing/orientation/minimum-length/merging rules, normalize the caller's normal in place, and run InsertCrack. Initializes isCrack=-1 before entity validation and returns 1 only after successful insertion; this interface differs from legacy INSERTCRACK.",
+    "arguments": {
+      "*ngap": "Input discrete gap-control count; absolute value sets both entity hGap and CCrack nGap. nGap 0/1 permits branching behavior; 2 uses same-zone/neighbor exclusion; larger counts use gap checks in InsertCrack.",
+      "ngap": "Input discrete gap-control count; absolute value sets both entity hGap and CCrack nGap. nGap 0/1 permits branching behavior; 2 uses same-zone/neighbor exclusion; larger counts use gap checks in InsertCrack.",
+      "*ent": "Input 1-based entity index in this crack library's global Entity_list, established by the corresponding INIT call; converted to zero-based internally. It is not automatically the same as a BSAM cluster number when only a subset has crack entities.",
+      "ent": "Input 1-based entity index in this crack library's global Entity_list, established by the corresponding INIT call; converted to zero-based internally. It is not automatically the same as a BSAM cluster number when only a subset has crack entities.",
+      "*ele": "Input 1-based element position within this entity; converted to zero-based. This indexes the initialization order, not an arbitrary element label.",
+      "ele": "Input 1-based element position within this entity; converted to zero-based. This indexes the initialization order, not an arbitrary element label.",
+      "norm[]": "Input/output three-component crack normal; normalized in place, then stored as the fixed normal for mode 1. Supply a nonzero vector.",
+      "norm": "Input/output three-component crack normal; normalized in place, then stored as the fixed normal for mode 1. Supply a nonzero vector.",
+      "* min_Length": "Input integer minimum crack length measured by the crack-element list count, not physical length units.",
+      "min_length": "Input integer minimum crack length measured by the crack-element list count, not physical length units.",
+      "u[]": "Input three-component seed point in mesh/global coordinates and model length units.",
+      "u": "Input three-component seed point in mesh/global coordinates and model length units.",
+      "*ang": "Input orientation rotation angle in radians, consumed by adjustAngle; distinct from degree-valued input-deck angles that the Fortran caller may convert.",
+      "ang": "Input orientation rotation angle in radians, consumed by adjustAngle; distinct from degree-valued input-deck angles that the Fortran caller may convert.",
+      "*oriCrack": "Input orientation rule: 0 derives the crack plane from material/fiber directions with angular rotation, 1 uses a fixed supplied normal, 2 uses evolving element normals.",
+      "oricrack": "Input orientation rule: 0 derives the crack plane from material/fiber directions with angular rotation, 1 uses a fixed supplied normal, 2 uses evolving element normals.",
+      "*isCrack": "Output 1 on successful insertion, -1 on rejected insertion or invalid entity index.",
+      "iscrack": "Output 1 on successful insertion, -1 on rejected insertion or invalid entity index.",
+      "* opt_merge": "Input merging control: zero forbids same-type crack merging in the shown growth checks; nonzero permits that path.",
+      "opt_merge": "Input merging control: zero forbids same-type crack merging in the shown growth checks; nonzero permits that path."
+    }
+  },
+  "source/crack_library_reduced_spacing/source/CPreCrack.cpp::INSERTCRACK_S": {
+    "purpose": "Seed a reduced-spacing crack for a C3D8/C3D10 entity, set spacing/orientation/minimum-length/merging rules, normalize the caller's normal in place, and run InsertCrack. Initializes isCrack=-1 before entity validation and returns 1 only after successful insertion; this interface differs from legacy INSERTCRACK.",
+    "arguments": {
+      "*ngap": "Input discrete gap-control count; absolute value sets both entity hGap and CCrack nGap. nGap 0/1 permits branching behavior; 2 uses same-zone/neighbor exclusion; larger counts use gap checks in InsertCrack.",
+      "ngap": "Input discrete gap-control count; absolute value sets both entity hGap and CCrack nGap. nGap 0/1 permits branching behavior; 2 uses same-zone/neighbor exclusion; larger counts use gap checks in InsertCrack.",
+      "*ent": "Input 1-based entity index in this crack library's global Entity_list, established by the corresponding INIT call; converted to zero-based internally. It is not automatically the same as a BSAM cluster number when only a subset has crack entities.",
+      "ent": "Input 1-based entity index in this crack library's global Entity_list, established by the corresponding INIT call; converted to zero-based internally. It is not automatically the same as a BSAM cluster number when only a subset has crack entities.",
+      "*ele": "Input 1-based element position within this entity; converted to zero-based. This indexes the initialization order, not an arbitrary element label.",
+      "ele": "Input 1-based element position within this entity; converted to zero-based. This indexes the initialization order, not an arbitrary element label.",
+      "norm[]": "Input/output three-component crack normal; normalized in place, then stored as the fixed normal for mode 1. Supply a nonzero vector.",
+      "norm": "Input/output three-component crack normal; normalized in place, then stored as the fixed normal for mode 1. Supply a nonzero vector.",
+      "* min_Length": "Input integer minimum crack length measured by the crack-element list count, not physical length units.",
+      "min_length": "Input integer minimum crack length measured by the crack-element list count, not physical length units.",
+      "u[]": "Input three-component seed point in mesh/global coordinates and model length units.",
+      "u": "Input three-component seed point in mesh/global coordinates and model length units.",
+      "*ang": "Input orientation rotation angle in radians, consumed by adjustAngle; distinct from degree-valued input-deck angles that the Fortran caller may convert.",
+      "ang": "Input orientation rotation angle in radians, consumed by adjustAngle; distinct from degree-valued input-deck angles that the Fortran caller may convert.",
+      "*oriCrack": "Input orientation rule: 0 derives the crack plane from material/fiber directions with angular rotation, 1 uses a fixed supplied normal, 2 uses evolving element normals.",
+      "oricrack": "Input orientation rule: 0 derives the crack plane from material/fiber directions with angular rotation, 1 uses a fixed supplied normal, 2 uses evolving element normals.",
+      "*isCrack": "Output 1 on successful insertion, -1 on rejected insertion or invalid entity index.",
+      "iscrack": "Output 1 on successful insertion, -1 on rejected insertion or invalid entity index.",
+      "* opt_merge": "Input merging control: zero forbids same-type crack merging in the shown growth checks; nonzero permits that path.",
+      "opt_merge": "Input merging control: zero forbids same-type crack merging in the shown growth checks; nonzero permits that path."
+    }
+  },
+  "source/crack_library_reduced_spacing/source/CPreCrack.cpp::deleteentity_s_": {
+    "purpose": "Delete and clear all reduced-spacing crack entities, including either supported element topology. Existing entity/node/element/zone indices become invalid.",
+    "arguments": {}
+  },
+  "source/crack_library_reduced_spacing/source/CPreCrack.cpp::DELETEENTITY_S": {
+    "purpose": "Delete and clear all reduced-spacing crack entities, including either supported element topology. Existing entity/node/element/zone indices become invalid.",
+    "arguments": {}
+  },
+  "source/crack_library_reduced_spacing/source/CPreCrack.cpp::getnodalzt_s_": {
+    "purpose": "Return the number of per-crack distance/step records stored at one node. Use this count before GETNODALVALUE_S/PUTNODALDAMAGE_S; zt is a list count here, not a crack ID.",
+    "arguments": {
+      "*n": "Input 1-based entity index in this crack library's global Entity_list, established by the corresponding INIT call; converted to zero-based internally. It is not automatically the same as a BSAM cluster number when only a subset has crack entities.",
+      "n": "Input 1-based entity index in this crack library's global Entity_list, established by the corresponding INIT call; converted to zero-based internally. It is not automatically the same as a BSAM cluster number when only a subset has crack entities.",
+      "*e": "Input 1-based node position within this entity; converted to zero-based. This indexes the initialization order, not an arbitrary mesh label.",
+      "e": "Input 1-based node position within this entity; converted to zero-based. This indexes the initialization order, not an arbitrary mesh label.",
+      "*zt": "Output integer count of the node's dt_list entries; query records using 1-based positions 1..zt.",
+      "zt": "Output integer count of the node's dt_list entries; query records using 1-based positions 1..zt."
+    }
+  },
+  "source/crack_library_reduced_spacing/source/CPreCrack.cpp::GETNODALZT_S": {
+    "purpose": "Return the number of per-crack distance/step records stored at one node. Use this count before GETNODALVALUE_S/PUTNODALDAMAGE_S; zt is a list count here, not a crack ID.",
+    "arguments": {
+      "*n": "Input 1-based entity index in this crack library's global Entity_list, established by the corresponding INIT call; converted to zero-based internally. It is not automatically the same as a BSAM cluster number when only a subset has crack entities.",
+      "n": "Input 1-based entity index in this crack library's global Entity_list, established by the corresponding INIT call; converted to zero-based internally. It is not automatically the same as a BSAM cluster number when only a subset has crack entities.",
+      "*e": "Input 1-based node position within this entity; converted to zero-based. This indexes the initialization order, not an arbitrary mesh label.",
+      "e": "Input 1-based node position within this entity; converted to zero-based. This indexes the initialization order, not an arbitrary mesh label.",
+      "*zt": "Output integer count of the node's dt_list entries; query records using 1-based positions 1..zt.",
+      "zt": "Output integer count of the node's dt_list entries; query records using 1-based positions 1..zt."
+    }
+  },
+  "source/crack_library_reduced_spacing/source/CPreCrack.cpp::getnodalvalue_s_": {
+    "purpose": "Read one node's per-crack distance/step/normal/failure record. Returns a signed distance, enrichment step and a combined crack/side code; does not change the state.",
+    "arguments": {
+      "*n": "Input 1-based entity index in this crack library's global Entity_list, established by the corresponding INIT call; converted to zero-based internally. It is not automatically the same as a BSAM cluster number when only a subset has crack entities.",
+      "n": "Input 1-based entity index in this crack library's global Entity_list, established by the corresponding INIT call; converted to zero-based internally. It is not automatically the same as a BSAM cluster number when only a subset has crack entities.",
+      "*e": "Input 1-based node position within this entity; converted to zero-based. This indexes the initialization order, not an arbitrary mesh label.",
+      "e": "Input 1-based node position within this entity; converted to zero-based. This indexes the initialization order, not an arbitrary mesh label.",
+      "*zt": "Input 1-based position in this node's dt_list, obtained from GETNODALZT_S; not a global crack ID.",
+      "zt": "Input 1-based position in this node's dt_list, obtained from GETNODALZT_S; not a global crack ID.",
+      "*hi": "Output step/enrichment value stored for this node/crack record, typically within 0..1 after step conversion.",
+      "hi": "Output step/enrichment value stored for this node/crack record, typically within 0..1 after step conversion.",
+      "*dt": "Output tsign * stored dt for this node/crack record; signed geometric crack-distance field.",
+      "dt": "Output tsign * stored dt for this node/crack record; signed geometric crack-distance field.",
+      "norm[]": "Output three-component normal from the selected node/crack record.",
+      "norm": "Output three-component normal from the selected node/crack record.",
+      "*z": "Output combined code (record crack_id+1)*10+2 if hi<0.5, otherwise (crack_id+1)*10+1. It differs from the legacy bare 0/1/2 zone code.",
+      "z": "Output combined code (record crack_id+1)*10+2 if hi<0.5, otherwise (crack_id+1)*10+1. It differs from the legacy bare 0/1/2 zone code.",
+      "* failure_mode": "Output failure-mode identifier associated with this node/crack record.",
+      "failure_mode": "Output failure-mode identifier associated with this node/crack record."
+    }
+  },
+  "source/crack_library_reduced_spacing/source/CPreCrack.cpp::GETNODALVALUE_S": {
+    "purpose": "Read one node's per-crack distance/step/normal/failure record. Returns a signed distance, enrichment step and a combined crack/side code; does not change the state.",
+    "arguments": {
+      "*n": "Input 1-based entity index in this crack library's global Entity_list, established by the corresponding INIT call; converted to zero-based internally. It is not automatically the same as a BSAM cluster number when only a subset has crack entities.",
+      "n": "Input 1-based entity index in this crack library's global Entity_list, established by the corresponding INIT call; converted to zero-based internally. It is not automatically the same as a BSAM cluster number when only a subset has crack entities.",
+      "*e": "Input 1-based node position within this entity; converted to zero-based. This indexes the initialization order, not an arbitrary mesh label.",
+      "e": "Input 1-based node position within this entity; converted to zero-based. This indexes the initialization order, not an arbitrary mesh label.",
+      "*zt": "Input 1-based position in this node's dt_list, obtained from GETNODALZT_S; not a global crack ID.",
+      "zt": "Input 1-based position in this node's dt_list, obtained from GETNODALZT_S; not a global crack ID.",
+      "*hi": "Output step/enrichment value stored for this node/crack record, typically within 0..1 after step conversion.",
+      "hi": "Output step/enrichment value stored for this node/crack record, typically within 0..1 after step conversion.",
+      "*dt": "Output tsign * stored dt for this node/crack record; signed geometric crack-distance field.",
+      "dt": "Output tsign * stored dt for this node/crack record; signed geometric crack-distance field.",
+      "norm[]": "Output three-component normal from the selected node/crack record.",
+      "norm": "Output three-component normal from the selected node/crack record.",
+      "*z": "Output combined code (record crack_id+1)*10+2 if hi<0.5, otherwise (crack_id+1)*10+1. It differs from the legacy bare 0/1/2 zone code.",
+      "z": "Output combined code (record crack_id+1)*10+2 if hi<0.5, otherwise (crack_id+1)*10+1. It differs from the legacy bare 0/1/2 zone code.",
+      "* failure_mode": "Output failure-mode identifier associated with this node/crack record.",
+      "failure_mode": "Output failure-mode identifier associated with this node/crack record."
+    }
+  },
+  "source/crack_library_reduced_spacing/source/CPreCrack.cpp::getelezt_s_": {
+    "purpose": "Return the count of per-crack normal/failure records attached to a C3D8/C3D10 element, selecting the corresponding topology list from entity type.",
+    "arguments": {
+      "*n": "Input 1-based entity index in this crack library's global Entity_list, established by the corresponding INIT call; converted to zero-based internally. It is not automatically the same as a BSAM cluster number when only a subset has crack entities.",
+      "n": "Input 1-based entity index in this crack library's global Entity_list, established by the corresponding INIT call; converted to zero-based internally. It is not automatically the same as a BSAM cluster number when only a subset has crack entities.",
+      "*e": "Input 1-based element position within this entity; converted to zero-based. This indexes the initialization order, not an arbitrary element label.",
+      "e": "Input 1-based element position within this entity; converted to zero-based. This indexes the initialization order, not an arbitrary element label.",
+      "*zt": "Output integer count of this element's cv_list entries; valid GETELEVALUE_S record positions are 1..zt.",
+      "zt": "Output integer count of this element's cv_list entries; valid GETELEVALUE_S record positions are 1..zt."
+    }
+  },
+  "source/crack_library_reduced_spacing/source/CPreCrack.cpp::GETELEZT_S": {
+    "purpose": "Return the count of per-crack normal/failure records attached to a C3D8/C3D10 element, selecting the corresponding topology list from entity type.",
+    "arguments": {
+      "*n": "Input 1-based entity index in this crack library's global Entity_list, established by the corresponding INIT call; converted to zero-based internally. It is not automatically the same as a BSAM cluster number when only a subset has crack entities.",
+      "n": "Input 1-based entity index in this crack library's global Entity_list, established by the corresponding INIT call; converted to zero-based internally. It is not automatically the same as a BSAM cluster number when only a subset has crack entities.",
+      "*e": "Input 1-based element position within this entity; converted to zero-based. This indexes the initialization order, not an arbitrary element label.",
+      "e": "Input 1-based element position within this entity; converted to zero-based. This indexes the initialization order, not an arbitrary element label.",
+      "*zt": "Output integer count of this element's cv_list entries; valid GETELEVALUE_S record positions are 1..zt.",
+      "zt": "Output integer count of this element's cv_list entries; valid GETELEVALUE_S record positions are 1..zt."
+    }
+  },
+  "source/crack_library_reduced_spacing/source/CPreCrack.cpp::getelevalue_s_": {
+    "purpose": "Return one C3D8/C3D10 element's normal and failure-mode record from its per-crack cv_list. The zt argument selects a local list position; there is no legacy twin output in this variant.",
+    "arguments": {
+      "*n": "Input 1-based entity index in this crack library's global Entity_list, established by the corresponding INIT call; converted to zero-based internally. It is not automatically the same as a BSAM cluster number when only a subset has crack entities.",
+      "n": "Input 1-based entity index in this crack library's global Entity_list, established by the corresponding INIT call; converted to zero-based internally. It is not automatically the same as a BSAM cluster number when only a subset has crack entities.",
+      "*e": "Input 1-based element position within this entity; converted to zero-based. This indexes the initialization order, not an arbitrary element label.",
+      "e": "Input 1-based element position within this entity; converted to zero-based. This indexes the initialization order, not an arbitrary element label.",
+      "*zt": "Input 1-based index of this element's cv_list record; bounded by GETELEZT_S.",
+      "zt": "Input 1-based index of this element's cv_list record; bounded by GETELEZT_S.",
+      "norm[]": "Output three-component crack normal from that record.",
+      "norm": "Output three-component crack normal from that record.",
+      "*failure_mode": "Output failure-mode identifier stored with that crack-normal record.",
+      "failure_mode": "Output failure-mode identifier stored with that crack-normal record."
+    }
+  },
+  "source/crack_library_reduced_spacing/source/CPreCrack.cpp::GETELEVALUE_S": {
+    "purpose": "Return one C3D8/C3D10 element's normal and failure-mode record from its per-crack cv_list. The zt argument selects a local list position; there is no legacy twin output in this variant.",
+    "arguments": {
+      "*n": "Input 1-based entity index in this crack library's global Entity_list, established by the corresponding INIT call; converted to zero-based internally. It is not automatically the same as a BSAM cluster number when only a subset has crack entities.",
+      "n": "Input 1-based entity index in this crack library's global Entity_list, established by the corresponding INIT call; converted to zero-based internally. It is not automatically the same as a BSAM cluster number when only a subset has crack entities.",
+      "*e": "Input 1-based element position within this entity; converted to zero-based. This indexes the initialization order, not an arbitrary element label.",
+      "e": "Input 1-based element position within this entity; converted to zero-based. This indexes the initialization order, not an arbitrary element label.",
+      "*zt": "Input 1-based index of this element's cv_list record; bounded by GETELEZT_S.",
+      "zt": "Input 1-based index of this element's cv_list record; bounded by GETELEZT_S.",
+      "norm[]": "Output three-component crack normal from that record.",
+      "norm": "Output three-component crack normal from that record.",
+      "*failure_mode": "Output failure-mode identifier stored with that crack-normal record.",
+      "failure_mode": "Output failure-mode identifier stored with that crack-normal record."
+    }
+  },
+  "source/crack_library_reduced_spacing/source/CPreCrack.cpp::putelevalue_s_": {
+    "purpose": "Update the selected element's failure measure, failure-mode identifier and candidate crack normal in the reduced-spacing library. It writes the element's scalar failure field, not the legacy element damage field or a selected cv_list entry.",
+    "arguments": {
+      "*n": "Input 1-based entity index in this crack library's global Entity_list, established by the corresponding INIT call; converted to zero-based internally. It is not automatically the same as a BSAM cluster number when only a subset has crack entities.",
+      "n": "Input 1-based entity index in this crack library's global Entity_list, established by the corresponding INIT call; converted to zero-based internally. It is not automatically the same as a BSAM cluster number when only a subset has crack entities.",
+      "*e": "Input 1-based element position within this entity; converted to zero-based. This indexes the initialization order, not an arbitrary element label.",
+      "e": "Input 1-based element position within this entity; converted to zero-based. This indexes the initialization order, not an arbitrary element label.",
+      "*failure_mode": "Input failure-mode identifier selecting the fracture family used by subsequent update/growth.",
+      "failure_mode": "Input failure-mode identifier selecting the fracture family used by subsequent update/growth.",
+      "norm[]": "Input three-component candidate element crack normal, copied without normalization here.",
+      "norm": "Input three-component candidate element crack normal, copied without normalization here.",
+      "*damage": "Input scalar copied to element.failure; physical scaling follows the Fortran failure-evaluation caller and is not established solely by the argument name.",
+      "damage": "Input scalar copied to element.failure; physical scaling follows the Fortran failure-evaluation caller and is not established solely by the argument name."
+    }
+  },
+  "source/crack_library_reduced_spacing/source/CPreCrack.cpp::PUTELEVALUE_S": {
+    "purpose": "Update the selected element's failure measure, failure-mode identifier and candidate crack normal in the reduced-spacing library. It writes the element's scalar failure field, not the legacy element damage field or a selected cv_list entry.",
+    "arguments": {
+      "*n": "Input 1-based entity index in this crack library's global Entity_list, established by the corresponding INIT call; converted to zero-based internally. It is not automatically the same as a BSAM cluster number when only a subset has crack entities.",
+      "n": "Input 1-based entity index in this crack library's global Entity_list, established by the corresponding INIT call; converted to zero-based internally. It is not automatically the same as a BSAM cluster number when only a subset has crack entities.",
+      "*e": "Input 1-based element position within this entity; converted to zero-based. This indexes the initialization order, not an arbitrary element label.",
+      "e": "Input 1-based element position within this entity; converted to zero-based. This indexes the initialization order, not an arbitrary element label.",
+      "*failure_mode": "Input failure-mode identifier selecting the fracture family used by subsequent update/growth.",
+      "failure_mode": "Input failure-mode identifier selecting the fracture family used by subsequent update/growth.",
+      "norm[]": "Input three-component candidate element crack normal, copied without normalization here.",
+      "norm": "Input three-component candidate element crack normal, copied without normalization here.",
+      "*damage": "Input scalar copied to element.failure; physical scaling follows the Fortran failure-evaluation caller and is not established solely by the argument name.",
+      "damage": "Input scalar copied to element.failure; physical scaling follows the Fortran failure-evaluation caller and is not established solely by the argument name."
+    }
+  },
+  "source/crack_library_reduced_spacing/source/CPreCrack.cpp::growcracks_s_": {
+    "purpose": "Advance existing reduced-spacing cracks of the requested failure mode. Sets bifurcation mode, updates shared orientation/gap controls, normalizes the caller's normal, propagates matching damage, grows matching crack records and recomputes nodal step fields. Invalid entity indices return without assigning f.",
+    "arguments": {
+      "*ngap": "Input gap/neighborhood count assigned directly (unlike INSERTCRACK_S, no abs conversion here); zero is explicitly associated with the 301 path in the wrapper comment.",
+      "ngap": "Input gap/neighborhood count assigned directly (unlike INSERTCRACK_S, no abs conversion here); zero is explicitly associated with the 301 path in the wrapper comment.",
+      "*n": "Input 1-based entity index in this crack library's global Entity_list, established by the corresponding INIT call; converted to zero-based internally. It is not automatically the same as a BSAM cluster number when only a subset has crack entities.",
+      "n": "Input 1-based entity index in this crack library's global Entity_list, established by the corresponding INIT call; converted to zero-based internally. It is not automatically the same as a BSAM cluster number when only a subset has crack entities.",
+      "norm[]": "Input/output three-component normal normalized in place and stored for the current orientation rule.",
+      "norm": "Input/output three-component normal normalized in place and stored for the current orientation rule.",
+      "*ang": "Input orientation rotation angle in radians, consumed by adjustAngle; distinct from degree-valued input-deck angles that the Fortran caller may convert.",
+      "ang": "Input orientation rotation angle in radians, consumed by adjustAngle; distinct from degree-valued input-deck angles that the Fortran caller may convert.",
+      "*oriCrack": "Input orientation rule: 0 derives the crack plane from material/fiber directions with angular rotation, 1 uses a fixed supplied normal, 2 uses evolving element normals.",
+      "oricrack": "Input orientation rule: 0 derives the crack plane from material/fiber directions with angular rotation, 1 uses a fixed supplied normal, 2 uses evolving element normals.",
+      "*f": "Output largest per-crack growth increment for matching failure mode, zero if none grows. Unchanged on invalid entity index.",
+      "f": "Output largest per-crack growth increment for matching failure mode, zero if none grows. Unchanged on invalid entity index.",
+      "*failure_mode": "Input fracture/failure-mode selector; only matching crack records receive updateDamage and GrowCrack processing.",
+      "failure_mode": "Input fracture/failure-mode selector; only matching crack records receive updateDamage and GrowCrack processing."
+    }
+  },
+  "source/crack_library_reduced_spacing/source/CPreCrack.cpp::GROWCRACKS_S": {
+    "purpose": "Advance existing reduced-spacing cracks of the requested failure mode. Sets bifurcation mode, updates shared orientation/gap controls, normalizes the caller's normal, propagates matching damage, grows matching crack records and recomputes nodal step fields. Invalid entity indices return without assigning f.",
+    "arguments": {
+      "*ngap": "Input gap/neighborhood count assigned directly (unlike INSERTCRACK_S, no abs conversion here); zero is explicitly associated with the 301 path in the wrapper comment.",
+      "ngap": "Input gap/neighborhood count assigned directly (unlike INSERTCRACK_S, no abs conversion here); zero is explicitly associated with the 301 path in the wrapper comment.",
+      "*n": "Input 1-based entity index in this crack library's global Entity_list, established by the corresponding INIT call; converted to zero-based internally. It is not automatically the same as a BSAM cluster number when only a subset has crack entities.",
+      "n": "Input 1-based entity index in this crack library's global Entity_list, established by the corresponding INIT call; converted to zero-based internally. It is not automatically the same as a BSAM cluster number when only a subset has crack entities.",
+      "norm[]": "Input/output three-component normal normalized in place and stored for the current orientation rule.",
+      "norm": "Input/output three-component normal normalized in place and stored for the current orientation rule.",
+      "*ang": "Input orientation rotation angle in radians, consumed by adjustAngle; distinct from degree-valued input-deck angles that the Fortran caller may convert.",
+      "ang": "Input orientation rotation angle in radians, consumed by adjustAngle; distinct from degree-valued input-deck angles that the Fortran caller may convert.",
+      "*oriCrack": "Input orientation rule: 0 derives the crack plane from material/fiber directions with angular rotation, 1 uses a fixed supplied normal, 2 uses evolving element normals.",
+      "oricrack": "Input orientation rule: 0 derives the crack plane from material/fiber directions with angular rotation, 1 uses a fixed supplied normal, 2 uses evolving element normals.",
+      "*f": "Output largest per-crack growth increment for matching failure mode, zero if none grows. Unchanged on invalid entity index.",
+      "f": "Output largest per-crack growth increment for matching failure mode, zero if none grows. Unchanged on invalid entity index.",
+      "*failure_mode": "Input fracture/failure-mode selector; only matching crack records receive updateDamage and GrowCrack processing.",
+      "failure_mode": "Input fracture/failure-mode selector; only matching crack records receive updateDamage and GrowCrack processing."
+    }
+  },
+  "source/crack_library_reduced_spacing/source/CPreCrack.cpp::putnodaldamage_s_": {
+    "purpose": "Set damage for one per-crack nodal record. It indexes a selected dt_list entry rather than the legacy node-wide damage field.",
+    "arguments": {
+      "*n": "Input 1-based entity index in this crack library's global Entity_list, established by the corresponding INIT call; converted to zero-based internally. It is not automatically the same as a BSAM cluster number when only a subset has crack entities.",
+      "n": "Input 1-based entity index in this crack library's global Entity_list, established by the corresponding INIT call; converted to zero-based internally. It is not automatically the same as a BSAM cluster number when only a subset has crack entities.",
+      "*e": "Input 1-based node position within this entity; converted to zero-based. This indexes the initialization order, not an arbitrary mesh label.",
+      "e": "Input 1-based node position within this entity; converted to zero-based. This indexes the initialization order, not an arbitrary mesh label.",
+      "*zt": "Input 1-based position in the node's dt_list; use GETNODALZT_S to establish available entries.",
+      "zt": "Input 1-based position in the node's dt_list; use GETNODALZT_S to establish available entries.",
+      "*dmg": "Input scalar copied into the selected node/crack record's damage field; no wrapper range validation.",
+      "dmg": "Input scalar copied into the selected node/crack record's damage field; no wrapper range validation."
+    }
+  },
+  "source/crack_library_reduced_spacing/source/CPreCrack.cpp::PUTNODALDAMAGE_S": {
+    "purpose": "Set damage for one per-crack nodal record. It indexes a selected dt_list entry rather than the legacy node-wide damage field.",
+    "arguments": {
+      "*n": "Input 1-based entity index in this crack library's global Entity_list, established by the corresponding INIT call; converted to zero-based internally. It is not automatically the same as a BSAM cluster number when only a subset has crack entities.",
+      "n": "Input 1-based entity index in this crack library's global Entity_list, established by the corresponding INIT call; converted to zero-based internally. It is not automatically the same as a BSAM cluster number when only a subset has crack entities.",
+      "*e": "Input 1-based node position within this entity; converted to zero-based. This indexes the initialization order, not an arbitrary mesh label.",
+      "e": "Input 1-based node position within this entity; converted to zero-based. This indexes the initialization order, not an arbitrary mesh label.",
+      "*zt": "Input 1-based position in the node's dt_list; use GETNODALZT_S to establish available entries.",
+      "zt": "Input 1-based position in the node's dt_list; use GETNODALZT_S to establish available entries.",
+      "*dmg": "Input scalar copied into the selected node/crack record's damage field; no wrapper range validation.",
+      "dmg": "Input scalar copied into the selected node/crack record's damage field; no wrapper range validation."
+    }
+  },
+  "source/crack_library_tet/source/CPreCrackTet.cpp::init_t_": {
+    "purpose": "Append a tetrahedral (four corner plus six midside connectivity entries) crack entity, copy nodal coordinates and nodal material directions, convert supplied 1-based connectivity to zero-based, and build element-neighbor information. Uses global state; call the matching DELETEENTITY variant to release it.",
+    "arguments": {
+      "* n": "Input number of nodes; Nod, v1 and v2 each contain 3*n contiguous double entries.",
+      "n": "Input number of nodes; Nod, v1 and v2 each contain 3*n contiguous double entries.",
+      "* e": "Input number of elements.",
+      "e": "Input number of elements.",
+      "* Tet": "Input 10*e connectivity integers, four corner positions then six midside positions per tetrahedron, each 1-based.",
+      "tet": "Input 10*e connectivity integers, four corner positions then six midside positions per tetrahedron, each 1-based.",
+      "* Nod": "Input coordinates laid out x,y,z for node 1, then node 2, and so on; 3*n entries in model length units.",
+      "nod": "Input coordinates laid out x,y,z for node 1, then node 2, and so on; 3*n entries in model length units.",
+      "* v1": "Input first/material direction laid out as three components per node; used by fiber-based crack orientation.",
+      "v1": "Input first/material direction laid out as three components per node; used by fiber-based crack orientation.",
+      "* v2": "Input second direction laid out as three components per node; stored as nx for crack-plane construction.",
+      "v2": "Input second direction laid out as three components per node; stored as nx for crack-plane construction.",
+      "* opt": "Input crack-zone/length rule stored as opt_zone; 0 selects finite tier-limited propagation in the shown growth code.",
+      "opt": "Input crack-zone/length rule stored as opt_zone; 0 selects finite tier-limited propagation in the shown growth code.",
+      "* min": "Input lower bound g_Min on the discrete growth-tier limit; INSERTCRACK clamps its g argument to at least this value.",
+      "min": "Input lower bound g_Min on the discrete growth-tier limit; INSERTCRACK clamps its g argument to at least this value."
+    }
+  },
+  "source/crack_library_tet/source/CPreCrackTet.cpp::INIT_T": {
+    "purpose": "Append a tetrahedral (four corner plus six midside connectivity entries) crack entity, copy nodal coordinates and nodal material directions, convert supplied 1-based connectivity to zero-based, and build element-neighbor information. Uses global state; call the matching DELETEENTITY variant to release it.",
+    "arguments": {
+      "* n": "Input number of nodes; Nod, v1 and v2 each contain 3*n contiguous double entries.",
+      "n": "Input number of nodes; Nod, v1 and v2 each contain 3*n contiguous double entries.",
+      "* e": "Input number of elements.",
+      "e": "Input number of elements.",
+      "* Tet": "Input 10*e connectivity integers, four corner positions then six midside positions per tetrahedron, each 1-based.",
+      "tet": "Input 10*e connectivity integers, four corner positions then six midside positions per tetrahedron, each 1-based.",
+      "* Nod": "Input coordinates laid out x,y,z for node 1, then node 2, and so on; 3*n entries in model length units.",
+      "nod": "Input coordinates laid out x,y,z for node 1, then node 2, and so on; 3*n entries in model length units.",
+      "* v1": "Input first/material direction laid out as three components per node; used by fiber-based crack orientation.",
+      "v1": "Input first/material direction laid out as three components per node; used by fiber-based crack orientation.",
+      "* v2": "Input second direction laid out as three components per node; stored as nx for crack-plane construction.",
+      "v2": "Input second direction laid out as three components per node; stored as nx for crack-plane construction.",
+      "* opt": "Input crack-zone/length rule stored as opt_zone; 0 selects finite tier-limited propagation in the shown growth code.",
+      "opt": "Input crack-zone/length rule stored as opt_zone; 0 selects finite tier-limited propagation in the shown growth code.",
+      "* min": "Input lower bound g_Min on the discrete growth-tier limit; INSERTCRACK clamps its g argument to at least this value.",
+      "min": "Input lower bound g_Min on the discrete growth-tier limit; INSERTCRACK clamps its g argument to at least this value."
+    }
+  },
+  "source/crack_library_tet/source/CPreCrackTet.cpp::init_ele_t_": {
+    "purpose": "Append a tetrahedral (four corner plus six midside connectivity entries) crack entity with element-based material directions. Nodal direction vectors are zeroed; v1/v2 supply three components for each element rather than each node. Builds element-neighbor information.",
+    "arguments": {
+      "* n": "Input number of nodes; Nod contains 3*n doubles.",
+      "n": "Input number of nodes; Nod contains 3*n doubles.",
+      "* e": "Input number of elements; v1 and v2 each contain 3*e doubles.",
+      "e": "Input number of elements; v1 and v2 each contain 3*e doubles.",
+      "* Tet": "Input 10*e connectivity integers, four corner positions then six midside positions per tetrahedron, each 1-based.",
+      "tet": "Input 10*e connectivity integers, four corner positions then six midside positions per tetrahedron, each 1-based.",
+      "* Nod": "Input coordinates laid out x,y,z for node 1, then node 2, and so on; 3*n entries in model length units.",
+      "nod": "Input coordinates laid out x,y,z for node 1, then node 2, and so on; 3*n entries in model length units.",
+      "* v1": "Input first/material direction, three contiguous components per element (3*e doubles).",
+      "v1": "Input first/material direction, three contiguous components per element (3*e doubles).",
+      "* v2": "Input second direction, three contiguous components per element (3*e doubles).",
+      "v2": "Input second direction, three contiguous components per element (3*e doubles).",
+      "* opt": "Input crack-zone/length rule stored as opt_zone; 0 selects finite tier-limited propagation in the shown growth code.",
+      "opt": "Input crack-zone/length rule stored as opt_zone; 0 selects finite tier-limited propagation in the shown growth code.",
+      "* min": "Input lower bound g_Min on the discrete growth-tier limit; INSERTCRACK clamps its g argument to at least this value.",
+      "min": "Input lower bound g_Min on the discrete growth-tier limit; INSERTCRACK clamps its g argument to at least this value."
+    }
+  },
+  "source/crack_library_tet/source/CPreCrackTet.cpp::INIT_ELE_T": {
+    "purpose": "Append a tetrahedral (four corner plus six midside connectivity entries) crack entity with element-based material directions. Nodal direction vectors are zeroed; v1/v2 supply three components for each element rather than each node. Builds element-neighbor information.",
+    "arguments": {
+      "* n": "Input number of nodes; Nod contains 3*n doubles.",
+      "n": "Input number of nodes; Nod contains 3*n doubles.",
+      "* e": "Input number of elements; v1 and v2 each contain 3*e doubles.",
+      "e": "Input number of elements; v1 and v2 each contain 3*e doubles.",
+      "* Tet": "Input 10*e connectivity integers, four corner positions then six midside positions per tetrahedron, each 1-based.",
+      "tet": "Input 10*e connectivity integers, four corner positions then six midside positions per tetrahedron, each 1-based.",
+      "* Nod": "Input coordinates laid out x,y,z for node 1, then node 2, and so on; 3*n entries in model length units.",
+      "nod": "Input coordinates laid out x,y,z for node 1, then node 2, and so on; 3*n entries in model length units.",
+      "* v1": "Input first/material direction, three contiguous components per element (3*e doubles).",
+      "v1": "Input first/material direction, three contiguous components per element (3*e doubles).",
+      "* v2": "Input second direction, three contiguous components per element (3*e doubles).",
+      "v2": "Input second direction, three contiguous components per element (3*e doubles).",
+      "* opt": "Input crack-zone/length rule stored as opt_zone; 0 selects finite tier-limited propagation in the shown growth code.",
+      "opt": "Input crack-zone/length rule stored as opt_zone; 0 selects finite tier-limited propagation in the shown growth code.",
+      "* min": "Input lower bound g_Min on the discrete growth-tier limit; INSERTCRACK clamps its g argument to at least this value.",
+      "min": "Input lower bound g_Min on the discrete growth-tier limit; INSERTCRACK clamps its g argument to at least this value."
+    }
+  },
+  "source/crack_library_tet/source/CPreCrackTet.cpp::insertcrack_t_": {
+    "purpose": "Initialize a cohesive crack at the selected element and insertion point, enforce the entity minimum growth-tier limit, then extend/partition the crack geometry. Sets dmin=0.2 and refreshes orientation vectors. If InitCohesive rejects insertion, f is left unchanged; initialize it before calling.",
+    "arguments": {
+      "* np": "Input discrete crack-gap/neighborhood tier parameter stored as nGap; this is not a physical length in model units.",
+      "np": "Input discrete crack-gap/neighborhood tier parameter stored as nGap; this is not a physical length in model units.",
+      "* n": "Input 1-based entity index in this crack library's global Entity_list, established by the corresponding INIT call; converted to zero-based internally. It is not automatically the same as a BSAM cluster number when only a subset has crack entities.",
+      "n": "Input 1-based entity index in this crack library's global Entity_list, established by the corresponding INIT call; converted to zero-based internally. It is not automatically the same as a BSAM cluster number when only a subset has crack entities.",
+      "* e": "Input 1-based element position within this entity; converted to zero-based. This indexes the initialization order, not an arbitrary element label.",
+      "e": "Input 1-based element position within this entity; converted to zero-based. This indexes the initialization order, not an arbitrary element label.",
+      "* g": "Input discrete growth-tier limit g_Rate, clamped to at least the entity g_Min.",
+      "g": "Input discrete growth-tier limit g_Rate, clamped to at least the entity g_Min.",
+      "u[3]": "Input three-component insertion point in the same coordinate system and length units as Nod.",
+      "u": "Input three-component insertion point in the same coordinate system and length units as Nod.",
+      "* f": "Output AddCohesive result only when initialization succeeds: positive cohesive-list element count on success, -1 on failed addition. Otherwise unchanged by this wrapper.",
+      "f": "Output AddCohesive result only when initialization succeeds: positive cohesive-list element count on success, -1 on failed addition. Otherwise unchanged by this wrapper."
+    }
+  },
+  "source/crack_library_tet/source/CPreCrackTet.cpp::INSERTCRACK_T": {
+    "purpose": "Initialize a cohesive crack at the selected element and insertion point, enforce the entity minimum growth-tier limit, then extend/partition the crack geometry. Sets dmin=0.2 and refreshes orientation vectors. If InitCohesive rejects insertion, f is left unchanged; initialize it before calling.",
+    "arguments": {
+      "* np": "Input discrete crack-gap/neighborhood tier parameter stored as nGap; this is not a physical length in model units.",
+      "np": "Input discrete crack-gap/neighborhood tier parameter stored as nGap; this is not a physical length in model units.",
+      "* n": "Input 1-based entity index in this crack library's global Entity_list, established by the corresponding INIT call; converted to zero-based internally. It is not automatically the same as a BSAM cluster number when only a subset has crack entities.",
+      "n": "Input 1-based entity index in this crack library's global Entity_list, established by the corresponding INIT call; converted to zero-based internally. It is not automatically the same as a BSAM cluster number when only a subset has crack entities.",
+      "* e": "Input 1-based element position within this entity; converted to zero-based. This indexes the initialization order, not an arbitrary element label.",
+      "e": "Input 1-based element position within this entity; converted to zero-based. This indexes the initialization order, not an arbitrary element label.",
+      "* g": "Input discrete growth-tier limit g_Rate, clamped to at least the entity g_Min.",
+      "g": "Input discrete growth-tier limit g_Rate, clamped to at least the entity g_Min.",
+      "u[3]": "Input three-component insertion point in the same coordinate system and length units as Nod.",
+      "u": "Input three-component insertion point in the same coordinate system and length units as Nod.",
+      "* f": "Output AddCohesive result only when initialization succeeds: positive cohesive-list element count on success, -1 on failed addition. Otherwise unchanged by this wrapper.",
+      "f": "Output AddCohesive result only when initialization succeeds: positive cohesive-list element count on success, -1 on failed addition. Otherwise unchanged by this wrapper."
+    }
+  },
+  "source/crack_library_tet/source/CPreCrackTet.cpp::deleteentity_t_": {
+    "purpose": "Delete all crack entities, their owned geometry/cohesive data, and clear this library's global Entity_list. Invalidates entity/node/element references from prior initialization; takes no selector.",
+    "arguments": {}
+  },
+  "source/crack_library_tet/source/CPreCrackTet.cpp::DELETEENTITY_T": {
+    "purpose": "Delete all crack entities, their owned geometry/cohesive data, and clear this library's global Entity_list. Invalidates entity/node/element references from prior initialization; takes no selector.",
+    "arguments": {}
+  },
+  "source/crack_library_tet/source/CPreCrackTet.cpp::setoption_t_": {
+    "purpose": "Set orientation mode, rotation angle and fixed normal for one existing crack entity. It stores these values for subsequent insertion/growth; it does not itself insert a crack.",
+    "arguments": {
+      "* n": "Input 1-based entity index in this crack library's global Entity_list, established by the corresponding INIT call; converted to zero-based internally. It is not automatically the same as a BSAM cluster number when only a subset has crack entities.",
+      "n": "Input 1-based entity index in this crack library's global Entity_list, established by the corresponding INIT call; converted to zero-based internally. It is not automatically the same as a BSAM cluster number when only a subset has crack entities.",
+      "* ori": "Input orientation rule: 0 derives the crack plane from material/fiber directions with angular rotation, 1 uses a fixed supplied normal, 2 uses evolving element normals.",
+      "ori": "Input orientation rule: 0 derives the crack plane from material/fiber directions with angular rotation, 1 uses a fixed supplied normal, 2 uses evolving element normals.",
+      "* ang": "Input orientation rotation angle in radians, consumed by adjustAngle; distinct from degree-valued input-deck angles that the Fortran caller may convert.",
+      "ang": "Input orientation rotation angle in radians, consumed by adjustAngle; distinct from degree-valued input-deck angles that the Fortran caller may convert.",
+      "norm[3]": "Input Three-component crack-normal vector in the mesh/global Cartesian frame; dimensionless direction components.",
+      "norm": "Input Three-component crack-normal vector in the mesh/global Cartesian frame; dimensionless direction components."
+    }
+  },
+  "source/crack_library_tet/source/CPreCrackTet.cpp::SETOPTION_T": {
+    "purpose": "Set orientation mode, rotation angle and fixed normal for one existing crack entity. It stores these values for subsequent insertion/growth; it does not itself insert a crack.",
+    "arguments": {
+      "* n": "Input 1-based entity index in this crack library's global Entity_list, established by the corresponding INIT call; converted to zero-based internally. It is not automatically the same as a BSAM cluster number when only a subset has crack entities.",
+      "n": "Input 1-based entity index in this crack library's global Entity_list, established by the corresponding INIT call; converted to zero-based internally. It is not automatically the same as a BSAM cluster number when only a subset has crack entities.",
+      "* ori": "Input orientation rule: 0 derives the crack plane from material/fiber directions with angular rotation, 1 uses a fixed supplied normal, 2 uses evolving element normals.",
+      "ori": "Input orientation rule: 0 derives the crack plane from material/fiber directions with angular rotation, 1 uses a fixed supplied normal, 2 uses evolving element normals.",
+      "* ang": "Input orientation rotation angle in radians, consumed by adjustAngle; distinct from degree-valued input-deck angles that the Fortran caller may convert.",
+      "ang": "Input orientation rotation angle in radians, consumed by adjustAngle; distinct from degree-valued input-deck angles that the Fortran caller may convert.",
+      "norm[3]": "Input Three-component crack-normal vector in the mesh/global Cartesian frame; dimensionless direction components.",
+      "norm": "Input Three-component crack-normal vector in the mesh/global Cartesian frame; dimensionless direction components."
+    }
+  },
+  "source/crack_library_tet/source/CPreCrackTet.cpp::getnodalvalue_t_": {
+    "purpose": "Return the node's signed crack-distance value and current zone code. Zone 1 forces negative absolute distance, zone 2 forces positive absolute distance; other zones preserve the stored sign.",
+    "arguments": {
+      "* n": "Input 1-based entity index in this crack library's global Entity_list, established by the corresponding INIT call; converted to zero-based internally. It is not automatically the same as a BSAM cluster number when only a subset has crack entities.",
+      "n": "Input 1-based entity index in this crack library's global Entity_list, established by the corresponding INIT call; converted to zero-based internally. It is not automatically the same as a BSAM cluster number when only a subset has crack entities.",
+      "* e": "Input 1-based node position within this entity; converted to zero-based. This indexes the initialization order, not an arbitrary mesh label.",
+      "e": "Input 1-based node position within this entity; converted to zero-based. This indexes the initialization order, not an arbitrary mesh label.",
+      "* dt": "Output signed distance/level-set value from CNoc::dt, in model length units where it represents distance. The wrapper enforces sign by zone for codes 1 and 2.",
+      "dt": "Output signed distance/level-set value from CNoc::dt, in model length units where it represents distance. The wrapper enforces sign by zone for codes 1 and 2.",
+      "* z": "Output nodal zone code stored by crack partitioning; 1 and 2 denote opposite crack sides and 0 is neutral/unsigned.",
+      "z": "Output nodal zone code stored by crack partitioning; 1 and 2 denote opposite crack sides and 0 is neutral/unsigned."
+    }
+  },
+  "source/crack_library_tet/source/CPreCrackTet.cpp::GETNODALVALUE_T": {
+    "purpose": "Return the node's signed crack-distance value and current zone code. Zone 1 forces negative absolute distance, zone 2 forces positive absolute distance; other zones preserve the stored sign.",
+    "arguments": {
+      "* n": "Input 1-based entity index in this crack library's global Entity_list, established by the corresponding INIT call; converted to zero-based internally. It is not automatically the same as a BSAM cluster number when only a subset has crack entities.",
+      "n": "Input 1-based entity index in this crack library's global Entity_list, established by the corresponding INIT call; converted to zero-based internally. It is not automatically the same as a BSAM cluster number when only a subset has crack entities.",
+      "* e": "Input 1-based node position within this entity; converted to zero-based. This indexes the initialization order, not an arbitrary mesh label.",
+      "e": "Input 1-based node position within this entity; converted to zero-based. This indexes the initialization order, not an arbitrary mesh label.",
+      "* dt": "Output signed distance/level-set value from CNoc::dt, in model length units where it represents distance. The wrapper enforces sign by zone for codes 1 and 2.",
+      "dt": "Output signed distance/level-set value from CNoc::dt, in model length units where it represents distance. The wrapper enforces sign by zone for codes 1 and 2.",
+      "* z": "Output nodal zone code stored by crack partitioning; 1 and 2 denote opposite crack sides and 0 is neutral/unsigned.",
+      "z": "Output nodal zone code stored by crack partitioning; 1 and 2 denote opposite crack sides and 0 is neutral/unsigned."
+    }
+  },
+  "source/crack_library_tet/source/CPreCrackTet.cpp::getelevalue_t_": {
+    "purpose": "Return the selected element's stored crack-normal vector and zone/twin indicator without changing state.",
+    "arguments": {
+      "* n": "Input 1-based entity index in this crack library's global Entity_list, established by the corresponding INIT call; converted to zero-based internally. It is not automatically the same as a BSAM cluster number when only a subset has crack entities.",
+      "n": "Input 1-based entity index in this crack library's global Entity_list, established by the corresponding INIT call; converted to zero-based internally. It is not automatically the same as a BSAM cluster number when only a subset has crack entities.",
+      "* e": "Input 1-based element position within this entity; converted to zero-based. This indexes the initialization order, not an arbitrary element label.",
+      "e": "Input 1-based element position within this entity; converted to zero-based. This indexes the initialization order, not an arbitrary element label.",
+      "* norm": "Output Three-component crack-normal vector in the mesh/global Cartesian frame; dimensionless direction components.",
+      "norm": "Output Three-component crack-normal vector in the mesh/global Cartesian frame; dimensionless direction components.",
+      "* twin": "Output element zone value. Despite its name it is not the number of enriched twins.",
+      "twin": "Output element zone value. Despite its name it is not the number of enriched twins."
+    }
+  },
+  "source/crack_library_tet/source/CPreCrackTet.cpp::GETELEVALUE_T": {
+    "purpose": "Return the selected element's stored crack-normal vector and zone/twin indicator without changing state.",
+    "arguments": {
+      "* n": "Input 1-based entity index in this crack library's global Entity_list, established by the corresponding INIT call; converted to zero-based internally. It is not automatically the same as a BSAM cluster number when only a subset has crack entities.",
+      "n": "Input 1-based entity index in this crack library's global Entity_list, established by the corresponding INIT call; converted to zero-based internally. It is not automatically the same as a BSAM cluster number when only a subset has crack entities.",
+      "* e": "Input 1-based element position within this entity; converted to zero-based. This indexes the initialization order, not an arbitrary element label.",
+      "e": "Input 1-based element position within this entity; converted to zero-based. This indexes the initialization order, not an arbitrary element label.",
+      "* norm": "Output Three-component crack-normal vector in the mesh/global Cartesian frame; dimensionless direction components.",
+      "norm": "Output Three-component crack-normal vector in the mesh/global Cartesian frame; dimensionless direction components.",
+      "* twin": "Output element zone value. Despite its name it is not the number of enriched twins.",
+      "twin": "Output element zone value. Despite its name it is not the number of enriched twins."
+    }
+  },
+  "source/crack_library_tet/source/CPreCrackTet.cpp::removecrack_t_": {
+    "purpose": "Remove idle cohesive crack groups whose constituent element damage does not exceed the supplied threshold, rebuild crack/zone geometry, and return whether removal occurred. This is a state-changing topology operation.",
+    "arguments": {
+      "* n": "Input 1-based entity index in this crack library's global Entity_list, established by the corresponding INIT call; converted to zero-based internally. It is not automatically the same as a BSAM cluster number when only a subset has crack entities.",
+      "n": "Input 1-based entity index in this crack library's global Entity_list, established by the corresponding INIT call; converted to zero-based internally. It is not automatically the same as a BSAM cluster number when only a subset has crack entities.",
+      "* val": "Input damage threshold stored as dmax; a crack is removable when no constituent element has damage greater than this value.",
+      "val": "Input damage threshold stored as dmax; a crack is removable when no constituent element has damage greater than this value.",
+      "* f": "Output 1 when at least one crack group was removed; -1 when none was removable.",
+      "f": "Output 1 when at least one crack group was removed; -1 when none was removable."
+    }
+  },
+  "source/crack_library_tet/source/CPreCrackTet.cpp::REMOVECRACK_T": {
+    "purpose": "Remove idle cohesive crack groups whose constituent element damage does not exceed the supplied threshold, rebuild crack/zone geometry, and return whether removal occurred. This is a state-changing topology operation.",
+    "arguments": {
+      "* n": "Input 1-based entity index in this crack library's global Entity_list, established by the corresponding INIT call; converted to zero-based internally. It is not automatically the same as a BSAM cluster number when only a subset has crack entities.",
+      "n": "Input 1-based entity index in this crack library's global Entity_list, established by the corresponding INIT call; converted to zero-based internally. It is not automatically the same as a BSAM cluster number when only a subset has crack entities.",
+      "* val": "Input damage threshold stored as dmax; a crack is removable when no constituent element has damage greater than this value.",
+      "val": "Input damage threshold stored as dmax; a crack is removable when no constituent element has damage greater than this value.",
+      "* f": "Output 1 when at least one crack group was removed; -1 when none was removable.",
+      "f": "Output 1 when at least one crack group was removed; -1 when none was removable."
+    }
+  },
+  "source/crack_library_tet/source/CPreCrackTet.cpp::writecrack_t_": {
+    "purpose": "Write all entities' crack restart geometry to a textual file: entity/node/element/crack counts, nodal zones and distances, element zone/damage-zone/tier/normals, and cohesive element/tier lists. Does not serialize the original mesh or all material damage state. Returns without writing when no entities exist; no explicit I/O status is returned. In this tetrahedral implementation, zero-crack entities still emit nodal/element records while READCRACK_T skips them; mixed/empty-entity round trips require verification.",
+    "arguments": {
+      "* str": "Input filename character pointer. The implementation constructs std::string(str) before truncating, so this C++ path expects a NUL-terminated accessible string; trim trailing Fortran padding deliberately.",
+      "str": "Input filename character pointer. The implementation constructs std::string(str) before truncating, so this C++ path expects a NUL-terminated accessible string; trim trailing Fortran padding deliberately.",
+      "str_len": "Input filename substring length passed by value as unsigned int; ordinary Fortran calls rely on a compiler-specific trailing character-length ABI, not a portable BIND(C) declaration."
+    }
+  },
+  "source/crack_library_tet/source/CPreCrackTet.cpp::WRITECRACK_T": {
+    "purpose": "Write all entities' crack restart geometry to a textual file: entity/node/element/crack counts, nodal zones and distances, element zone/damage-zone/tier/normals, and cohesive element/tier lists. Does not serialize the original mesh or all material damage state. Returns without writing when no entities exist; no explicit I/O status is returned. In this tetrahedral implementation, zero-crack entities still emit nodal/element records while READCRACK_T skips them; mixed/empty-entity round trips require verification.",
+    "arguments": {
+      "* str": "Input filename character pointer. The implementation constructs std::string(str) before truncating, so this C++ path expects a NUL-terminated accessible string; trim trailing Fortran padding deliberately.",
+      "str": "Input filename character pointer. The implementation constructs std::string(str) before truncating, so this C++ path expects a NUL-terminated accessible string; trim trailing Fortran padding deliberately.",
+      "str_len": "Input filename substring length passed by value as unsigned int; ordinary Fortran calls rely on a compiler-specific trailing character-length ABI, not a portable BIND(C) declaration."
+    }
+  },
+  "source/crack_library_tet/source/CPreCrackTet.cpp::readcrack_t_": {
+    "purpose": "Load crack geometry into already initialized entities of matching node/element counts. Deletes existing cohesive lists before attempting file open/validation, restores nodal signed zones/distances and cohesive topology, then marks active crack elements. Formatted extraction is used even though the stream is opened with ios::binary; this is the textual WRITECRACK format, not a portable binary schema.",
+    "arguments": {
+      "* str": "Input filename character pointer. The implementation constructs std::string(str) before truncating, so this C++ path expects a NUL-terminated accessible string; trim trailing Fortran padding deliberately.",
+      "str": "Input filename character pointer. The implementation constructs std::string(str) before truncating, so this C++ path expects a NUL-terminated accessible string; trim trailing Fortran padding deliberately.",
+      "* flg": "Output status: 1 initially/success path, -1 if no initialized entities, -2 if file open fails, -3 if entity count mismatches, -4 if a node/element count mismatches. Midstream malformed/truncated records are not comprehensively checked. Existing cohesive lists may already have been cleared when an error is returned.",
+      "flg": "Output status: 1 initially/success path, -1 if no initialized entities, -2 if file open fails, -3 if entity count mismatches, -4 if a node/element count mismatches. Midstream malformed/truncated records are not comprehensively checked. Existing cohesive lists may already have been cleared when an error is returned.",
+      "str_len": "Input filename substring length passed by value as unsigned int; ordinary Fortran calls rely on a compiler-specific trailing character-length ABI, not a portable BIND(C) declaration."
+    }
+  },
+  "source/crack_library_tet/source/CPreCrackTet.cpp::READCRACK_T": {
+    "purpose": "Load crack geometry into already initialized entities of matching node/element counts. Deletes existing cohesive lists before attempting file open/validation, restores nodal signed zones/distances and cohesive topology, then marks active crack elements. Formatted extraction is used even though the stream is opened with ios::binary; this is the textual WRITECRACK format, not a portable binary schema.",
+    "arguments": {
+      "* str": "Input filename character pointer. The implementation constructs std::string(str) before truncating, so this C++ path expects a NUL-terminated accessible string; trim trailing Fortran padding deliberately.",
+      "str": "Input filename character pointer. The implementation constructs std::string(str) before truncating, so this C++ path expects a NUL-terminated accessible string; trim trailing Fortran padding deliberately.",
+      "* flg": "Output status: 1 initially/success path, -1 if no initialized entities, -2 if file open fails, -3 if entity count mismatches, -4 if a node/element count mismatches. Midstream malformed/truncated records are not comprehensively checked. Existing cohesive lists may already have been cleared when an error is returned.",
+      "flg": "Output status: 1 initially/success path, -1 if no initialized entities, -2 if file open fails, -3 if entity count mismatches, -4 if a node/element count mismatches. Midstream malformed/truncated records are not comprehensively checked. Existing cohesive lists may already have been cleared when an error is returned.",
+      "str_len": "Input filename substring length passed by value as unsigned int; ordinary Fortran calls rely on a compiler-specific trailing character-length ABI, not a portable BIND(C) declaration."
+    }
+  },
+  "source/crack_library_tet/source/CPreCrackTet.cpp::putelevalue_t_": {
+    "purpose": "Update one element's damage scalar and, unless its tier is zero or damage-zone code is one, its evolving crack normal. A damage update still occurs when the normal-update guard returns early.",
+    "arguments": {
+      "* n": "Input 1-based entity index in this crack library's global Entity_list, established by the corresponding INIT call; converted to zero-based internally. It is not automatically the same as a BSAM cluster number when only a subset has crack entities.",
+      "n": "Input 1-based entity index in this crack library's global Entity_list, established by the corresponding INIT call; converted to zero-based internally. It is not automatically the same as a BSAM cluster number when only a subset has crack entities.",
+      "* e": "Input 1-based element position within this entity; converted to zero-based. This indexes the initialization order, not an arbitrary element label.",
+      "e": "Input 1-based element position within this entity; converted to zero-based. This indexes the initialization order, not an arbitrary element label.",
+      "* norm": "Input Three-component crack-normal vector in the mesh/global Cartesian frame; dimensionless direction components. Ignored for normal replacement when tier==0 or dzone==1.",
+      "norm": "Input Three-component crack-normal vector in the mesh/global Cartesian frame; dimensionless direction components. Ignored for normal replacement when tier==0 or dzone==1.",
+      "* damage": "Input element damage scalar copied to the crack library's element damage field; consumed by subsequent propagation/removal logic.",
+      "damage": "Input element damage scalar copied to the crack library's element damage field; consumed by subsequent propagation/removal logic."
+    }
+  },
+  "source/crack_library_tet/source/CPreCrackTet.cpp::PUTELEVALUE_T": {
+    "purpose": "Update one element's damage scalar and, unless its tier is zero or damage-zone code is one, its evolving crack normal. A damage update still occurs when the normal-update guard returns early.",
+    "arguments": {
+      "* n": "Input 1-based entity index in this crack library's global Entity_list, established by the corresponding INIT call; converted to zero-based internally. It is not automatically the same as a BSAM cluster number when only a subset has crack entities.",
+      "n": "Input 1-based entity index in this crack library's global Entity_list, established by the corresponding INIT call; converted to zero-based internally. It is not automatically the same as a BSAM cluster number when only a subset has crack entities.",
+      "* e": "Input 1-based element position within this entity; converted to zero-based. This indexes the initialization order, not an arbitrary element label.",
+      "e": "Input 1-based element position within this entity; converted to zero-based. This indexes the initialization order, not an arbitrary element label.",
+      "* norm": "Input Three-component crack-normal vector in the mesh/global Cartesian frame; dimensionless direction components. Ignored for normal replacement when tier==0 or dzone==1.",
+      "norm": "Input Three-component crack-normal vector in the mesh/global Cartesian frame; dimensionless direction components. Ignored for normal replacement when tier==0 or dzone==1.",
+      "* damage": "Input element damage scalar copied to the crack library's element damage field; consumed by subsequent propagation/removal logic.",
+      "damage": "Input element damage scalar copied to the crack library's element damage field; consumed by subsequent propagation/removal logic."
+    }
+  },
+  "source/crack_library_tet/source/CPreCrackTet.cpp::growcracks_t_": {
+    "purpose": "Propagate existing cohesive cracks in one entity through GrowCohesiveII, updating crack zones, distances, normals and damage neighborhoods. Its internal algorithm grows multiple cracks without merging; no new seed point is provided here.",
+    "arguments": {
+      "* n": "Input 1-based entity index in this crack library's global Entity_list, established by the corresponding INIT call; converted to zero-based internally. It is not automatically the same as a BSAM cluster number when only a subset has crack entities.",
+      "n": "Input 1-based entity index in this crack library's global Entity_list, established by the corresponding INIT call; converted to zero-based internally. It is not automatically the same as a BSAM cluster number when only a subset has crack entities.",
+      "* f": "Output -1 if no cohesive crack groups exist, otherwise the largest per-crack growth return from this update (zero when no growth). It is not a sum over all cracks.",
+      "f": "Output -1 if no cohesive crack groups exist, otherwise the largest per-crack growth return from this update (zero when no growth). It is not a sum over all cracks."
+    }
+  },
+  "source/crack_library_tet/source/CPreCrackTet.cpp::GROWCRACKS_T": {
+    "purpose": "Propagate existing cohesive cracks in one entity through GrowCohesiveII, updating crack zones, distances, normals and damage neighborhoods. Its internal algorithm grows multiple cracks without merging; no new seed point is provided here.",
+    "arguments": {
+      "* n": "Input 1-based entity index in this crack library's global Entity_list, established by the corresponding INIT call; converted to zero-based internally. It is not automatically the same as a BSAM cluster number when only a subset has crack entities.",
+      "n": "Input 1-based entity index in this crack library's global Entity_list, established by the corresponding INIT call; converted to zero-based internally. It is not automatically the same as a BSAM cluster number when only a subset has crack entities.",
+      "* f": "Output -1 if no cohesive crack groups exist, otherwise the largest per-crack growth return from this update (zero when no growth). It is not a sum over all cracks.",
+      "f": "Output -1 if no cohesive crack groups exist, otherwise the largest per-crack growth return from this update (zero when no growth). It is not a sum over all cracks."
+    }
+  },
+  "source/crack_library_tet/source/CPreCrackTet.cpp::putnodaldamage_t_": {
+    "purpose": "Store one nodal damage scalar for subsequent crack propagation/damage updates; this wrapper does not itself advance a crack.",
+    "arguments": {
+      "* n": "Input 1-based entity index in this crack library's global Entity_list, established by the corresponding INIT call; converted to zero-based internally. It is not automatically the same as a BSAM cluster number when only a subset has crack entities.",
+      "n": "Input 1-based entity index in this crack library's global Entity_list, established by the corresponding INIT call; converted to zero-based internally. It is not automatically the same as a BSAM cluster number when only a subset has crack entities.",
+      "* e": "Input 1-based node position within this entity; converted to zero-based. This indexes the initialization order, not an arbitrary mesh label.",
+      "e": "Input 1-based node position within this entity; converted to zero-based. This indexes the initialization order, not an arbitrary mesh label.",
+      "* dmg": "Input nodal damage value copied directly into CNoc::dmg; no range clamp is performed by this wrapper.",
+      "dmg": "Input nodal damage value copied directly into CNoc::dmg; no range clamp is performed by this wrapper."
+    }
+  },
+  "source/crack_library_tet/source/CPreCrackTet.cpp::PUTNODALDAMAGE_T": {
+    "purpose": "Store one nodal damage scalar for subsequent crack propagation/damage updates; this wrapper does not itself advance a crack.",
+    "arguments": {
+      "* n": "Input 1-based entity index in this crack library's global Entity_list, established by the corresponding INIT call; converted to zero-based internally. It is not automatically the same as a BSAM cluster number when only a subset has crack entities.",
+      "n": "Input 1-based entity index in this crack library's global Entity_list, established by the corresponding INIT call; converted to zero-based internally. It is not automatically the same as a BSAM cluster number when only a subset has crack entities.",
+      "* e": "Input 1-based node position within this entity; converted to zero-based. This indexes the initialization order, not an arbitrary mesh label.",
+      "e": "Input 1-based node position within this entity; converted to zero-based. This indexes the initialization order, not an arbitrary mesh label.",
+      "* dmg": "Input nodal damage value copied directly into CNoc::dmg; no range clamp is performed by this wrapper.",
+      "dmg": "Input nodal damage value copied directly into CNoc::dmg; no range clamp is performed by this wrapper."
+    }
+  }
+}

@@ -1,0 +1,186 @@
+{
+  "create_state_from_mesh_info": {
+    "purpose": "Copy the supplied cluster meshes into an opaque SHEFF connection-search state and build search data. Coordinates are packed cluster by cluster in triples; connectivity uses one-based local node positions. Release the handle with destruct_state.",
+    "arguments": {
+      "n_clusters": "Number of clusters represented by the count arrays.",
+      "n_nodes_per_cluster": "Integer array of n_clusters node counts; controls coordinate packing boundaries.",
+      "nodes": "Double array of 3*sum(n_nodes_per_cluster) coordinates, ordered x,y,z for each node within successive clusters.",
+      "n_elements_per_cluster": "Integer array of n_clusters element counts.",
+      "element_connectivities": "Concatenated element connectivity for each cluster, with one-based local node positions; C++ subtracts one. Sparse user labels must be remapped before calling.",
+      "n_nodes_per_element_by_cluster": "One topology/node count per cluster; C++ recognizes 4,8,10,20 and assumes that count for every element in the cluster."
+    }
+  },
+  "create_surface_quadrature": {
+    "purpose": "Generate surface quadrature on faces whose complete node list belongs to the supplied node set. Returns integer status and geometry arrays; Fortran-friendly wrapper allocates/copies outputs from temporary C++ vectors.",
+    "arguments": {
+      "state": "Opaque search-state handle from create_state_from_mesh_info.",
+      "surface_cluster_index": "One-based cluster position containing the selected surface.",
+      "n_nodes_in_surface_set": "Length of nodes_in_surface_set.",
+      "nodes_in_surface_set": "One-based local node positions defining eligible complete element faces.",
+      "n_surface_quad_points": "Output quadrature count q.",
+      "parent_element_for_quad_points": "q one-based parent volume-element positions in the surface cluster.",
+      "parent_element_parametric_coord_for_quad_points": "3*q dimensionless natural coordinates, packed in triples.",
+      "coordinates_for_quad_points": "3*q global length-valued coordinates, packed x,y,z per point.",
+      "jxw_term_for_quad_points": "q surface Jacobian-times-quadrature-weight terms, with area units.",
+      "normals_for_quad_points": "3*q outward normal components, packed in triples."
+    }
+  },
+  "find_connections": {
+    "purpose": "Search point triples against selected clusters and return every matching element/point association plus natural coordinates. The current implementation uses one-based indices and cluster offsets of length n_clusters_to_check+1, correcting an older shorter count in the header comment.",
+    "arguments": {
+      "state": "Opaque search state containing cluster geometry and acceleration structures.",
+      "n_points": "Number of spatial points to search.",
+      "points": "3*n_points double coordinates in x,y,z triples, in model length units.",
+      "n_clusters_to_check": "Number of target clusters listed in clusters_to_check.",
+      "clusters_to_check": "n_clusters_to_check one-based cluster positions.",
+      "search_tolerance": "Dimensionless tolerance in element natural/parametric coordinates, rather than a universal physical gap distance.",
+      "connection_cluster_offsets": "Output one-based starts of connection ranges, length n_clusters_to_check+1; final sentinel is total_connections+1.",
+      "connection_point_indices": "One-based original point index for each returned connection; multiple entries for one point are possible.",
+      "connected_element_indices": "One-based element position in the target cluster for each connection.",
+      "parametric_coordinates_in_connected_elements": "Three natural-coordinate values per returned connection."
+    }
+  },
+  "find_unique_set": {
+    "purpose": "Return a sorted distinct subset of integer values, its count and integer status; the shown C++ implementation returns zero on success. This does not resolve or validate mesh references.",
+    "arguments": {
+      "n_values": "Input integer count.",
+      "values": "Input integer array of n_values entries.",
+      "n_unique_values": "Output number of distinct values.",
+      "unique_values": "Output sorted integer values; the Fortran wrapper allocates/copies this array."
+    }
+  },
+  "destruct_state": {
+    "purpose": "Delete the opaque SHEFF connection-search state created by create_state_from_mesh_info. The caller must not use the handle after destruction.",
+    "arguments": {
+      "connection_state": "Search-state C_PTR/void pointer being destroyed.",
+      "state": "Search-state pointer being destroyed in the C++ implementation."
+    }
+  },
+  "set_sheff_debug": {
+    "purpose": "Set the shared BSAM-SHEFF debug-file option. The Fortran-friendly wrapper converts LOGICAL to C_BOOL before calling the C interface.",
+    "arguments": {"is_debug": "True enables shared SHEFF connection debug output; false disables it."}
+  },
+  "sheff_modules/first_party/bsam_sheff_interface/fortran_wrappers/wrapfsheff_solvers.f90::solve": {
+    "purpose": "Root-rank SHEFF linear-solver wrapper: send configuration strings and contiguous CSR/RHS buffers to C++, allocate the returned solution vector, and copy/free its temporary C++ storage.",
+    "arguments": {
+      "backend": "Configured linear-algebra backend string interpreted by SHEFF, such as linked MKL/PETSc support.",
+      "solver": "Solver name interpreted by the selected backend.",
+      "pc": "Preconditioner name interpreted by the backend.",
+      "rel_tolerance": "Dimensionless relative linear-solver tolerance.",
+      "max_iterations": "Integer iteration limit passed to the backend.",
+      "petsc_opts": "PETSc options string forwarded to the backend parser.",
+      "debug_opts": "Debug options string forwarded to the solver implementation.",
+      "n_rows": "Number of linear equations.",
+      "csr_row_start_indices": "Address of first element of contiguous one-based row starts, actual length n_rows+1 despite scalar Fortran declaration.",
+      "csr_col_indices": "Address of first element of contiguous stored column indices; actual length is row_start(n_rows+1)-1.",
+      "csr_coefficients": "Address of first contiguous matrix coefficient; same length/order as stored columns. Current MKL path uses symmetric upper storage.",
+      "rhs_vector": "Address of first contiguous RHS coefficient, actual length n_rows; wrapper handles one RHS vector.",
+      "solution_vector": "Allocatable Fortran double vector receiving the copied C++ solution and owned by the Fortran caller."
+    }
+  },
+  "sheff_modules/first_party/bsam_sheff_interface/fortran_wrappers/wrapfsheff_solvers.f90::solve_non_root": {
+    "purpose": "Supply matching non-root rank participation/settings for a SHEFF distributed solve, without root matrix/RHS buffers.",
+    "arguments": {
+      "backend": "Backend string matching the root solve.",
+      "solver": "Solver name matching root configuration.",
+      "pc": "Preconditioner string matching root configuration.",
+      "rel_tolerance": "Relative solver tolerance matching the root call.",
+      "max_iterations": "Iteration limit matching root configuration.",
+      "petsc_opts": "Backend option string forwarded with explicit character length.",
+      "debug_opts": "Debug option string forwarded with explicit character length."
+    }
+  },
+  "init_output": {
+    "purpose": "Create an opaque enriched-mesh output object for a declared cluster count and destination path. Cluster initialization, geometry/data transfer and finalize_output must follow.",
+    "arguments": {
+      "n_clusters": "Number of output clusters, establishing per-cluster storage.",
+      "filepath": "Output destination/stem string; the Fortran wrapper supplies its character length explicitly."
+    }
+  },
+  "init_cluster": {
+    "purpose": "Allocate one output cluster's enriched nodes/elements before transferring geometry or data. This initialization operation is serial/thread-unsafe. Call end_init_cluster after all clusters are initialized.",
+    "arguments": {
+      "sheff_output_file": "Opaque output object returned by init_output.",
+      "cluster_id": "One-based output cluster position.",
+      "n_node_twins": "Number of output nodes including enriched twins and ordinary nodes.",
+      "n_elements": "Fortran interface name for the number of output element twins/ordinary elements.",
+      "n_element_twins": "C++ interface name for the number of output enriched element records.",
+      "n_nodes_per_element": "Common output element connectivity count; implementation maps 4,8,10,20 to supported geometry."
+    }
+  },
+  "end_init_cluster": {
+    "purpose": "Compute cross-cluster global node/element offsets after all output cluster capacities have been initialized, before geometry/set/data transfer.",
+    "arguments": {"sheff_output_file": "Initialized output object whose per-cluster counts are complete."}
+  },
+  "add_node_set": {
+    "purpose": "Add a named node set to an output cluster using output twin IDs. This is serial/thread-unsafe; an enriched set must contain applicable twins, not only parent ordinary-node IDs.",
+    "arguments": {
+      "sheff_output_file": "Output object after cluster initialization.",
+      "cluster_id": "One-based cluster position.",
+      "set_name": "Set label unique within the output cluster.",
+      "n_node_twins_in_set": "Length of the output node ID list.",
+      "node_twin_ids": "One-based local output node/twin IDs. C++ subtracts one for set membership."
+    }
+  },
+  "add_element_set": {
+    "purpose": "Add an output element set from enriched element IDs. Serial/thread-unsafe. The local C++ implementation subtracts global_element_index_offsets_by_cluster[i] using the membership-loop index i, which is a source-visible indexing concern; do not infer a validated arbitrary multi-cluster set conversion.",
+    "arguments": {
+      "sheff_output_file": "Output object after all cluster capacities are initialized.",
+      "cluster_id": "One-based output cluster position.",
+      "set_name": "Set label unique within the output cluster.",
+      "n_element_twins_in_set": "Number of supplied enriched element IDs.",
+      "element_twin_ids": "Element/twin ID list. Header describes one-based twin IDs; the shown C++ body additionally subtracts cluster offsets with a suspect loop index. Follow verified call-site conventions."
+    }
+  },
+  "set_node_twin_info": {
+    "purpose": "Transfer one enriched or ordinary output node's geometry and parent relationship after output cluster initialization. Documented thread-safe after the serial setup phase.",
+    "arguments": {
+      "sheff_output_file": "Opaque output object.",
+      "cluster_id": "One-based output cluster index.",
+      "node_twin_id": "One-based local output node/twin ID; C++ stores at position id-1.",
+      "parent_node_id": "One-based parent ordinary-node identity; equal to twin ID for an unenriched node under the documented convention.",
+      "coordinate": "Three double coordinate values x,y,z in model length units."
+    }
+  },
+  "set_element_twin_info": {
+    "purpose": "Transfer one enriched or ordinary output element's connectivity and parent relationship. Connectivity references output twin node IDs, preserving crack discontinuities.",
+    "arguments": {
+      "sheff_output_file": "Opaque output object after cluster initialization.",
+      "cluster_id": "One-based output cluster index.",
+      "element_twin_id": "One-based local output element/twin ID.",
+      "parent_element_id": "Parent ordinary-element identity stored as original_id.",
+      "connectivity": "One-based local output node/twin IDs, length equal to the cluster's nodes-per-element count; C++ subtracts one."
+    }
+  },
+  "init_float_node_data": {
+    "purpose": "Register a double-valued nodal field on every output cluster and return its zero-based data index. Field registration is serial/thread-unsafe.",
+    "arguments": {
+      "sheff_output_file": "Output object with cluster node/twin capacities established.",
+      "data_label": "Human-readable field label.",
+      "component_names": "Character/string array naming field components; Fortran wrapper forwards count and fixed character length.",
+      "n_components": "Number of values per output node/twin; one denotes a scalar field."
+    }
+  },
+  "set_float_node_data": {
+    "purpose": "Set one output node/twin's registered floating-point field values. The data index is zero-based while cluster/node IDs are one-based; documented thread-safe after setup.",
+    "arguments": {
+      "sheff_output_file": "Opaque output object.",
+      "data_index": "Zero-based index returned by init_float_node_data.",
+      "cluster_id": "One-based output cluster position.",
+      "node_twin_id": "One-based local output node/twin ID.",
+      "data": "Double array with the n_components length used during field registration."
+    }
+  },
+  "finalize_output": {
+    "purpose": "Perform actual output file I/O after all enriched geometry, sets and field values have been transferred. The implementation sanitizes the destination stem and writes the configured output formats.",
+    "arguments": {"sheff_output_file": "Completed output object returned by init_output; all required fields/geometry must have been supplied."}
+  },
+  "SHE_ShroudCopyArray": {
+    "purpose": "Copy a temporary C++ vector described by a Shroud array into caller-provided storage, then invoke the descriptor's destructor capsule to release that vector. This is the ownership-transfer helper used by generated Fortran wrappers.",
+    "arguments": {
+      "data": "Shroud array descriptor carrying source address, element length/count and destructor capsule; its vector is destroyed after copy.",
+      "c_var": "Caller-provided writable contiguous destination memory.",
+      "c_var_size": "Destination element count; copy uses the smaller of this count and descriptor size, multiplied by descriptor element length."
+    }
+  }
+}

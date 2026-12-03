@@ -1,0 +1,31 @@
+{
+  "prepared": "2026-12-03",
+  "source_base_commit": "9954027f1c325c63d58aeb836e8fec41a4b363af",
+  "manuals": [
+    {
+      "path": "Manuals/BSAM 2020 User Manual v004 1.docx",
+      "sha256": "f5577a85e707dc2cae033e99300a5f329b12287b52f58dc71575cdcc95f1882a",
+      "bytes": 277751,
+      "evidence_role": "Manual terminology and historical examples; active source controls syntax."
+    },
+    {
+      "path": "Manuals/BSAM2020_Edit_026 1.docx",
+      "sha256": "93acb384beb3df28e051b7593ffae4b99437fff137945167a7880afab4739e51",
+      "bytes": 100294,
+      "evidence_role": "Manual terminology and historical examples; active source controls syntax."
+    },
+    {
+      "path": "Manuals/Introduction to VTMS v3.0.pdf",
+      "sha256": "2f1b0eaceee75e00775c41879cb65d5fa467cfa68d5ef6783d1eca8c59bc1996",
+      "bytes": 25467635,
+      "evidence_role": "Manual terminology and historical examples; active source controls syntax."
+    }
+  ],
+  "source_status": "Top-level solver sources clean against base commit; four first-party submodules modified in local checkout. Individual source hashes, not the base commit alone, identify inspected contents.",
+  "modified_submodules": [
+    "sheff_modules/first_party/bsam_sheff_interface",
+    "sheff_modules/first_party/mesh",
+    "sheff_modules/first_party/simple_math",
+    "sheff_modules/first_party/utility"
+  ]
+}

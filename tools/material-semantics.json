@@ -1,0 +1,908 @@
+{
+  "mat_ini": {
+    "purpose": "Read MATERIALS entries, associate legacy IDs with numeric or polymorphic material data, and initialize bulk/interface/plastic arrays. Named tables/distributions/functions must already exist.",
+    "arguments": {
+      "input_id": "Index of the input/I/O configuration controlling collection lookup and input unit."
+    }
+  },
+  "con_ini": {
+    "purpose": "Read CONSTITUTIVE entries binding material IDs, failure IDs and orientation or interval/step-dependent associations.",
+    "arguments": {
+      "input_id": "Index of the initialized input/I/O configuration."
+    }
+  },
+  "fai_ini": {
+    "purpose": "Initialize FAILURE criterion definitions, degradation coefficients and wrapper associations. Most selector branches read only a type and use material properties at evaluation.",
+    "arguments": {
+      "input_id": "Index of the initialized input/I/O configuration."
+    }
+  },
+  "crk_ini": {
+    "purpose": "Read global CRACK controls and insert initial mesh-independent cracks into a previously initialized cluster; active selectors are 101,201,301.",
+    "arguments": {
+      "input_id": "Input/I/O configuration index.",
+      "run_option": "Fresh run versus restart control; nonpositive values take the initial crack insertion path."
+    }
+  },
+  "con_ide": {
+    "purpose": "Resolve the active constitutive law for a time/load-dependent type21 entry. The source only assigns material/failure outputs inside the type21 branch.",
+    "arguments": {
+      "constit_id": "Input constitutive collection ID.",
+      "const_id": "Resolved constitutive ID; equals input for ordinary types.",
+      "material_id": "Material ID assigned from selected type21 child; otherwise not set by this routine.",
+      "failure_id": "Failure criterion ID assigned from selected type21 child; otherwise not set by this routine."
+    }
+  },
+  "mat_strng": {
+    "purpose": "Construct a criterion-specific packed 40-entry material strength/property vector, applying temperature/moisture/FVF lookups and integration-point statistics.",
+    "arguments": {
+      "material_id": "ID in the legacy material collection, including pointers to new material arrays.",
+      "strength": "Packed in/out property vector. Incoming slot2 carries integration-point volume for some statistics; output slots depend on material and slot40 transports statistical multiplier.",
+      "deltaT": "Temperature change; material-specific cure/test temperatures can establish the lookup state.",
+      "moisture": "Moisture state used for property lookup and swelling-related parameters.",
+      "p_idx": "Optional material integration-point index for statistical field lookup.",
+      "fib_vol_fr": "Optional fiber volume fraction; local working default is0.6 when absent."
+    }
+  },
+  "mat_fai": {
+    "purpose": "Evaluate a material-associated criterion after constructing its packed properties; heterogeneous/interpolated materials can recurse over phases or endpoint materials.",
+    "arguments": {
+      "material_id": "Material collection ID.",
+      "failure_id": "Criterion collection ID; must resolve before FAI_CRT indexes its definition.",
+      "s123": "Material-frame stress/traction working vector.",
+      "e123": "Material-frame strain/separation working vector.",
+      "fai": "Packed 40-entry index/state vector; implementation reads incoming point ID/volume from slots19/20 despite output declaration.",
+      "fai_norm": "Two material-frame crack-normal vectors, array shape3x2.",
+      "statistical_weight": "Optional multiplicative statistical weight result/work value.",
+      "deltaT": "Optional temperature difference supplied to material properties; implementation attempts a zero fallback.",
+      "moisture": "Optional moisture supplied to material properties; implementation attempts a zero fallback.",
+      "fiber_volume": "Optional fiber volume fraction passed to property lookup.",
+      "tau": "Optional three-component traction work/result array for specialized cohesive laws.",
+      "d_tang": "Optional3x3 transformation/tangent work array used by specialized cohesive laws."
+    }
+  },
+  "con_fai": {
+    "purpose": "Resolve material/failure IDs through a constitutive definition, evaluate its criterion, and rotate returned crack normals into global coordinates.",
+    "arguments": {
+      "iflag": "Evaluation control: -1 skips fresh MAT_FAI evaluation; other paths use supplied constitutive state. Some CDM paths interpret -2 specially.",
+      "constit_id": "Constitutive collection ID.",
+      "s123": "Six stress components in material coordinates.",
+      "e123": "Six strain/separation working components.",
+      "fai": "Packed40-entry failure index/state vector.",
+      "statistical_weight": "Multiplicative statistical weight, initialized to1.",
+      "deltaT": "Temperature difference for material property evaluation.",
+      "moisture": "Moisture state for material property evaluation.",
+      "fai_norm": "3x2 crack-normal array transformed to global coordinates.",
+      "fiber_volume": "Optional fiber volume fraction for lookup.",
+      "tau": "Optional specialized three-component cohesive traction array.",
+      "d_tang": "Optional specialized3x3 transformation/tangent array."
+    }
+  },
+  "fai_crt": {
+    "purpose": "Evaluate a selected static, cohesive or fatigue law from packed material/state inputs. This recursive routine also depends on module loading/solver state and its output slot meanings vary by criterion.",
+    "arguments": {
+      "failure_id": "ID in FAILURE collection.",
+      "s123": "Six-component material stress/traction working vector, packing depends on criterion.",
+      "e123": "Six-component strain/separation working vector, packing depends on criterion.",
+      "strength": "40-entry property/state vector prepared by MAT_STRNG and callers.",
+      "fai": "40-entry criterion-specific results including indices, damage and fatigue quantities.",
+      "fai_norm": "3x2 array of candidate crack normals/directions.",
+      "t": "Optional three-component traction work/result array.",
+      "d_tang": "Optional3x3 matrix, used as incoming transformation and/or tangent work depending on branch."
+    }
+  },
+  "mat_stf_init": {
+    "purpose": "Build undamaged material-frame secant stiffness and nonmechanical strain, allowing nonlinear shear; return tangent correction relative to secant.",
+    "arguments": {
+      "mat_idx": "Material collection ID.",
+      "fail_idx": "Associated failure criterion ID.",
+      "eps123": "Total material strain on entry, converted to mechanical strain by subtracting nonmechanical contributions.",
+      "args": "Packed real controls: (deltaT, moisture, material-point index, fiber volume fraction).",
+      "cmat123_init": "Material-frame6x6 undamaged/secant stiffness matrix.",
+      "enm123": "Six-component nonmechanical strain, with load conjugates already applied (for example alpha*deltaT).",
+      "cmat_tang": "6x6 tangent-minus-secant correction; add it to the secant matrix for the stated Newton stiffness."
+    }
+  },
+  "mat_stf_dam": {
+    "purpose": "Apply fiber damage or plasticity to the current material stiffness and update working history/tangent values.",
+    "arguments": {
+      "mat_idx": "Material collection ID.",
+      "fail_idx": "Associated failure criterion ID.",
+      "eps123": "Mechanical strain in material coordinates.",
+      "sig123_init": "Undamaged stress in material coordinates.",
+      "args": "Packed controls: (deltaT, previous-step maximum fiber damage, element volume, moisture, point index, fiber volume fraction).",
+      "cmat123_dam": "Input undamaged stiffness, overwritten by damaged stiffness.",
+      "fibdam": "Fiber damage state/work value carried across iteration.",
+      "cmat_tang_0": "Incoming tangent correction from initialization, replaced by combined nonlinear/damage correction.",
+      "epsp": "Six-component plastic strain state.",
+      "eqvp": "Accumulated equivalent plastic strain."
+    }
+  },
+  "rotation6by6": {
+    "purpose": "Construct the6x6 engineering-strain-style planar rotation matrix used in the nonlinear fiber calculation; factors of2 distinguish it from a tensor-component matrix.",
+    "arguments": {
+      "q": "Returned6x6 transformation matrix.",
+      "alf": "Rotation angle in radians; this low-level routine does not convert degrees."
+    }
+  },
+  "trans_mat": {
+    "purpose": "Construct an allocated rotation matrix that rotates basis vectors, the transpose of the corresponding change-of-basis matrix.",
+    "arguments": {
+      "axis": "Integer coordinate axis about which to rotate.",
+      "angle_in": "Rotation angle in degrees, converted internally to radians.",
+      "dims": "Dimension of the allocated square matrix; selected rotation cases require an appropriate dimension."
+    }
+  },
+  "failure_fibre": {
+    "purpose": "Evaluate3D LaRC-type fiber tension/kinking mechanisms and return controlling index, orientation and branch flag. Several strength/friction inputs are modified as working quantities.",
+    "arguments": {
+      "s11": "Longitudinal normal stress.",
+      "s22": "Transverse normal stress.",
+      "s33": "Thickness normal stress.",
+      "s12": "In-plane shear stress.",
+      "s23": "Transverse/thickness shear stress.",
+      "s13": "Longitudinal/thickness shear stress.",
+      "alpha0": "Reference transverse fracture angle, radians in the called formulation.",
+      "eta_l": "Longitudinal effective-stress friction parameter.",
+      "sl_is": "In-situ longitudinal shear strength.",
+      "yt_is": "In-situ transverse tensile strength.",
+      "xt": "Fiber tensile strength.",
+      "xc": "Fiber compressive strength.",
+      "g12": "Initial in-plane shear modulus.",
+      "ff_max": "Returned controlling fiber failure index.",
+      "alpha_deg_max_f": "Input angle-search limit and returned controlling fracture/kink angle in degrees.",
+      "flag_f": "Returned integer branch/mode flag.",
+      "st_is": "Transverse shear strength work value, recalculated by the implementation.",
+      "yc_is": "In-situ transverse compression strength work value, recalculated by the implementation.",
+      "eta_t": "Transverse effective-stress friction parameter, recalculated by the implementation.",
+      "cut_off_s11": "Compression cutoff multiplier used to suppress part of the fiber-kinking check.",
+      "norm_vector": "Returned candidate crack/kink normal vector."
+    }
+  },
+  "failure_fibre_nls": {
+    "purpose": "Evaluate the nonlinear-shear variant of the fiber compression/kinking criterion using a type999 material shear curve.",
+    "arguments": {
+      "s11": "Longitudinal normal stress.",
+      "s22": "Transverse normal stress.",
+      "s33": "Thickness normal stress.",
+      "s12": "In-plane shear stress.",
+      "s23": "Transverse/thickness shear stress.",
+      "s13": "Longitudinal/thickness shear stress.",
+      "alpha0": "Reference transverse fracture angle, radians in the called formulation.",
+      "eta_l": "Longitudinal effective-stress friction parameter.",
+      "sl_is": "In-situ longitudinal shear strength.",
+      "yt_is": "In-situ transverse tensile strength.",
+      "xt": "Fiber tensile strength.",
+      "xc": "Fiber compressive strength.",
+      "g12": "Initial in-plane shear modulus.",
+      "ff_max": "Returned controlling fiber failure index.",
+      "alpha_deg_max_f": "Input angle-search limit and returned controlling fracture/kink angle in degrees.",
+      "flag_f": "Returned integer branch/mode flag.",
+      "st_is": "Transverse shear strength work value, recalculated by the implementation.",
+      "yc_is": "In-situ transverse compression strength work value, recalculated by the implementation.",
+      "eta_t": "Transverse effective-stress friction parameter, recalculated by the implementation.",
+      "cut_off_s11": "Compression cutoff multiplier used to suppress part of the fiber-kinking check.",
+      "numat": "Pointer to initialized named bulk material, supplying nonlinear shear inverse evaluation.",
+      "gamma_m": "Nonlinear shear strain/work value returned from the misaligned-frame calculation."
+    }
+  },
+  "nlscompression": {
+    "purpose": "Prepare LaRC-derived friction/strength data and call the nonlinear-shear fiber compression criterion; intended for named bulk type999.",
+    "arguments": {
+      "s123": "Six-component undamaged material stress.",
+      "strength": "Packed material strength/property vector.",
+      "fai": "Failure work/result vector, with index in slot1, controlling angle in slot3 and compression flag in slot6.",
+      "cutoff": "Fiber compression cutoff supplied to underlying criterion.",
+      "numat": "Pointer to named bulk material containing nonlinear shear function.",
+      "gamma_m": "Returned nonlinear shear working strain."
+    }
+  },
+  "cdm_var_update": {
+    "purpose": "Commit element-level CDM state updates at the end of the current step, looping over clusters associated with a boundary.",
+    "arguments": {
+      "boundary_id": "Boundary collection ID identifying the participating cluster list."
+    }
+  },
+  "usf_ini": {
+    "purpose": "Read numbered USER functions, coefficient records or spline knots and initialize the historical function array.",
+    "arguments": {
+      "input_id": "Input/I/O configuration index."
+    }
+  },
+  "usf_val": {
+    "purpose": "Evaluate a numbered scalar user function and its first derivative; historical data splines clamp and may modify the supplied argument.",
+    "arguments": {
+      "user_func_id": "One-based index in historical USER function array.",
+      "user_func_pt": "Scalar function argument; may be overwritten by endpoint clamping.",
+      "user_func_val": "Returned scalar function value.",
+      "user_func_dir": "Returned derivative with respect to argument."
+    }
+  },
+  "usf_val3": {
+    "purpose": "Evaluate a numbered vector space-curve spline, with endpoint clamping.",
+    "arguments": {
+      "user_func_id": "Numbered space-curve function ID, initialized through type201.",
+      "user_func_pt": "Curve parameter, may be overwritten by clamping.",
+      "user_func_val": "Returned three coordinate/function values.",
+      "user_func_dir": "Returned three derivatives with respect to parameter."
+    }
+  },
+  "table_ini": {
+    "purpose": "Read and initialize each named lookup table from its outer input collection and *end-delimited bodies.",
+    "arguments": {
+      "input_id": "Input/I/O configuration index; the current outer collector searches the global input file."
+    }
+  },
+  "stat_dist_ini": {
+    "purpose": "Read and initialize each named statistical distribution from its outer input collection and *end-delimited bodies.",
+    "arguments": {
+      "input_id": "Input/I/O configuration index; the current outer collector searches the global input file."
+    }
+  },
+  "ufunction_ini": {
+    "purpose": "Read and initialize each named spline function from its outer input collection and *end-delimited bodies.",
+    "arguments": {
+      "input_id": "Input/I/O configuration index; the current outer collector searches the global input file."
+    }
+  },
+  "setup_ufunction_from_block": {
+    "purpose": "Clean a named UFUNCTIONS sub-block, extract its simple name and knots, and construct cubic coefficients for a two-column dataset.",
+    "arguments": {
+      "self": "Named function object being initialized.",
+      "ufblock": "String-list sub-block with name, optional leading * lines, knots and final*end."
+    }
+  },
+  "get_uf_val": {
+    "purpose": "Return named cubic-spline value and first derivative, using SPL_VAL range handling.",
+    "arguments": {
+      "self": "Initialized named function object.",
+      "arg": "Scalar argument; declared optional but must be supplied by this implementation."
+    }
+  },
+  "get_uf_knots": {
+    "purpose": "Expose a named function two-column knot array and return its row count.",
+    "arguments": {
+      "self": "Initialized named function object.",
+      "xy_data": "Caller output array receiving knot data; allocated inside when dim<=0.",
+      "dim": "Nonpositive requests allocation; positive assumes output already allocated."
+    }
+  },
+  "get_uf_arg_from_der": {
+    "purpose": "Solve the specialized nonlinear-shear inverse relation and return argument, value and derivative.",
+    "arguments": {
+      "self": "Initialized nonlinear shear spline.",
+      "ph0": "Initial misalignment angle parameter in the equilibrium relation.",
+      "s1122": "Stress-difference coefficient multiplying angular/shear displacement in the inverse relation.",
+      "s12": "In-plane shear stress term in the inverse relation."
+    }
+  },
+  "spl_interpolation": {
+    "purpose": "Construct cubic spline interpolation coefficients from scalar knots.",
+    "arguments": {
+      "num_int": "Number of knot intervals, one fewer than knot count.",
+      "xy_dat": "Two-column knot array of argument and function value.",
+      "coeff": "Returned per-interval cubic polynomial coefficients."
+    }
+  },
+  "spl_val": {
+    "purpose": "Evaluate named cubic spline value and first derivative, with endpoint-tangent extension logic.",
+    "arguments": {
+      "user_func_pt": "Real argument at which to evaluate.",
+      "num_int": "Number of intervals between knots.",
+      "xy_data": "Stored two-column knot data.",
+      "coeff": "Per-interval cubic polynomial coefficients.",
+      "vals": "Returned pair(value, first derivative)."
+    }
+  },
+  "spl_arg_for_deriv": {
+    "purpose": "Find the first spline interval satisfying a nonlinear shear value/tangent relation and solve it iteratively.",
+    "arguments": {
+      "ph0": "Initial misalignment parameter.",
+      "s1122": "Stress-difference coefficient in the linear side of the inverse relation.",
+      "s12": "Additive in-plane shear stress.",
+      "arg": "Returned argument.",
+      "val": "Returned function value/work variable.",
+      "deriv": "Returned tangent/work value.",
+      "num_int": "Number of spline intervals.",
+      "xy_data": "Two-column knot data.",
+      "coeff": "Cubic spline coefficients."
+    }
+  },
+  "setup_table_from_block": {
+    "purpose": "Parse a named table name, axis labels, strictly increasing lookup coordinates and rectangular numeric data.",
+    "arguments": {
+      "self": "Table object receiving allocated axes and values.",
+      "table_block": "String-list body containing name, axis header, data rows and*end."
+    }
+  },
+  "init_from_table": {
+    "purpose": "Deep-copy a table to avoid compiler-specific derived-type assignment problems.",
+    "arguments": {
+      "self": "Destination table.",
+      "tab": "Source table."
+    }
+  },
+  "setup_dist_from_block": {
+    "purpose": "Read named distribution controls and construct its integration-point multiplier field using mesh state.",
+    "arguments": {
+      "self": "Distribution object being initialized.",
+      "dist_block": "String-list body with name, key/value controls and*end."
+    }
+  },
+  "calc_dist_coef": {
+    "purpose": "Generate the Weibull-type integration-point multiplier field from mesh seed regions using Intel MKL VSL; generation0 is a dummy100-zero test path.",
+    "arguments": {
+      "self": "Initialized distribution controls and output field storage."
+    }
+  },
+  "init_from_stat_dist": {
+    "purpose": "Copy stored distribution controls and coefficient array; the explicit routine does not copy seed_window_section in this snapshot.",
+    "arguments": {
+      "self": "Destination distribution.",
+      "dist": "Source distribution."
+    }
+  },
+  "source/libbsam/material.f90::ymod": {
+    "purpose": "Return three Young moduli ordered11,22,33.",
+    "arguments": {
+      "self": "Initialized material/interface instance.",
+      "table_lookup": "Optional real state vector, conventionally(temperature, moisture, time, fiber volume fraction).",
+      "dist_lookup": "Optional integration-point index selecting a statistical multiplier.",
+      "strain": "Optional material strain vector; required by consumers using strain-dependent parameter representations."
+    }
+  },
+  "source/libbsam/material.f90::smod": {
+    "purpose": "Return three secant shear moduli ordered13,23,12 and optional tangents.",
+    "arguments": {
+      "self": "Initialized material/interface instance.",
+      "table_lookup": "Optional real state vector, conventionally(temperature, moisture, time, fiber volume fraction).",
+      "dist_lookup": "Optional integration-point index selecting a statistical multiplier.",
+      "strain": "Optional material strain vector; required by consumers using strain-dependent parameter representations.",
+      "deriv": "Returned shear tangent moduli for the three directions."
+    }
+  },
+  "source/libbsam/material.f90::poisson": {
+    "purpose": "Return three Poisson ratios ordered13,23,12.",
+    "arguments": {
+      "self": "Initialized material/interface instance.",
+      "table_lookup": "Optional real state vector, conventionally(temperature, moisture, time, fiber volume fraction).",
+      "dist_lookup": "Optional integration-point index selecting a statistical multiplier."
+    }
+  },
+  "source/libbsam/material.f90::xstrength": {
+    "purpose": "Return longitudinal tensile/compressive strength pair.",
+    "arguments": {
+      "self": "Initialized material/interface instance.",
+      "table_lookup": "Optional real state vector, conventionally(temperature, moisture, time, fiber volume fraction).",
+      "dist_lookup": "Optional integration-point index selecting a statistical multiplier."
+    }
+  },
+  "source/libbsam/material.f90::ystrength": {
+    "purpose": "Return transverse tensile/compressive strength pair.",
+    "arguments": {
+      "self": "Initialized material/interface instance.",
+      "table_lookup": "Optional real state vector, conventionally(temperature, moisture, time, fiber volume fraction).",
+      "dist_lookup": "Optional integration-point index selecting a statistical multiplier."
+    }
+  },
+  "source/libbsam/material.f90::sstrength": {
+    "purpose": "Return shear strengths ordered13,23,12; historical s overrides s12.",
+    "arguments": {
+      "self": "Initialized material/interface instance.",
+      "table_lookup": "Optional real state vector, conventionally(temperature, moisture, time, fiber volume fraction).",
+      "dist_lookup": "Optional integration-point index selecting a statistical multiplier."
+    }
+  },
+  "source/libbsam/material.f90::gx": {
+    "purpose": "Return tensile/compressive fiber fracture-energy pair.",
+    "arguments": {
+      "self": "Initialized material/interface instance.",
+      "table_lookup": "Optional real state vector, conventionally(temperature, moisture, time, fiber volume fraction).",
+      "dist_lookup": "Optional integration-point index selecting a statistical multiplier."
+    }
+  },
+  "source/libbsam/material.f90::fx": {
+    "purpose": "Return tensile/compressive fiber stress-shape ratio pair.",
+    "arguments": {
+      "self": "Initialized material/interface instance.",
+      "table_lookup": "Optional real state vector, conventionally(temperature, moisture, time, fiber volume fraction).",
+      "dist_lookup": "Optional integration-point index selecting a statistical multiplier."
+    }
+  },
+  "source/libbsam/material.f90::fg": {
+    "purpose": "Return tensile/compressive fiber energy-shape ratio pair.",
+    "arguments": {
+      "self": "Initialized material/interface instance.",
+      "table_lookup": "Optional real state vector, conventionally(temperature, moisture, time, fiber volume fraction).",
+      "dist_lookup": "Optional integration-point index selecting a statistical multiplier."
+    }
+  },
+  "source/libbsam/material.f90::density": {
+    "purpose": "Return historical density field, interpreted as ply/element thickness in current CDM consumers.",
+    "arguments": {
+      "self": "Initialized material/interface instance.",
+      "table_lookup": "Optional real state vector, conventionally(temperature, moisture, time, fiber volume fraction).",
+      "dist_lookup": "Optional integration-point index selecting a statistical multiplier."
+    }
+  },
+  "source/libbsam/material.f90::alpha": {
+    "purpose": "Return three thermal expansion coefficients.",
+    "arguments": {
+      "self": "Initialized material/interface instance.",
+      "table_lookup": "Optional real state vector, conventionally(temperature, moisture, time, fiber volume fraction).",
+      "dist_lookup": "Optional integration-point index selecting a statistical multiplier."
+    }
+  },
+  "source/libbsam/material.f90::beta": {
+    "purpose": "Return three moisture swelling coefficients.",
+    "arguments": {
+      "self": "Initialized material/interface instance.",
+      "table_lookup": "Optional real state vector, conventionally(temperature, moisture, time, fiber volume fraction).",
+      "dist_lookup": "Optional integration-point index selecting a statistical multiplier."
+    }
+  },
+  "source/libbsam/material.f90::load_vector": {
+    "purpose": "Return six prescribed nonmechanical/load-vector components.",
+    "arguments": {
+      "self": "Initialized material/interface instance.",
+      "table_lookup": "Optional real state vector, conventionally(temperature, moisture, time, fiber volume fraction).",
+      "dist_lookup": "Optional integration-point index selecting a statistical multiplier."
+    }
+  },
+  "source/libbsam/material.f90::sn_curve": {
+    "purpose": "Return S1,S2,eta1; missing eta1 defaults2.225.",
+    "arguments": {
+      "self": "Initialized material/interface instance.",
+      "table_lookup": "Optional real state vector, conventionally(temperature, moisture, time, fiber volume fraction).",
+      "dist_lookup": "Optional integration-point index selecting a statistical multiplier."
+    }
+  },
+  "source/libbsam/material.f90::iymod": {
+    "purpose": "Return isotropic Young modulus array for plasticity.",
+    "arguments": {
+      "self": "Initialized material/interface instance.",
+      "table_lookup": "Optional real state vector, conventionally(temperature, moisture, time, fiber volume fraction).",
+      "dist_lookup": "Optional integration-point index selecting a statistical multiplier.",
+      "strain": "Optional material strain vector; required by consumers using strain-dependent parameter representations."
+    }
+  },
+  "source/libbsam/material.f90::ipoisson": {
+    "purpose": "Return isotropic Poisson ratio array for plasticity.",
+    "arguments": {
+      "self": "Initialized material/interface instance.",
+      "table_lookup": "Optional real state vector, conventionally(temperature, moisture, time, fiber volume fraction).",
+      "dist_lookup": "Optional integration-point index selecting a statistical multiplier."
+    }
+  },
+  "source/libbsam/material.f90::pstress": {
+    "purpose": "Return plastic yield/saturation parameters.",
+    "arguments": {
+      "self": "Initialized material/interface instance.",
+      "table_lookup": "Optional real state vector, conventionally(temperature, moisture, time, fiber volume fraction).",
+      "dist_lookup": "Optional integration-point index selecting a statistical multiplier."
+    }
+  },
+  "source/libbsam/material.f90::hdmod": {
+    "purpose": "Return isotropic and kinematic hardening moduli.",
+    "arguments": {
+      "self": "Initialized material/interface instance.",
+      "table_lookup": "Optional real state vector, conventionally(temperature, moisture, time, fiber volume fraction).",
+      "dist_lookup": "Optional integration-point index selecting a statistical multiplier.",
+      "strain": "Optional material strain vector; required by consumers using strain-dependent parameter representations."
+    }
+  },
+  "source/libbsam/interface_material.f90::penalty": {
+    "purpose": "Return cohesive penalty stiffness.",
+    "arguments": {
+      "self": "Initialized material/interface instance.",
+      "table_lookup": "Optional real state vector, conventionally(temperature, moisture, time, fiber volume fraction).",
+      "dist_lookup": "Optional integration-point index selecting a statistical multiplier."
+    }
+  },
+  "source/libbsam/interface_material.f90::tol": {
+    "purpose": "Return interface tolerance/compression-increase parameter.",
+    "arguments": {
+      "self": "Initialized material/interface instance.",
+      "table_lookup": "Optional real state vector, conventionally(temperature, moisture, time, fiber volume fraction).",
+      "dist_lookup": "Optional integration-point index selecting a statistical multiplier."
+    }
+  },
+  "source/libbsam/interface_material.f90::fric": {
+    "purpose": "Return friction coefficient, default0 if absent.",
+    "arguments": {
+      "self": "Initialized material/interface instance.",
+      "table_lookup": "Optional real state vector, conventionally(temperature, moisture, time, fiber volume fraction).",
+      "dist_lookup": "Optional integration-point index selecting a statistical multiplier."
+    }
+  },
+  "source/libbsam/interface_material.f90::initval": {
+    "purpose": "Return initial/max-gap parameter, default1e12 if absent.",
+    "arguments": {
+      "self": "Initialized material/interface instance.",
+      "table_lookup": "Optional real state vector, conventionally(temperature, moisture, time, fiber volume fraction).",
+      "dist_lookup": "Optional integration-point index selecting a statistical multiplier."
+    }
+  },
+  "source/libbsam/interface_material.f90::strength": {
+    "purpose": "Return interface tensile, compressive and shear strength triple.",
+    "arguments": {
+      "self": "Initialized material/interface instance.",
+      "table_lookup": "Optional real state vector, conventionally(temperature, moisture, time, fiber volume fraction).",
+      "dist_lookup": "Optional integration-point index selecting a statistical multiplier."
+    }
+  },
+  "source/libbsam/interface_material.f90::toughness": {
+    "purpose": "Return modeI,II,III fracture-energy triple.",
+    "arguments": {
+      "self": "Initialized material/interface instance.",
+      "table_lookup": "Optional real state vector, conventionally(temperature, moisture, time, fiber volume fraction).",
+      "dist_lookup": "Optional integration-point index selecting a statistical multiplier."
+    }
+  },
+  "source/libbsam/interface_material.f90::sn_curve": {
+    "purpose": "Return S1,S2,eta1; missing eta1 defaults2.225.",
+    "arguments": {
+      "self": "Initialized material/interface instance.",
+      "table_lookup": "Optional real state vector, conventionally(temperature, moisture, time, fiber volume fraction).",
+      "dist_lookup": "Optional integration-point index selecting a statistical multiplier."
+    }
+  },
+  "source/libbsam/interface_material.f90::paris_law": {
+    "purpose": "Return Paris data in orderM1,M2,C1,C2,eta2; missing eta2 defaults2.225.",
+    "arguments": {
+      "self": "Initialized material/interface instance.",
+      "table_lookup": "Optional real state vector, conventionally(temperature, moisture, time, fiber volume fraction).",
+      "dist_lookup": "Optional integration-point index selecting a statistical multiplier."
+    }
+  },
+  "d_transf": {
+    "purpose": "Construct a3D normal/tangential transformation from a displacement jump and unit normal. The fallback tangent construction should be checked when tangential jump is near zero.",
+    "arguments": {
+      "displ_jump": "Three-component global displacement jump.",
+      "normal": "Unit interface normal.",
+      "d": "Returned3x3 matrix with normal/tangent vectors stored as rows."
+    }
+  },
+  "cfv_calculation": {
+    "purpose": "Convert load-level failure-volume curves into critical failure volume measures for each selected mode.",
+    "arguments": {
+      "failure_id": "CFV criterion collection ID.",
+      "fai": "Packed in/out failure/state vector.",
+      "flev": "Array dimension for failure-load levels.",
+      "fmod": "Array dimension for failure modes.",
+      "cfv_vol": "Volume-versus-level data with dimensions(flev+1,fmod).",
+      "cfv_max": "Maximum/reference index for each mode.",
+      "strength": "Packed material vector; slot10 supplies ply thickness in spacing-volume calculation."
+    }
+  },
+  "source/libbsam/pligcoe_bsam.f90::bi_lin_tsl": {
+    "purpose": "Construct three-point modeI and shear bilinear traction-separation laws with final separation2*Gc/strength and onset separation strength/penalty.",
+    "arguments": {
+      "jic": "ModeI fracture energy.",
+      "jiic": "Shear fracture energy.",
+      "sigc": "ModeI peak traction.",
+      "tauc": "Shear peak traction.",
+      "ki": "Initial modeI penalty stiffness; the shown helper also uses it for shear onset.",
+      "tlawi": "Returned modeI array with columns(separation,traction).",
+      "tlaws": "Returned shear array with columns(separation,traction).",
+      "ntpoints": "Array row count; helper writes rows2 and3, requiring at least3.",
+      "d_csum": "Returned cumulative damage-reference coordinates, final reference set to1."
+    }
+  },
+  "source/libbsam/pligcoe_bsam.f90::tlaws_iso_damage": {
+    "purpose": "Resample modeI and shear traction-separation curves onto a shared cumulative-damage coordinate sequence so slope changes in either curve are retained.",
+    "arguments": {
+      "tlawiall": "In/out modeI law storage, columns(separation,traction).",
+      "tlawsall": "In/out shear law storage, same convention.",
+      "d_csum_all": "Returned common damage-reference coordinates.",
+      "max_tpoints": "Capacity of the input/output law storage.",
+      "ntpointsi": "Input modeI knot count.",
+      "ntpointss": "Input shear knot count.",
+      "ntpoints": "Returned shared knot count."
+    }
+  },
+  "source/libbsam/pligcoe_bsam.f90::store_ds": {
+    "purpose": "Merge unique internal cumulative-damage coordinates from two laws into working storage, preserving the zero/onset/end reference arrangement.",
+    "arguments": {
+      "d_csumi": "ModeI cumulative damage coordinates.",
+      "ntpointsi": "ModeI knot count.",
+      "d_csums": "Shear cumulative damage coordinates.",
+      "ntpointss": "Shear knot count.",
+      "d_csum_aux": "Returned merged working array, not yet sorted.",
+      "ntpoints_aux": "Working-array capacity.",
+      "ntpoints": "Returned number of merged reference points."
+    }
+  },
+  "source/libbsam/pligcoe_bsam.f90::tract_points_iso_damage": {
+    "purpose": "Interpolate a traction-separation law at a common sequence of cumulative-damage references using fracture-energy geometry.",
+    "arguments": {
+      "d_csum_sorted": "Target sorted damage-reference coordinates.",
+      "ntpoints": "Target knot count.",
+      "jc": "Total fracture energy of the source law.",
+      "d_csum_or": "Original law damage-reference coordinates.",
+      "tlaw_or": "Original law knots with columns(separation,traction).",
+      "ntpoints_or": "Original knot count.",
+      "tlaw_out": "Returned resampled law."
+    }
+  },
+  "source/libbsam/pligcoe_bsam.f90::sort_ds": {
+    "purpose": "Copy the retained damage-reference coordinates into output storage and sort ascending.",
+    "arguments": {
+      "d_csum_aux": "Unsorted merged coordinates.",
+      "ntpoints_aux": "Input storage capacity.",
+      "d_csum_aux_sorted": "Sorted output coordinates.",
+      "ntpoints": "Number of retained coordinates to copy/sort."
+    }
+  },
+  "source/libbsam/pligcoe_bsam.f90::sort_arr": {
+    "purpose": "Insertion-sort a real array into ascending order in place.",
+    "arguments": {
+      "arr": "Real array whose order is modified.",
+      "adim": "Array length."
+    }
+  },
+  "source/libbsam/pligcoe_bsam.f90::vect_any": {
+    "purpose": "Test whether any real array entry is within absolute tolerance1e-15 of a target value.",
+    "arguments": {
+      "vect": "Real values to search.",
+      "vdim": "Array length.",
+      "val": "Target real value."
+    }
+  },
+  "source/libbsam/pligcoe_bsam.f90::d2tsep_point": {
+    "purpose": "Map a cumulative damage increment to a point along a traction-separation line segment by a fracture-energy area relation.",
+    "arguments": {
+      "d_i": "Damage-reference increment relative to segment start.",
+      "jc": "Total reference fracture energy.",
+      "xref": "Starting point(separation,traction).",
+      "vref": "Segment direction(delta separation,delta traction).",
+      "tsep_point_i": "Returned point(separation,traction)."
+    }
+  },
+  "source/libbsam/pligcoe_bsam.f90::drefs_from_tlaw": {
+    "purpose": "Compute normalized cumulative dissipation/damage-reference coordinates from traction-separation polygon segments.",
+    "arguments": {
+      "tlaw": "Law knots with columns(separation,traction).",
+      "ntpoints": "Knot count.",
+      "d_sum": "Returned cumulative references normalized by total fracture energy."
+    }
+  },
+  "source/libbsam/pligcoe_bsam.f90::jc_ref_from_sel_tlaw": {
+    "purpose": "Calculate modeI and shear critical energy release rates from selected law shapes.",
+    "arguments": {
+      "tlawi": "ModeI traction-separation knots.",
+      "tlaws": "Shear traction-separation knots.",
+      "ntpoints": "Shared knot count.",
+      "jc_dir": "Returned directional fracture energies.",
+      "no_dirs": "Directional array length, expected to include modeI and shear."
+    }
+  },
+  "source/libbsam/pligcoe_bsam.f90::jc_from_tlaw": {
+    "purpose": "Integrate the fracture energy encoded by the traction-separation line segments using triangular cross-product areas.",
+    "arguments": {
+      "tlaw": "Law knots with columns(separation,traction), including initial/onset points.",
+      "ntpoints": "Knot count.",
+      "jc": "Returned total critical energy release rate."
+    }
+  },
+  "source/libbsam/pligcoe_bsam.f90::extract_crit_line_seg": {
+    "purpose": "Extract either separation endpoints or traction endpoints for one cohesive-law segment.",
+    "arguments": {
+      "tlaw": "Two-column traction-separation law.",
+      "ntpoints": "Law knot count.",
+      "ind_d_ref": "Starting knot index of selected segment.",
+      "stress_log": "True selects tractions; false selects separations.",
+      "l_seg": "Returned two segment endpoint values."
+    }
+  },
+  "source/libbsam/pligcoe_bsam.f90::dstat_fract_cr_ce": {
+    "purpose": "Update cohesive damage if the mixed-mode fracture criterion is positive: select a law segment, solve its scalar equation, apply relaxation and prevent healing.",
+    "arguments": {
+      "tlawi": "ModeI traction-separation law, columns(separation,traction).",
+      "tlaws": "Shear traction-separation law, same convention.",
+      "ntpoints": "Shared law knot count.",
+      "jc_dir": "ModeI and shear critical fracture energies.",
+      "no_dirs": "Number of directional energy entries.",
+      "nu": "Damage relaxation time/damping coefficient.",
+      "fract_crit_sel": "Fracture interaction selector,1 linear interaction and other path BK.",
+      "eta_bk": "Benzeggagh-Kenane mixed-mode exponent.",
+      "d_cumsum": "Common cumulative-damage reference coordinates.",
+      "del_i": "Local displacement jump, normal first and shear components thereafter.",
+      "ndim": "Number of jump/traction components, normally3.",
+      "dtime": "Current pseudo-time increment used in damage relaxation.",
+      "d_i": "In/out scalar damage-reference coordinate.",
+      "mmixity": "Returned/work shear fraction of total energy.",
+      "jelem": "Element label used for diagnostics."
+    }
+  },
+  "source/libbsam/pligcoe_bsam.f90::sel_sol_interval": {
+    "purpose": "Find the cumulative-damage segment bracketing a zero of the fracture criterion at the given displacement jump.",
+    "arguments": {
+      "jc": "Directional fracture energies.",
+      "no_dirs": "Directional energy count.",
+      "fract_crit_sel": "Interaction law selector.",
+      "eta_bk": "BK exponent.",
+      "tlawi": "ModeI traction-separation law, columns(separation,traction).",
+      "tlaws": "Shear traction-separation law, same convention.",
+      "ntpoints": "Shared law knot count.",
+      "d_cumsum": "Common cumulative-damage reference coordinates.",
+      "del_i": "Local displacement jump, normal first and shear components thereafter.",
+      "ndim": "Number of jump/traction components, normally3.",
+      "ind_d_ref": "In/out selected segment start index.",
+      "del_nc": "Returned modeI separation endpoints.",
+      "del_sc": "Returned shear separation endpoints.",
+      "jelem": "Element label used for diagnostics."
+    }
+  },
+  "source/libbsam/pligcoe_bsam.f90::dsec_ce_fract": {
+    "purpose": "Form diagonal cohesive secant stiffness from damage-matched law points, retaining normal compression stiffness. Fully damaged opening leaves knn without a direct assignment in the shown branch, so callers must assess that endpoint.",
+    "arguments": {
+      "tlawi": "ModeI traction-separation law, columns(separation,traction).",
+      "tlaws": "Shear traction-separation law, same convention.",
+      "ntpoints": "Shared law knot count.",
+      "d_cumsum": "Common cumulative-damage reference coordinates.",
+      "del_n": "Normal jump/contact penetration indicator, negative in compression.",
+      "d_i": "Current scalar damage-reference coordinate.",
+      "ndim": "Number of jump/traction components, normally3.",
+      "dsec": "Returned local square secant stiffness matrix."
+    }
+  },
+  "source/libbsam/pligcoe_bsam.f90::dtang_ce_fract": {
+    "purpose": "Finite-difference the global traction response with1e-6 displacement perturbations, re-evaluating local frame and damage for each component.",
+    "arguments": {
+      "tlawi": "ModeI traction-separation law, columns(separation,traction).",
+      "tlaws": "Shear traction-separation law, same convention.",
+      "ntpoints": "Shared law knot count.",
+      "jc_dir": "ModeI and shear critical fracture energies.",
+      "no_dirs": "Number of directional energy entries.",
+      "nu": "Damage relaxation time/damping coefficient.",
+      "fract_crit_sel": "Fracture interaction selector,1 linear interaction and other path BK.",
+      "eta_bk": "Benzeggagh-Kenane mixed-mode exponent.",
+      "d_csum": "Common cumulative damage references.",
+      "del_i3": "Global displacement jump to perturb.",
+      "ndim": "Number of jump/traction components, normally3.",
+      "dtime": "Current pseudo-time increment used in damage relaxation.",
+      "dstat_i_old": "Damage state before this update, reused for each perturbation.",
+      "mmixity": "Returned/work shear fraction of total energy.",
+      "tau": "Unperturbed global traction.",
+      "dtang": "Returned global numerical tangent matrix.",
+      "jelem": "Element label used for diagnostics.",
+      "d_t3": "In/out local transformation matrix reconstructed for perturbations.",
+      "normal": "Unit interface normal in global coordinates.",
+      "penetration": "Normal contact/penetration control supplied to secant stiffness."
+    }
+  },
+  "source/libbsam/pligcoe_bsam.f90::prevent_healing": {
+    "purpose": "Enforce damage irreversibility by replacing the current scalar with max(current,previous).",
+    "arguments": {
+      "d_i": "In/out current damage coordinate.",
+      "d_i_old": "Previously committed/reference damage."
+    }
+  },
+  "source/libbsam/pligcoe_bsam.f90::trim_double": {
+    "purpose": "Clamp a real variable in place to a supplied closed interval.",
+    "arguments": {
+      "var_a": "Value to clamp.",
+      "left_lim": "Lower bound.",
+      "right_lim": "Upper bound."
+    }
+  },
+  "source/libbsam/pligcoe_bsam.f90::damping_dstat": {
+    "purpose": "Relax a new damage coordinate toward its previous value with weightdtime/(nu+dtime), then clamp to[0,1].",
+    "arguments": {
+      "d_i_old": "Old damage coordinate.",
+      "dtime": "Current increment.",
+      "d_i": "In/out unrelaxed/relaxed damage.",
+      "nu": "Relaxation time; denominator must remain nonzero."
+    }
+  },
+  "source/libbsam/pligcoe_bsam.f90::fract_crit": {
+    "purpose": "Evaluate mixed-mode fracture residual, slope and energy mode mix at a trial damage coordinate; opening uses positive-part normal jump.",
+    "arguments": {
+      "jc_dir": "ModeI and shear critical fracture energies.",
+      "no_dirs": "Number of directional energy entries.",
+      "fract_crit_sel": "Fracture interaction selector,1 linear interaction and other path BK.",
+      "eta_bk": "Benzeggagh-Kenane mixed-mode exponent.",
+      "del_nc": "ModeI separation endpoints for active law segment.",
+      "del_sc": "Shear separation endpoints for active law segment.",
+      "del_i": "Local displacement jump, normal first and shear components thereafter.",
+      "ndim": "Number of jump/traction components, normally3.",
+      "d_cumsum": "Common cumulative-damage reference coordinates.",
+      "ntpoints": "Shared law knot count.",
+      "ind_d_ref": "Active segment start index.",
+      "d_i": "In/out scalar damage-reference coordinate.",
+      "f_cr": "Returned residual total_energy/critical_energy-1.",
+      "df_cr": "Returned derivative/work slope with respect to damage coordinate.",
+      "jelem": "Element label used for diagnostics.",
+      "mmixity": "Returned/work shear fraction of total energy."
+    }
+  },
+  "source/libbsam/pligcoe_bsam.f90::dstat_newton_raphson": {
+    "purpose": "Solve the scalar damage fracture equation within the selected reference interval, with100-iteration cap and1e-9 residual target; bound damage against healing.",
+    "arguments": {
+      "jc_dir": "ModeI and shear critical fracture energies.",
+      "no_dirs": "Number of directional energy entries.",
+      "fract_crit_sel": "Fracture interaction selector,1 linear interaction and other path BK.",
+      "eta_bk": "Benzeggagh-Kenane mixed-mode exponent.",
+      "del_nc": "ModeI separation endpoints for active law segment.",
+      "del_sc": "Shear separation endpoints for active law segment.",
+      "del_i": "Local displacement jump, normal first and shear components thereafter.",
+      "ndim": "Number of jump/traction components, normally3.",
+      "d_cumsum": "Common cumulative-damage reference coordinates.",
+      "ntpoints": "Shared law knot count.",
+      "ind_d_ref": "Active segment start index.",
+      "d_i": "In/out scalar damage-reference coordinate.",
+      "f_cr": "Returned residual total_energy/critical_energy-1.",
+      "df_cr": "Returned derivative/work slope with respect to damage coordinate.",
+      "jelem": "Element label used for diagnostics."
+    }
+  },
+  "source/libbsam/pligcoe_bsam.f90::get_tsl_rparams": {
+    "purpose": "Retained external parameter-table adapter. Query/get calls are commented in this snapshot, leaving required metadata unavailable; this is not an operational standalone BSAM file reader.",
+    "arguments": {
+      "ptablelabel": "Requested external parameter-table label.",
+      "numrows": "Intended returned number of table rows.",
+      "tslpts": "Intended returned flattened two-column law data, fixed capacity200."
+    }
+  },
+  "source/libbsam/pligcoe_bsam.f90::funcmapping": {
+    "purpose": "Retained thickness-to-fracture-energy mapping adapter. External table calls are commented; current code cannot establish a valid map from these hooks alone.",
+    "arguments": {
+      "thickness": "Thickness argument to the external mapping.",
+      "ntpoints": "Cohesive law knot count.",
+      "tlawi": "ModeI law to scale by sqrt(gcbar) when a valid map exists.",
+      "tlaws": "Shear law passed in the adapter signature; the shown scaling loop modifies only modeI.",
+      "gcbar": "Returned external mapping energy-scale factor."
+    }
+  },
+  "source/libbsam/pligcoe_bsam.f90::brac": {
+    "purpose": "Return Macaulay positive part max(x,0), used to exclude compressive opening energy.",
+    "arguments": {
+      "x": "Real scalar input."
+    }
+  },
+  "source/libbsam/Cohesive_davila.f90::modt": {
+    "purpose": "Evaluate the adapted Davila cohesive static/fatigue law, including mode-dependent penalty and friction, and return local traction/state.",
+    "arguments": {
+      "ntens": "Number of traction/jump components; implementation accesses three components.",
+      "nfat": "Fatigue mode/control flag.",
+      "pen": "ModeI penalty stiffness; shear penalty is derived using strengths/energies when ETA>0.",
+      "disp": "Local displacement jump, normal first then two shears.",
+      "sigc": "ModeI peak traction.",
+      "tauc": "Shear peak traction.",
+      "gic": "ModeI critical energy release rate.",
+      "giic": "ModeII/shear critical energy release rate.",
+      "eta": "BK mixed-mode exponent.",
+      "statev": "40-entry in/out cohesive damage/fatigue state vector.",
+      "frict": "Friction coefficient under compression.",
+      "dtime": "Pseudo-time/increment used in damage evolution.",
+      "rt_old": "Previously converged reference damage/threshold value.",
+      "cycle_incr": "Cycle increment work/control passed to fatigue calculations.",
+      "pnewdt": "Time/cycle increment recommendation work value.",
+      "idtflag": "Perturbation/update control flag.",
+      "tau": "Returned three-component local cohesive traction.",
+      "secant": "Logical control used by the adapted update calculation."
+    }
+  },
+  "source/libbsam/Cohesive_davila.f90::stiffnum": {
+    "purpose": "Compute a global numerical cohesive tangent by perturbing jump components by1e-6, reconstructing the interface frame and calling MODT.",
+    "arguments": {
+      "ntens": "Number of traction/jump components; implementation accesses three components.",
+      "nfat": "Fatigue mode/control flag.",
+      "pen": "ModeI penalty stiffness; shear penalty is derived using strengths/energies when ETA>0.",
+      "disp": "Global displacement jump to perturb.",
+      "sigc": "ModeI peak traction.",
+      "tauc": "Shear peak traction.",
+      "gic": "ModeI critical energy release rate.",
+      "giic": "ModeII/shear critical energy release rate.",
+      "eta": "BK mixed-mode exponent.",
+      "statev": "40-entry in/out cohesive damage/fatigue state vector.",
+      "frict": "Friction coefficient under compression.",
+      "dtime": "Pseudo-time/increment used in damage evolution.",
+      "rt_old": "Previously converged reference damage/threshold value.",
+      "normal": "Unit global interface normal.",
+      "tau": "Unperturbed global traction.",
+      "ddsdde": "Returned numerical global traction-jump tangent."
+    }
+  }
+}

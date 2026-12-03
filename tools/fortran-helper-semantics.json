@@ -1,0 +1,1266 @@
+{
+  "source/libbsam/string.f90::convert_int_to_char": {
+    "purpose": "Return trimmed, left-adjusted decimal text from list-directed numeric formatting; real zero uses the explicit text 0.0.",
+    "arguments": {
+      "num": "Numeric input converted through list-directed decimal string formatting."
+    }
+  },
+  "source/libbsam/string.f90::convert_real_to_char": {
+    "purpose": "Return trimmed, left-adjusted decimal text from list-directed numeric formatting; real zero uses the explicit text 0.0.",
+    "arguments": {
+      "num": "Numeric input converted through list-directed decimal string formatting."
+    }
+  },
+  "source/libbsam/string.f90::convert_double_to_char": {
+    "purpose": "Return trimmed, left-adjusted decimal text from list-directed numeric formatting; real zero uses the explicit text 0.0.",
+    "arguments": {
+      "num": "Numeric input converted through list-directed decimal string formatting."
+    }
+  },
+  "source/libbsam/string.f90::string_constructor": {
+    "purpose": "Construct a string with allocated empty character storage; callers invoke this constructor explicitly.",
+    "arguments": {}
+  },
+  "source/libbsam/string.f90::construct_from_string": {
+    "purpose": "Assign source content or formatted numeric text to the destination string.",
+    "arguments": {
+      "this": "String object storing allocatable character data.",
+      "str": "String input; array variants use one list item per string."
+    }
+  },
+  "source/libbsam/string.f90::construct_from_char": {
+    "purpose": "Assign source content or formatted numeric text to the destination string.",
+    "arguments": {
+      "this": "String object storing allocatable character data.",
+      "characters": "Character input; array variants use one list item per array element."
+    }
+  },
+  "source/libbsam/string.f90::construct_from_int": {
+    "purpose": "Assign source content or formatted numeric text to the destination string.",
+    "arguments": {
+      "this": "String object storing allocatable character data.",
+      "num": "Numeric input converted through list-directed decimal string formatting."
+    }
+  },
+  "source/libbsam/string.f90::construct_from_real": {
+    "purpose": "Assign source content or formatted numeric text to the destination string.",
+    "arguments": {
+      "this": "String object storing allocatable character data.",
+      "num": "Numeric input converted through list-directed decimal string formatting."
+    }
+  },
+  "source/libbsam/string.f90::construct_from_double": {
+    "purpose": "Assign source content or formatted numeric text to the destination string.",
+    "arguments": {
+      "this": "String object storing allocatable character data.",
+      "num": "Numeric input converted through list-directed decimal string formatting."
+    }
+  },
+  "source/libbsam/string.f90::combine_string_and_characters": {
+    "purpose": "Return a new concatenated string without modifying either operand; numeric operands use the overloaded decimal-text conversion.",
+    "arguments": {
+      "this": "String object storing allocatable character data.",
+      "characters": "Character input; array variants use one list item per array element."
+    }
+  },
+  "source/libbsam/string.f90::combine_strings": {
+    "purpose": "Return a new concatenated string without modifying either operand; numeric operands use the overloaded decimal-text conversion.",
+    "arguments": {
+      "str1": "Left input string.",
+      "str2": "Right input string."
+    }
+  },
+  "source/libbsam/string.f90::combine_string_and_int": {
+    "purpose": "Return a new concatenated string without modifying either operand; numeric operands use the overloaded decimal-text conversion.",
+    "arguments": {
+      "this": "String object storing allocatable character data.",
+      "num": "Numeric input converted through list-directed decimal string formatting."
+    }
+  },
+  "source/libbsam/string.f90::combine_string_and_real": {
+    "purpose": "Return a new concatenated string without modifying either operand; numeric operands use the overloaded decimal-text conversion.",
+    "arguments": {
+      "this": "String object storing allocatable character data.",
+      "num": "Numeric input converted through list-directed decimal string formatting."
+    }
+  },
+  "source/libbsam/string.f90::combine_string_and_double": {
+    "purpose": "Return a new concatenated string without modifying either operand; numeric operands use the overloaded decimal-text conversion.",
+    "arguments": {
+      "this": "String object storing allocatable character data.",
+      "num": "Numeric input converted through list-directed decimal string formatting."
+    }
+  },
+  "source/libbsam/string.f90::is_equal_to_string": {
+    "purpose": "Return logical equality after left adjustment and trailing-space trimming; comparison remains case-sensitive.",
+    "arguments": {
+      "this": "String object storing allocatable character data.",
+      "str": "String input; array variants use one list item per string."
+    }
+  },
+  "source/libbsam/string.f90::is_equal_to_char": {
+    "purpose": "Return logical equality after left adjustment and trailing-space trimming; comparison remains case-sensitive.",
+    "arguments": {
+      "this": "String object storing allocatable character data.",
+      "characters": "Character input; array variants use one list item per array element."
+    }
+  },
+  "source/libbsam/string.f90::append_characters": {
+    "purpose": "Modify the destination string by concatenating input text or formatted numeric value.",
+    "arguments": {
+      "this": "String object storing allocatable character data.",
+      "characters": "Character input; array variants use one list item per array element."
+    }
+  },
+  "source/libbsam/string.f90::append_int": {
+    "purpose": "Modify the destination string by concatenating input text or formatted numeric value.",
+    "arguments": {
+      "this": "String object storing allocatable character data.",
+      "num": "Numeric input converted through list-directed decimal string formatting."
+    }
+  },
+  "source/libbsam/string.f90::append_real": {
+    "purpose": "Modify the destination string by concatenating input text or formatted numeric value.",
+    "arguments": {
+      "this": "String object storing allocatable character data.",
+      "num": "Numeric input converted through list-directed decimal string formatting."
+    }
+  },
+  "source/libbsam/string.f90::append_double": {
+    "purpose": "Modify the destination string by concatenating input text or formatted numeric value.",
+    "arguments": {
+      "this": "String object storing allocatable character data.",
+      "num": "Numeric input converted through list-directed decimal string formatting."
+    }
+  },
+  "source/libbsam/string.f90::append_string": {
+    "purpose": "Modify the destination string by concatenating input text or formatted numeric value.",
+    "arguments": {
+      "this": "String object storing allocatable character data.",
+      "str": "String input; array variants use one list item per string."
+    }
+  },
+  "source/libbsam/string.f90::prepend_characters": {
+    "purpose": "Modify the destination string by placing input text or formatted numeric value before existing content.",
+    "arguments": {
+      "this": "String object storing allocatable character data.",
+      "characters": "Character input; array variants use one list item per array element."
+    }
+  },
+  "source/libbsam/string.f90::prepend_int": {
+    "purpose": "Modify the destination string by placing input text or formatted numeric value before existing content.",
+    "arguments": {
+      "this": "String object storing allocatable character data.",
+      "num": "Numeric input converted through list-directed decimal string formatting."
+    }
+  },
+  "source/libbsam/string.f90::prepend_real": {
+    "purpose": "Modify the destination string by placing input text or formatted numeric value before existing content.",
+    "arguments": {
+      "this": "String object storing allocatable character data.",
+      "num": "Numeric input converted through list-directed decimal string formatting."
+    }
+  },
+  "source/libbsam/string.f90::prepend_double": {
+    "purpose": "Modify the destination string by placing input text or formatted numeric value before existing content.",
+    "arguments": {
+      "this": "String object storing allocatable character data.",
+      "num": "Numeric input converted through list-directed decimal string formatting."
+    }
+  },
+  "source/libbsam/string.f90::prepend_string": {
+    "purpose": "Modify the destination string by placing input text or formatted numeric value before existing content.",
+    "arguments": {
+      "this": "String object storing allocatable character data.",
+      "str": "String input; array variants use one list item per string."
+    }
+  },
+  "source/libbsam/string.f90::insert_characters": {
+    "purpose": "Modify the destination string by inserting text before the selected existing character. Invalid positions warn and leave content unchanged; position length+1 is not accepted.",
+    "arguments": {
+      "this": "String object storing allocatable character data.",
+      "characters": "Character input; array variants use one list item per array element.",
+      "pos": "One-based insertion position; only 1 through existing length/size are accepted, so append is a separate operation."
+    }
+  },
+  "source/libbsam/string.f90::insert_int": {
+    "purpose": "Modify the destination string by inserting text before the selected existing character. Invalid positions warn and leave content unchanged; position length+1 is not accepted.",
+    "arguments": {
+      "this": "String object storing allocatable character data.",
+      "num": "Numeric input converted through list-directed decimal string formatting.",
+      "pos": "One-based insertion position; only 1 through existing length/size are accepted, so append is a separate operation."
+    }
+  },
+  "source/libbsam/string.f90::insert_real": {
+    "purpose": "Modify the destination string by inserting text before the selected existing character. Invalid positions warn and leave content unchanged; position length+1 is not accepted.",
+    "arguments": {
+      "this": "String object storing allocatable character data.",
+      "num": "Numeric input converted through list-directed decimal string formatting.",
+      "pos": "One-based insertion position; only 1 through existing length/size are accepted, so append is a separate operation."
+    }
+  },
+  "source/libbsam/string.f90::insert_double": {
+    "purpose": "Modify the destination string by inserting text before the selected existing character. Invalid positions warn and leave content unchanged; position length+1 is not accepted.",
+    "arguments": {
+      "this": "String object storing allocatable character data.",
+      "num": "Numeric input converted through list-directed decimal string formatting.",
+      "pos": "One-based insertion position; only 1 through existing length/size are accepted, so append is a separate operation."
+    }
+  },
+  "source/libbsam/string.f90::insert_string": {
+    "purpose": "Modify the destination string by inserting text before the selected existing character. Invalid positions warn and leave content unchanged; position length+1 is not accepted.",
+    "arguments": {
+      "this": "String object storing allocatable character data.",
+      "str": "String input; array variants use one list item per string.",
+      "pos": "One-based insertion position; only 1 through existing length/size are accepted, so append is a separate operation."
+    }
+  },
+  "source/libbsam/string.f90::upper": {
+    "purpose": "Return a copy with ASCII lowercase letters converted to uppercase; other characters are unchanged.",
+    "arguments": {
+      "this": "String object storing allocatable character data."
+    }
+  },
+  "source/libbsam/string.f90::lower": {
+    "purpose": "Return a copy with ASCII uppercase letters converted to lowercase; other characters are unchanged.",
+    "arguments": {
+      "this": "String object storing allocatable character data."
+    }
+  },
+  "source/libbsam/string.f90::split": {
+    "purpose": "Return an allocated array of substrings split on any selected delimiter character, collapsing repeated delimiters and excluding edge separators; blank input returns one empty string.",
+    "arguments": {
+      "this": "String object storing allocatable character data.",
+      "delimiters": "Optional set of delimiter characters, default space and horizontal tab."
+    }
+  },
+  "source/libbsam/string.f90::compact": {
+    "purpose": "Return text with runs of space, tab, LF and CR collapsed to single spaces by split-and-join.",
+    "arguments": {
+      "this": "String object storing allocatable character data."
+    }
+  },
+  "source/libbsam/string.f90::replace": {
+    "purpose": "Return a copy with each left-to-right original substring occurrence replaced, without recursively reprocessing newly inserted text.",
+    "arguments": {
+      "this": "String object storing allocatable character data.",
+      "old": "Nonempty substring to replace; an empty search pattern is not supported safely.",
+      "new": "Replacement characters."
+    }
+  },
+  "source/libbsam/string.f90::clean_string": {
+    "purpose": "Modify text by lowercasing ASCII letters, replacing commas by spaces and compacting whitespace.",
+    "arguments": {
+      "this": "String object storing allocatable character data."
+    }
+  },
+  "source/libbsam/string.f90::startswith_chars": {
+    "purpose": "Return whether first case-sensitive substring occurrence is at position 1.",
+    "arguments": {
+      "this": "String object storing allocatable character data.",
+      "substring": "Literal case-sensitive substring to match."
+    }
+  },
+  "source/libbsam/string.f90::startswith_string": {
+    "purpose": "Return whether first case-sensitive substring occurrence is at position 1.",
+    "arguments": {
+      "this": "String object storing allocatable character data.",
+      "substring": "Literal case-sensitive substring to match."
+    }
+  },
+  "source/libbsam/string.f90::endswith_chars": {
+    "purpose": "Compare the FIRST substring occurrence index with the expected suffix position; repeated occurrences can therefore make this differ from a general suffix test.",
+    "arguments": {
+      "this": "String object storing allocatable character data.",
+      "substring": "Literal case-sensitive substring to match."
+    }
+  },
+  "source/libbsam/string.f90::endswith_string": {
+    "purpose": "Compare the FIRST substring occurrence index with the expected suffix position; repeated occurrences can therefore make this differ from a general suffix test.",
+    "arguments": {
+      "this": "String object storing allocatable character data.",
+      "substring": "Literal case-sensitive substring to match."
+    }
+  },
+  "source/libbsam/string.f90::matches_chars": {
+    "purpose": "Return the one-based index of first case-sensitive substring occurrence, or 0 when absent.",
+    "arguments": {
+      "this": "String object storing allocatable character data.",
+      "substring": "Literal case-sensitive substring to match."
+    }
+  },
+  "source/libbsam/string.f90::matches_string": {
+    "purpose": "Return the one-based index of first case-sensitive substring occurrence, or 0 when absent.",
+    "arguments": {
+      "this": "String object storing allocatable character data.",
+      "substring": "Literal case-sensitive substring to match."
+    }
+  },
+  "source/libbsam/string.f90::print_string": {
+    "purpose": "Defined formatted-I/O callback writing allocated characters with A format and returning I/O status/message; unallocated strings perform no write.",
+    "arguments": {
+      "this": "String object storing allocatable character data.",
+      "unit": "Fortran output unit for defined formatted I/O.",
+      "iotype": "Defined-I/O type argument retained by interface; body does not inspect it.",
+      "v_list": "Defined-I/O edit descriptor argument list; body does not inspect it.",
+      "iostat": "Returned I/O status when a write is performed.",
+      "iomsg": "I/O error message filled by the underlying write."
+    }
+  },
+  "source/libbsam/string.f90::write_string": {
+    "purpose": "Write allocated string content list-directed to the optional output unit, default standard output 6.",
+    "arguments": {
+      "this": "String object storing allocatable character data.",
+      "iunit": "Optional output Fortran unit, default 6."
+    }
+  },
+  "source/libbsam/string.f90::construct_string_list_from_char": {
+    "purpose": "Replace destination with a one-item string list containing the supplied scalar, formatting a numeric scalar as text.",
+    "arguments": {
+      "this": "String-list object, ordered array of string values.",
+      "characters": "Character input; array variants use one list item per array element."
+    }
+  },
+  "source/libbsam/string.f90::construct_string_list_from_string": {
+    "purpose": "Replace destination with a one-item string list containing the supplied scalar, formatting a numeric scalar as text.",
+    "arguments": {
+      "this": "String-list object, ordered array of string values.",
+      "str": "String input; array variants use one list item per string."
+    }
+  },
+  "source/libbsam/string.f90::construct_string_list_from_int": {
+    "purpose": "Replace destination with a one-item string list containing the supplied scalar, formatting a numeric scalar as text.",
+    "arguments": {
+      "this": "String-list object, ordered array of string values.",
+      "num": "Numeric input converted through list-directed decimal string formatting."
+    }
+  },
+  "source/libbsam/string.f90::construct_string_list_from_real": {
+    "purpose": "Replace destination with a one-item string list containing the supplied scalar, formatting a numeric scalar as text.",
+    "arguments": {
+      "this": "String-list object, ordered array of string values.",
+      "num": "Numeric input converted through list-directed decimal string formatting."
+    }
+  },
+  "source/libbsam/string.f90::construct_string_list_from_double": {
+    "purpose": "Replace destination with a one-item string list containing the supplied scalar, formatting a numeric scalar as text.",
+    "arguments": {
+      "this": "String-list object, ordered array of string values.",
+      "num": "Numeric input converted through list-directed decimal string formatting."
+    }
+  },
+  "source/libbsam/string.f90::construct_from_char_array": {
+    "purpose": "Replace destination string list with ordered text conversions/copies of input array elements; character-array items are trimmed.",
+    "arguments": {
+      "this": "String-list object, ordered array of string values.",
+      "array": "Input character/string array copied into one list item per element."
+    }
+  },
+  "source/libbsam/string.f90::construct_from_string_array": {
+    "purpose": "Replace destination string list with ordered text conversions/copies of input array elements; character-array items are trimmed.",
+    "arguments": {
+      "this": "String-list object, ordered array of string values.",
+      "array": "Input character/string array copied into one list item per element."
+    }
+  },
+  "source/libbsam/string.f90::construct_from_int_array": {
+    "purpose": "Replace destination string list with ordered text conversions/copies of input array elements; character-array items are trimmed.",
+    "arguments": {
+      "this": "String-list object, ordered array of string values.",
+      "numbers": "Numeric input array, one formatted list item per value."
+    }
+  },
+  "source/libbsam/string.f90::construct_from_real_array": {
+    "purpose": "Replace destination string list with ordered text conversions/copies of input array elements; character-array items are trimmed.",
+    "arguments": {
+      "this": "String-list object, ordered array of string values.",
+      "numbers": "Numeric input array, one formatted list item per value."
+    }
+  },
+  "source/libbsam/string.f90::construct_from_double_array": {
+    "purpose": "Replace destination string list with ordered text conversions/copies of input array elements; character-array items are trimmed.",
+    "arguments": {
+      "this": "String-list object, ordered array of string values.",
+      "numbers": "Numeric input array, one formatted list item per value."
+    }
+  },
+  "source/libbsam/string.f90::construct_from_string_list": {
+    "purpose": "Replace destination with a copy of source list; an unallocated source leaves destination unallocated.",
+    "arguments": {
+      "this": "String-list object, ordered array of string values.",
+      "other": "Source string list to copy."
+    }
+  },
+  "source/libbsam/string.f90::add_char_to_string_list": {
+    "purpose": "Return a new list containing the original items followed by converted/copied input items; the original list is not modified.",
+    "arguments": {
+      "this": "String-list object, ordered array of string values.",
+      "characters": "Character input; array variants use one list item per array element."
+    }
+  },
+  "source/libbsam/string.f90::add_string_to_string_list": {
+    "purpose": "Return a new list containing the original items followed by converted/copied input items; the original list is not modified.",
+    "arguments": {
+      "this": "String-list object, ordered array of string values.",
+      "str": "String input; array variants use one list item per string."
+    }
+  },
+  "source/libbsam/string.f90::add_int_to_string_list": {
+    "purpose": "Return a new list containing the original items followed by converted/copied input items; the original list is not modified.",
+    "arguments": {
+      "this": "String-list object, ordered array of string values.",
+      "num": "Numeric input converted through list-directed decimal string formatting."
+    }
+  },
+  "source/libbsam/string.f90::add_real_to_string_list": {
+    "purpose": "Return a new list containing the original items followed by converted/copied input items; the original list is not modified.",
+    "arguments": {
+      "this": "String-list object, ordered array of string values.",
+      "num": "Numeric input converted through list-directed decimal string formatting."
+    }
+  },
+  "source/libbsam/string.f90::add_double_to_string_list": {
+    "purpose": "Return a new list containing the original items followed by converted/copied input items; the original list is not modified.",
+    "arguments": {
+      "this": "String-list object, ordered array of string values.",
+      "num": "Numeric input converted through list-directed decimal string formatting."
+    }
+  },
+  "source/libbsam/string.f90::add_string_list_to_string_list": {
+    "purpose": "Return a new list containing the original items followed by converted/copied input items; the original list is not modified.",
+    "arguments": {
+      "this": "String-list object, ordered array of string values.",
+      "strlist": "String list whose ordered items are appended."
+    }
+  },
+  "source/libbsam/string.f90::add_char_array_to_string_list": {
+    "purpose": "Return a new list containing the original items followed by converted/copied input items; the original list is not modified.",
+    "arguments": {
+      "this": "String-list object, ordered array of string values.",
+      "characters": "Character input; array variants use one list item per array element."
+    }
+  },
+  "source/libbsam/string.f90::add_int_array_to_string_list": {
+    "purpose": "Return a new list containing the original items followed by converted/copied input items; the original list is not modified.",
+    "arguments": {
+      "this": "String-list object, ordered array of string values.",
+      "numbers": "Numeric input array, one formatted list item per value."
+    }
+  },
+  "source/libbsam/string.f90::add_real_array_to_string_list": {
+    "purpose": "Return a new list containing the original items followed by converted/copied input items; the original list is not modified.",
+    "arguments": {
+      "this": "String-list object, ordered array of string values.",
+      "numbers": "Numeric input array, one formatted list item per value."
+    }
+  },
+  "source/libbsam/string.f90::add_double_array_to_string_list": {
+    "purpose": "Return a new list containing the original items followed by converted/copied input items; the original list is not modified.",
+    "arguments": {
+      "this": "String-list object, ordered array of string values.",
+      "numbers": "Numeric input array, one formatted list item per value."
+    }
+  },
+  "source/libbsam/string.f90::add_string_array_to_string_list": {
+    "purpose": "Return a new list containing the original items followed by converted/copied input items; the original list is not modified.",
+    "arguments": {
+      "this": "String-list object, ordered array of string values.",
+      "str": "String input; array variants use one list item per string."
+    }
+  },
+  "source/libbsam/string.f90::append_char_to_string_list": {
+    "purpose": "Modify the destination string list by appending converted/copied items in order.",
+    "arguments": {
+      "this": "String-list object, ordered array of string values.",
+      "characters": "Character input; array variants use one list item per array element."
+    }
+  },
+  "source/libbsam/string.f90::append_string_to_string_list": {
+    "purpose": "Modify the destination string list by appending converted/copied items in order.",
+    "arguments": {
+      "this": "String-list object, ordered array of string values.",
+      "str": "String input; array variants use one list item per string."
+    }
+  },
+  "source/libbsam/string.f90::append_int_to_string_list": {
+    "purpose": "Modify the destination string list by appending converted/copied items in order.",
+    "arguments": {
+      "this": "String-list object, ordered array of string values.",
+      "num": "Numeric input converted through list-directed decimal string formatting."
+    }
+  },
+  "source/libbsam/string.f90::append_real_to_string_list": {
+    "purpose": "Modify the destination string list by appending converted/copied items in order.",
+    "arguments": {
+      "this": "String-list object, ordered array of string values.",
+      "num": "Numeric input converted through list-directed decimal string formatting."
+    }
+  },
+  "source/libbsam/string.f90::append_double_to_string_list": {
+    "purpose": "Modify the destination string list by appending converted/copied items in order.",
+    "arguments": {
+      "this": "String-list object, ordered array of string values.",
+      "num": "Numeric input converted through list-directed decimal string formatting."
+    }
+  },
+  "source/libbsam/string.f90::append_string_list_to_string_list": {
+    "purpose": "Modify the destination string list by appending converted/copied items in order.",
+    "arguments": {
+      "this": "String-list object, ordered array of string values.",
+      "str": "String input; array variants use one list item per string."
+    }
+  },
+  "source/libbsam/string.f90::append_char_array_to_string_list": {
+    "purpose": "Modify the destination string list by appending converted/copied items in order.",
+    "arguments": {
+      "this": "String-list object, ordered array of string values.",
+      "characters": "Character input; array variants use one list item per array element."
+    }
+  },
+  "source/libbsam/string.f90::append_int_array_to_string_list": {
+    "purpose": "Modify the destination string list by appending converted/copied items in order.",
+    "arguments": {
+      "this": "String-list object, ordered array of string values.",
+      "nums": "Numeric input array to insert/append as list items."
+    }
+  },
+  "source/libbsam/string.f90::append_real_array_to_string_list": {
+    "purpose": "Modify the destination string list by appending converted/copied items in order.",
+    "arguments": {
+      "this": "String-list object, ordered array of string values.",
+      "nums": "Numeric input array to insert/append as list items."
+    }
+  },
+  "source/libbsam/string.f90::append_double_array_to_string_list": {
+    "purpose": "Modify the destination string list by appending converted/copied items in order.",
+    "arguments": {
+      "this": "String-list object, ordered array of string values.",
+      "nums": "Numeric input array to insert/append as list items."
+    }
+  },
+  "source/libbsam/string.f90::append_string_array_to_string_list": {
+    "purpose": "Modify the destination string list by appending converted/copied items in order.",
+    "arguments": {
+      "this": "String-list object, ordered array of string values.",
+      "str": "String input; array variants use one list item per string."
+    }
+  },
+  "source/libbsam/string.f90::insert_char_in_string_list": {
+    "purpose": "Modify the destination list by inserting converted/copied items before the selected existing item. Invalid positions warn and leave content unchanged; position length+1 is not accepted.",
+    "arguments": {
+      "this": "String-list object, ordered array of string values.",
+      "characters": "Character input; array variants use one list item per array element.",
+      "pos": "One-based insertion position; only 1 through existing length/size are accepted, so append is a separate operation."
+    }
+  },
+  "source/libbsam/string.f90::insert_string_in_string_list": {
+    "purpose": "Modify the destination list by inserting converted/copied items before the selected existing item. Invalid positions warn and leave content unchanged; position length+1 is not accepted.",
+    "arguments": {
+      "this": "String-list object, ordered array of string values.",
+      "str": "String input; array variants use one list item per string.",
+      "pos": "One-based insertion position; only 1 through existing length/size are accepted, so append is a separate operation."
+    }
+  },
+  "source/libbsam/string.f90::insert_int_in_string_list": {
+    "purpose": "Modify the destination list by inserting converted/copied items before the selected existing item. Invalid positions warn and leave content unchanged; position length+1 is not accepted.",
+    "arguments": {
+      "this": "String-list object, ordered array of string values.",
+      "num": "Numeric input converted through list-directed decimal string formatting.",
+      "pos": "One-based insertion position; only 1 through existing length/size are accepted, so append is a separate operation."
+    }
+  },
+  "source/libbsam/string.f90::insert_real_in_string_list": {
+    "purpose": "Modify the destination list by inserting converted/copied items before the selected existing item. Invalid positions warn and leave content unchanged; position length+1 is not accepted.",
+    "arguments": {
+      "this": "String-list object, ordered array of string values.",
+      "num": "Numeric input converted through list-directed decimal string formatting.",
+      "pos": "One-based insertion position; only 1 through existing length/size are accepted, so append is a separate operation."
+    }
+  },
+  "source/libbsam/string.f90::insert_double_in_string_list": {
+    "purpose": "Modify the destination list by inserting converted/copied items before the selected existing item. Invalid positions warn and leave content unchanged; position length+1 is not accepted.",
+    "arguments": {
+      "this": "String-list object, ordered array of string values.",
+      "num": "Numeric input converted through list-directed decimal string formatting.",
+      "pos": "One-based insertion position; only 1 through existing length/size are accepted, so append is a separate operation."
+    }
+  },
+  "source/libbsam/string.f90::insert_string_list_in_string_list": {
+    "purpose": "Modify the destination list by inserting converted/copied items before the selected existing item. Invalid positions warn and leave content unchanged; position length+1 is not accepted.",
+    "arguments": {
+      "this": "String-list object, ordered array of string values.",
+      "str_list": "String list to insert, retaining order.",
+      "pos": "One-based insertion position; only 1 through existing length/size are accepted, so append is a separate operation."
+    }
+  },
+  "source/libbsam/string.f90::insert_char_array_in_string_list": {
+    "purpose": "Modify the destination list by inserting converted/copied items before the selected existing item. Invalid positions warn and leave content unchanged; position length+1 is not accepted.",
+    "arguments": {
+      "this": "String-list object, ordered array of string values.",
+      "characters": "Character input; array variants use one list item per array element.",
+      "pos": "One-based insertion position; only 1 through existing length/size are accepted, so append is a separate operation."
+    }
+  },
+  "source/libbsam/string.f90::insert_int_array_in_string_list": {
+    "purpose": "Modify the destination list by inserting converted/copied items before the selected existing item. Invalid positions warn and leave content unchanged; position length+1 is not accepted.",
+    "arguments": {
+      "this": "String-list object, ordered array of string values.",
+      "nums": "Numeric input array to insert/append as list items.",
+      "pos": "One-based insertion position; only 1 through existing length/size are accepted, so append is a separate operation."
+    }
+  },
+  "source/libbsam/string.f90::insert_real_array_in_string_list": {
+    "purpose": "Modify the destination list by inserting converted/copied items before the selected existing item. Invalid positions warn and leave content unchanged; position length+1 is not accepted.",
+    "arguments": {
+      "this": "String-list object, ordered array of string values.",
+      "nums": "Numeric input array to insert/append as list items.",
+      "pos": "One-based insertion position; only 1 through existing length/size are accepted, so append is a separate operation."
+    }
+  },
+  "source/libbsam/string.f90::insert_double_array_in_string_list": {
+    "purpose": "Modify the destination list by inserting converted/copied items before the selected existing item. Invalid positions warn and leave content unchanged; position length+1 is not accepted.",
+    "arguments": {
+      "this": "String-list object, ordered array of string values.",
+      "nums": "Numeric input array to insert/append as list items.",
+      "pos": "One-based insertion position; only 1 through existing length/size are accepted, so append is a separate operation."
+    }
+  },
+  "source/libbsam/string.f90::insert_string_array_in_string_list": {
+    "purpose": "Modify the destination list by inserting converted/copied items before the selected existing item. Invalid positions warn and leave content unchanged; position length+1 is not accepted.",
+    "arguments": {
+      "this": "String-list object, ordered array of string values.",
+      "str": "String input; array variants use one list item per string.",
+      "pos": "One-based insertion position; only 1 through existing length/size are accepted, so append is a separate operation."
+    }
+  },
+  "source/libbsam/string.f90::join": {
+    "purpose": "Return list items concatenated with a single chosen separator; body accesses the last item and therefore requires a nonempty list.",
+    "arguments": {
+      "this": "String-list object, ordered array of string values.",
+      "delimiter": "Optional single-character join separator, default space."
+    }
+  },
+  "source/libbsam/string.f90::clean_string_list": {
+    "purpose": "Clean every list item by lowercasing, replacing commas and compacting, then replace the list with nonempty cleaned items only.",
+    "arguments": {
+      "this": "String-list object, ordered array of string values."
+    }
+  },
+  "source/libbsam/string.f90::write_string_list": {
+    "purpose": "Write each allocated list item with a one-based numeric item label to optional unit, default 6.",
+    "arguments": {
+      "this": "String-list object, ordered array of string values.",
+      "iunit": "Optional output Fortran unit, default 6."
+    }
+  },
+  "source/libbsam/string.f90::read_file": {
+    "purpose": "Replace list from nonblank file records using a 1024-character buffer and two rewind/read passes. The loop tests buffer content after each read without first guarding EOF status; callers should verify record count at EOF.",
+    "arguments": {
+      "this": "String-list object, ordered array of string values.",
+      "file_name": "Optional file path; routine opens/closes it if no file_unit is supplied.",
+      "file_unit": "Optional already-open Fortran unit; takes precedence over file_name and is rewound.",
+      "file_status": "Optional OPEN status, default old."
+    }
+  },
+  "source/libbsam/string.f90::get_int_array": {
+    "purpose": "Return an allocated numeric vector by list-directed reading the first numeric value in each string item; warn and leave result unallocated if source list is unallocated.",
+    "arguments": {
+      "this": "String-list object, ordered array of string values."
+    }
+  },
+  "source/libbsam/string.f90::get_real_array": {
+    "purpose": "Return an allocated numeric vector by list-directed reading the first numeric value in each string item; warn and leave result unallocated if source list is unallocated.",
+    "arguments": {
+      "this": "String-list object, ordered array of string values."
+    }
+  },
+  "source/libbsam/string.f90::get_double_array": {
+    "purpose": "Return an allocated numeric vector by list-directed reading the first numeric value in each string item; warn and leave result unallocated if source list is unallocated.",
+    "arguments": {
+      "this": "String-list object, ordered array of string values."
+    }
+  },
+  "source/libbsam/string.f90::get_2d_int_array": {
+    "purpose": "Convert whitespace-split list rows into a numeric matrix sized from the first row; callers must supply rectangular rows because direct row assignment does not implement the comment-promised padding.",
+    "arguments": {
+      "this": "String-list object, ordered array of string values."
+    }
+  },
+  "source/libbsam/string.f90::get_2d_real_array": {
+    "purpose": "Convert whitespace-split list rows into a numeric matrix sized from the first row; callers must supply rectangular rows because direct row assignment does not implement the comment-promised padding.",
+    "arguments": {
+      "this": "String-list object, ordered array of string values."
+    }
+  },
+  "source/libbsam/string.f90::get_2d_double_array": {
+    "purpose": "Convert whitespace-split list rows into a numeric matrix sized from the first row; callers must supply rectangular rows because direct row assignment does not implement the comment-promised padding.",
+    "arguments": {
+      "this": "String-list object, ordered array of string values."
+    }
+  },
+  "source/libbsam/string.f90::convert_string_to_int": {
+    "purpose": "Read the first list-directed integer from allocated string content; warn without assigning a fallback when storage is unallocated.",
+    "arguments": {
+      "str": "String input; array variants use one list item per string."
+    }
+  },
+  "source/libbsam/string.f90::convert_string_to_float": {
+    "purpose": "Read the first list-directed real(8) from allocated string content; warn without assigning a fallback when storage is unallocated.",
+    "arguments": {
+      "str": "String input; array variants use one list item per string."
+    }
+  },
+  "source/libbsam/string.f90::len_string": {
+    "purpose": "Return the length of the allocated character component; the body does not separately guard an unallocated string.",
+    "arguments": {
+      "this": "String object storing allocatable character data."
+    }
+  },
+  "source/libbsam/string.f90::len_string_list": {
+    "purpose": "Return number of allocated list items, or 0 if the list is unallocated.",
+    "arguments": {
+      "this": "String-list object, ordered array of string values."
+    }
+  },
+  "source/libbsam/string.f90::size_string": {
+    "purpose": "Return the length of the allocated character component; the body does not separately guard an unallocated string.",
+    "arguments": {
+      "this": "String object storing allocatable character data."
+    }
+  },
+  "source/libbsam/string.f90::size_string_list": {
+    "purpose": "Return number of allocated list items, or 0 if the list is unallocated.",
+    "arguments": {
+      "this": "String-list object, ordered array of string values."
+    }
+  },
+  "source/libbsam/string.f90::adjustl_string": {
+    "purpose": "Return a copy with leading blanks shifted left using intrinsic ADJUSTL.",
+    "arguments": {
+      "this": "String object storing allocatable character data."
+    }
+  },
+  "source/libbsam/string.f90::trim_string": {
+    "purpose": "Return a copy with trailing blanks removed using intrinsic TRIM.",
+    "arguments": {
+      "this": "String object storing allocatable character data."
+    }
+  },
+  "source/libbsam/string.f90::allocated_string": {
+    "purpose": "Return whether the string character component or string-list array is allocated.",
+    "arguments": {
+      "this": "String object storing allocatable character data."
+    }
+  },
+  "source/libbsam/string.f90::allocated_string_list": {
+    "purpose": "Return whether the string character component or string-list array is allocated.",
+    "arguments": {
+      "this": "String-list object, ordered array of string values."
+    }
+  },
+  "source/libbsam/module_alloc.f90::allocdouble1d": {
+    "purpose": "Allocate the declared array shape with STAT checking; on failure print its label, pause and stop. Element values are not initialized.",
+    "arguments": {
+      "arr": "Destination array storage to allocate or deallocate; values are not initialized.",
+      "narr": "Requested array extent in the indicated dimension.",
+      "name": "Diagnostic array label printed on allocation/deallocation failure."
+    }
+  },
+  "source/libbsam/module_alloc.f90::arraydouble1d": {
+    "purpose": "Allocate the declared array shape with STAT checking; on failure print its label, pause and stop. Element values are not initialized. This variant first deallocates an already allocated array, discarding prior values.",
+    "arguments": {
+      "arr": "Destination array storage to allocate or deallocate; values are not initialized.",
+      "narr": "Requested array extent in the indicated dimension.",
+      "name": "Diagnostic array label printed on allocation/deallocation failure."
+    }
+  },
+  "source/libbsam/module_alloc.f90::alloccharact1d": {
+    "purpose": "Allocate the declared array shape with STAT checking; on failure print its label, pause and stop. Element values are not initialized.",
+    "arguments": {
+      "arr": "Destination array storage to allocate or deallocate; values are not initialized.",
+      "narr": "Requested array extent in the indicated dimension.",
+      "name": "Diagnostic array label printed on allocation/deallocation failure."
+    }
+  },
+  "source/libbsam/module_alloc.f90::allocinteger1d": {
+    "purpose": "Allocate the declared array shape with STAT checking; on failure print its label, pause and stop. Element values are not initialized.",
+    "arguments": {
+      "arr": "Destination array storage to allocate or deallocate; values are not initialized.",
+      "narr": "Requested array extent in the indicated dimension.",
+      "name": "Diagnostic array label printed on allocation/deallocation failure."
+    }
+  },
+  "source/libbsam/module_alloc.f90::arrayinteger1d": {
+    "purpose": "Allocate the declared array shape with STAT checking; on failure print its label, pause and stop. Element values are not initialized.",
+    "arguments": {
+      "arr": "Destination array storage to allocate or deallocate; values are not initialized.",
+      "narr": "Requested array extent in the indicated dimension.",
+      "name": "Diagnostic array label printed on allocation/deallocation failure."
+    }
+  },
+  "source/libbsam/module_alloc.f90::alloclogical1d": {
+    "purpose": "Allocate the declared array shape with STAT checking; on failure print its label, pause and stop. Element values are not initialized.",
+    "arguments": {
+      "arr": "Destination array storage to allocate or deallocate; values are not initialized.",
+      "narr": "Requested array extent in the indicated dimension.",
+      "name": "Diagnostic array label printed on allocation/deallocation failure."
+    }
+  },
+  "source/libbsam/module_alloc.f90::allocpointer1d": {
+    "purpose": "Allocate the declared array shape with STAT checking; on failure print its label, pause and stop. Element values are not initialized. Storage contains input_type_t records; nested pointer components are not individually allocated here.",
+    "arguments": {
+      "arr": "Destination array storage to allocate or deallocate; values are not initialized.",
+      "narr": "Requested array extent in the indicated dimension.",
+      "name": "Diagnostic array label printed on allocation/deallocation failure."
+    }
+  },
+  "source/libbsam/module_alloc.f90::allocdouble2d": {
+    "purpose": "Allocate the declared array shape with STAT checking; on failure print its label, pause and stop. Element values are not initialized.",
+    "arguments": {
+      "arr": "Destination array storage to allocate or deallocate; values are not initialized.",
+      "narr1": "Requested array extent in the indicated dimension.",
+      "narr2": "Requested array extent in the indicated dimension.",
+      "name": "Diagnostic array label printed on allocation/deallocation failure."
+    }
+  },
+  "source/libbsam/module_alloc.f90::arraydouble2d": {
+    "purpose": "Allocate the declared array shape with STAT checking; on failure print its label, pause and stop. Element values are not initialized.",
+    "arguments": {
+      "arr": "Destination array storage to allocate or deallocate; values are not initialized.",
+      "narr1": "Requested array extent in the indicated dimension.",
+      "narr2": "Requested array extent in the indicated dimension.",
+      "name": "Diagnostic array label printed on allocation/deallocation failure."
+    }
+  },
+  "source/libbsam/module_alloc.f90::allocinteger2d": {
+    "purpose": "Allocate the declared array shape with STAT checking; on failure print its label, pause and stop. Element values are not initialized.",
+    "arguments": {
+      "arr": "Destination array storage to allocate or deallocate; values are not initialized.",
+      "narr1": "Requested array extent in the indicated dimension.",
+      "narr2": "Requested array extent in the indicated dimension.",
+      "name": "Diagnostic array label printed on allocation/deallocation failure."
+    }
+  },
+  "source/libbsam/module_alloc.f90::alloccharact2d": {
+    "purpose": "Allocate the declared array shape with STAT checking; on failure print its label, pause and stop. Element values are not initialized.",
+    "arguments": {
+      "arr": "Destination array storage to allocate or deallocate; values are not initialized.",
+      "narr1": "Requested array extent in the indicated dimension.",
+      "narr2": "Requested array extent in the indicated dimension.",
+      "name": "Diagnostic array label printed on allocation/deallocation failure."
+    }
+  },
+  "source/libbsam/module_alloc.f90::allocdouble3d": {
+    "purpose": "Allocate the declared array shape with STAT checking; on failure print its label, pause and stop. Element values are not initialized.",
+    "arguments": {
+      "arr": "Destination array storage to allocate or deallocate; values are not initialized.",
+      "narr1": "Requested array extent in the indicated dimension.",
+      "narr2": "Requested array extent in the indicated dimension.",
+      "narr3": "Requested array extent in the indicated dimension.",
+      "name": "Diagnostic array label printed on allocation/deallocation failure."
+    }
+  },
+  "source/libbsam/module_alloc.f90::deallocdouble1d": {
+    "purpose": "Deallocate the declared array storage with STAT checking; on failure print its label, pause and stop. This is not an idempotent free operation on arbitrary unallocated storage.",
+    "arguments": {
+      "arr": "Destination array storage to allocate or deallocate; values are not initialized.",
+      "name": "Diagnostic array label printed on allocation/deallocation failure."
+    }
+  },
+  "source/libbsam/module_alloc.f90::dearraydouble1d": {
+    "purpose": "Deallocate the declared array storage with STAT checking; on failure print its label, pause and stop. This is not an idempotent free operation on arbitrary unallocated storage.",
+    "arguments": {
+      "arr": "Destination array storage to allocate or deallocate; values are not initialized.",
+      "name": "Diagnostic array label printed on allocation/deallocation failure."
+    }
+  },
+  "source/libbsam/module_alloc.f90::deallocinteger1d": {
+    "purpose": "Deallocate the declared array storage with STAT checking; on failure print its label, pause and stop. This is not an idempotent free operation on arbitrary unallocated storage.",
+    "arguments": {
+      "arr": "Destination array storage to allocate or deallocate; values are not initialized.",
+      "name": "Diagnostic array label printed on allocation/deallocation failure."
+    }
+  },
+  "source/libbsam/module_alloc.f90::dearrayinteger1d": {
+    "purpose": "Deallocate the declared array storage with STAT checking; on failure print its label, pause and stop. This is not an idempotent free operation on arbitrary unallocated storage.",
+    "arguments": {
+      "arr": "Destination array storage to allocate or deallocate; values are not initialized.",
+      "name": "Diagnostic array label printed on allocation/deallocation failure."
+    }
+  },
+  "source/libbsam/module_alloc.f90::dealloccharact1d": {
+    "purpose": "Deallocate the declared array storage with STAT checking; on failure print its label, pause and stop. This is not an idempotent free operation on arbitrary unallocated storage.",
+    "arguments": {
+      "arr": "Destination array storage to allocate or deallocate; values are not initialized.",
+      "name": "Diagnostic array label printed on allocation/deallocation failure."
+    }
+  },
+  "source/libbsam/module_alloc.f90::dealloclogical1d": {
+    "purpose": "Deallocate the declared array storage with STAT checking; on failure print its label, pause and stop. This is not an idempotent free operation on arbitrary unallocated storage.",
+    "arguments": {
+      "arr": "Destination array storage to allocate or deallocate; values are not initialized.",
+      "name": "Diagnostic array label printed on allocation/deallocation failure."
+    }
+  },
+  "source/libbsam/module_alloc.f90::deallocpointer1d": {
+    "purpose": "Deallocate the declared array storage with STAT checking; on failure print its label, pause and stop. This is not an idempotent free operation on arbitrary unallocated storage.",
+    "arguments": {
+      "arr": "Destination array storage to allocate or deallocate; values are not initialized.",
+      "name": "Diagnostic array label printed on allocation/deallocation failure."
+    }
+  },
+  "source/libbsam/module_alloc.f90::deallocdouble2d": {
+    "purpose": "Deallocate the declared array storage with STAT checking; on failure print its label, pause and stop. This is not an idempotent free operation on arbitrary unallocated storage.",
+    "arguments": {
+      "arr": "Destination array storage to allocate or deallocate; values are not initialized.",
+      "name": "Diagnostic array label printed on allocation/deallocation failure."
+    }
+  },
+  "source/libbsam/module_alloc.f90::dearraydouble2d": {
+    "purpose": "Deallocate the declared array storage with STAT checking; on failure print its label, pause and stop. This is not an idempotent free operation on arbitrary unallocated storage.",
+    "arguments": {
+      "arr": "Destination array storage to allocate or deallocate; values are not initialized.",
+      "name": "Diagnostic array label printed on allocation/deallocation failure."
+    }
+  },
+  "source/libbsam/module_alloc.f90::deallocinteger2d": {
+    "purpose": "Deallocate the declared array storage with STAT checking; on failure print its label, pause and stop. This is not an idempotent free operation on arbitrary unallocated storage.",
+    "arguments": {
+      "arr": "Destination array storage to allocate or deallocate; values are not initialized.",
+      "name": "Diagnostic array label printed on allocation/deallocation failure."
+    }
+  },
+  "source/libbsam/module_alloc.f90::dealloccharact2d": {
+    "purpose": "Deallocate the declared array storage with STAT checking; on failure print its label, pause and stop. This is not an idempotent free operation on arbitrary unallocated storage.",
+    "arguments": {
+      "arr": "Destination array storage to allocate or deallocate; values are not initialized.",
+      "name": "Diagnostic array label printed on allocation/deallocation failure."
+    }
+  },
+  "source/libbsam/module_alloc.f90::deallocdouble3d": {
+    "purpose": "Deallocate the declared array storage with STAT checking; on failure print its label, pause and stop. This is not an idempotent free operation on arbitrary unallocated storage.",
+    "arguments": {
+      "arr": "Destination array storage to allocate or deallocate; values are not initialized.",
+      "name": "Diagnostic array label printed on allocation/deallocation failure."
+    }
+  },
+  "source/libbsam/mpi_util.f90::mpi_util_start": {
+    "purpose": "In USE_MPI builds initialize MPI with THREAD_FUNNELED and set the current rank; without MPI this is a no-op and rank is the module constant 0.",
+    "arguments": {
+      "debug": "Optional logical whose PRESENCE triggers rank diagnostics in MPI builds, regardless of its true/false value."
+    }
+  },
+  "source/libbsam/mpi_util.f90::mpi_util_stop": {
+    "purpose": "Finalize MPI in USE_MPI builds; no-op in the serial fallback.",
+    "arguments": {}
+  },
+  "source/libbsam/mpi_util.f90::root_rank_complete": {
+    "purpose": "MPI barrier followed by broadcasting a zero completion status from rank 0; collective participation must match other ranks despite the root-only wording of its comment. Serial fallback is a no-op.",
+    "arguments": {}
+  },
+  "source/libbsam/mpi_util.f90::mpi_sync": {
+    "purpose": "Enter an MPI_COMM_WORLD barrier, requiring matching participation across ranks; no-op without MPI.",
+    "arguments": {}
+  },
+  "source/libbsam/mpi_util.f90::mpi_bcast_int": {
+    "purpose": "Broadcast integer storage from rank 0 over MPI_COMM_WORLD; all ranks call it. Serial fallback leaves storage unchanged.",
+    "arguments": {
+      "in_value": "Root source scalar or first element of contiguous storage; non-root storage receives values.",
+      "n_items": "Optional number of contiguous elements, default 1. Actual storage must contain that many elements despite scalar dummy declaration."
+    }
+  },
+  "source/libbsam/mpi_util.f90::mpi_bcast_real": {
+    "purpose": "Broadcast default-real storage from rank 0 over MPI_COMM_WORLD; all ranks call it. Serial fallback leaves storage unchanged.",
+    "arguments": {
+      "in_value": "Root source scalar or first element of contiguous storage; non-root storage receives values.",
+      "n_items": "Optional number of contiguous elements, default 1. Actual storage must contain that many elements despite scalar dummy declaration."
+    }
+  },
+  "source/libbsam/mpi_util.f90::mpi_bcast_double": {
+    "purpose": "Broadcast real(8) storage from rank 0 over MPI_COMM_WORLD; all ranks call it. Serial fallback leaves storage unchanged.",
+    "arguments": {
+      "in_value": "Root source scalar or first element of contiguous storage; non-root storage receives values.",
+      "n_items": "Optional number of contiguous elements, default 1. Actual storage must contain that many elements despite scalar dummy declaration."
+    }
+  },
+  "source/libbsam/mpi_util.f90::mpi_bcast_bool": {
+    "purpose": "Broadcast logical storage from rank 0 over MPI_COMM_WORLD; all ranks call it. Serial fallback leaves storage unchanged.",
+    "arguments": {
+      "in_value": "Root source scalar or first element of contiguous storage; non-root storage receives values.",
+      "n_items": "Optional number of contiguous elements, default 1. Actual storage must contain that many elements despite scalar dummy declaration."
+    }
+  },
+  "source/libbsam/mpi_util.f90::mpi_bcast_char": {
+    "purpose": "Broadcast all characters of a fixed-length character value from rank 0; serial fallback leaves it unchanged.",
+    "arguments": {
+      "in_value": "Character source/receive storage; MPI count is len(in_value), so ranks must agree on the buffer contract."
+    }
+  },
+  "source/libbsam/pligcoe_bsam.f90::jc_ref_pangle": {
+    "purpose": "Interpolate three directional fracture energies between angular bounds using cosine-squared/sine-squared weights of the normalized angle.",
+    "arguments": {
+      "p_angle": "Physical angle in the same units as theta_bnds.",
+      "jc_ref_bnds": "3x 2 array of directional energy values at lower/upper angles.",
+      "theta_bnds": "Two angle bounds; must have nonzero difference.",
+      "jc_ref": "Returned three interpolated directional energies."
+    }
+  },
+  "source/libbsam/pligcoe_bsam.f90::upd_tlaw_no": {
+    "purpose": "Choose an element-persisted traction-law number if nonzero, otherwise use the supplied current number.",
+    "arguments": {
+      "tlaw_no": "Default/current integer law number.",
+      "tlaw_no_iuse": "Returned selected integer law number.",
+      "tlaw_no_el": "Element-stored real law number, converted to integer for selection."
+    }
+  },
+  "source/libbsam/pligcoe_bsam.f90::upd_tlaw_no_intp": {
+    "purpose": "Freeze an element traction-law number when any integration-point damage first changes from zero to positive and the stored law number is still zero.",
+    "arguments": {
+      "dstat": "Current integration-point damage array.",
+      "dstat_old": "Previous damage array.",
+      "nsvars": "Length of both damage arrays.",
+      "tlaw_no": "Current law number to store.",
+      "tlaw_el": "In/out element-stored law number as real."
+    }
+  },
+  "source/libbsam/pligcoe_bsam.f90::sel_ind_d0_d_i": {
+    "purpose": "Locate the cohesive-law reference interval whose cumulative damage bounds contain the trial coordinate.",
+    "arguments": {
+      "d_cumsum": "Ordered cumulative damage-reference coordinates.",
+      "ntpoints": "Reference point count.",
+      "d_i": "Trial/current damage coordinate.",
+      "ind_d_ref": "Returned index of the lower segment reference."
+    }
+  },
+  "source/libbsam/pligcoe_bsam.f90::initialize_vector": {
+    "purpose": "Fill the supplied 1-dimensional double-precision real array with zeros; storage is supplied by caller.",
+    "arguments": {
+      "a": "Output double-precision real array whose entries are all set to zero.",
+      "ni": "First dimension extent."
+    }
+  },
+  "source/libbsam/pligcoe_bsam.f90::initialize_vector_int": {
+    "purpose": "Fill the supplied 1-dimensional integer array with zeros; storage is supplied by caller.",
+    "arguments": {
+      "a": "Output integer array whose entries are all set to zero.",
+      "ni": "First dimension extent."
+    }
+  },
+  "source/libbsam/pligcoe_bsam.f90::initialize_matrix": {
+    "purpose": "Fill the supplied 2-dimensional double-precision real array with zeros; storage is supplied by caller.",
+    "arguments": {
+      "a": "Output double-precision real array whose entries are all set to zero.",
+      "ni": "First dimension extent.",
+      "nj": "Second dimension extent."
+    }
+  },
+  "source/libbsam/pligcoe_bsam.f90::initialize_matrix_3d": {
+    "purpose": "Fill the supplied 3-dimensional double-precision real array with zeros; storage is supplied by caller.",
+    "arguments": {
+      "a": "Output double-precision real array whose entries are all set to zero.",
+      "ni": "First dimension extent.",
+      "nj": "Second dimension extent.",
+      "nk": "Third dimension extent."
+    }
+  },
+  "source/libbsam/pligcoe_bsam.f90::matrix_mul": {
+    "purpose": "Form dense matrix product C=A*B with explicit loops, overwriting output.",
+    "arguments": {
+      "a": "Left matrix, shape(l,m).",
+      "b": "Right matrix, shape(m,n).",
+      "c": "Output product, shape(l,n).",
+      "l": "Output row count.",
+      "m": "Contracted dimension.",
+      "n": "Output column count."
+    }
+  },
+  "source/libbsam/pligcoe_bsam.f90::matrix_vect_mul": {
+    "purpose": "Form dense matrix-vector product C=A*B with explicit loops, overwriting output.",
+    "arguments": {
+      "a": "Matrix, shape(l,m).",
+      "b": "Input vector, lengthm.",
+      "c": "Output vector, lengthl.",
+      "l": "Matrix/output row count.",
+      "m": "Matrix column/input vector count."
+    }
+  },
+  "source/libbsam/pligcoe_bsam.f90::sdvini": {
+    "purpose": "Retained external-material initialization adapter: sets statev(3)=0 then attempts thickness-map setup. External table and part-information calls are commented, so this is not an operational independent BSAM initializer.",
+    "arguments": {
+      "statev": "External solution-dependent state array; slot 3 receives thickness-related state.",
+      "coords": "External material-point coordinates, retained callback input.",
+      "nstatv": "State array length, must allow slot 3.",
+      "ncrds": "Coordinate array length.",
+      "noel": "Element label intended for external part lookup.",
+      "npt": "Integration-point label retained by callback.",
+      "layer": "Layer label retained by callback.",
+      "kspt": "Section-point label retained by callback."
+    }
+  },
+  "source/libbsam/pligcoe_bsam.f90::umat": {
+    "purpose": "Retained cohesive UMAT-style adapter. Its external table hooks and original tangent call are not fully compatible with the later BSAM helper adaptations; use current BSAM FAI_CRT dispatch rather than treating this as a validated standalone external API.",
+    "arguments": {
+      "tau": "Output cohesive traction vector.",
+      "statev": "Damage/history state; slot 2  is scalar damage, slots 3/4 support thickness mapping.",
+      "ddsdde": "Output cohesive numerical tangent.",
+      "sse": "Retained external-material callback argument; not read or assigned in the shown adapter body.",
+      "spd": "Retained external-material callback argument; not read or assigned in the shown adapter body.",
+      "scd": "Retained external-material callback argument; not read or assigned in the shown adapter body.",
+      "rpl": "Retained external-material callback argument; not read or assigned in the shown adapter body.",
+      "ddsddt": "Retained external-material callback argument; not read or assigned in the shown adapter body.",
+      "drplde": "Retained external-material callback argument; not read or assigned in the shown adapter body.",
+      "drpldt": "Retained external-material callback argument; not read or assigned in the shown adapter body.",
+      "stran": "Beginning generalized strain/jump-over-length vector.",
+      "dstran": "Increment of that vector.",
+      "time": "Retained external-material callback argument; not read or assigned in the shown adapter body.",
+      "dtime": "Pseudo-time increment for damage relaxation.",
+      "temp": "Retained external-material callback argument; not read or assigned in the shown adapter body.",
+      "dtemp": "Retained external-material callback argument; not read or assigned in the shown adapter body.",
+      "predef": "Retained external-material callback argument; not read or assigned in the shown adapter body.",
+      "dpred": "Retained external-material callback argument; not read or assigned in the shown adapter body.",
+      "cmname": "Retained external-material callback argument; not read or assigned in the shown adapter body.",
+      "ndi": "Retained external-material callback argument; not read or assigned in the shown adapter body.",
+      "nshr": "Retained external-material callback argument; not read or assigned in the shown adapter body.",
+      "ntens": "Number of traction/jump components.",
+      "nstatv": "State-array length.",
+      "props": "For 7properties:(GIc,GIIc,sigc,tauc,KI,etaBK,initial damage); for 2properties:(etaBK,initial damage) plus external law tables.",
+      "nprops": "Property array length, controls 2- or 7-value branch.",
+      "coords": "Retained external-material callback argument; not read or assigned in the shown adapter body.",
+      "drot": "Retained external-material callback argument; not read or assigned in the shown adapter body.",
+      "pnewdt": "Retained external-material callback argument; not read or assigned in the shown adapter body.",
+      "celent": "Characteristic length multiplying(stran+dstran) into displacement jump.",
+      "dfgrd0": "Retained external-material callback argument; not read or assigned in the shown adapter body.",
+      "dfgrd1": "Retained external-material callback argument; not read or assigned in the shown adapter body.",
+      "noel": "Element label used by helper diagnostics.",
+      "npt": "Retained external-material callback argument; not read or assigned in the shown adapter body.",
+      "layer": "Retained external-material callback argument; not read or assigned in the shown adapter body.",
+      "kspt": "Retained external-material callback argument; not read or assigned in the shown adapter body.",
+      "kstep": "Retained external-material callback argument; not read or assigned in the shown adapter body.",
+      "kinc": "Increment index;1 initializes stored damage."
+    }
+  },
+  "source/libbsam/dbrent.f90::mov3": {
+    "purpose": "Copy three double-precision scalars simultaneously for the derivative-Brent search bookkeeping.",
+    "arguments": {
+      "a": "First output assignedd.",
+      "b": "Second output assignede.",
+      "c": "Third output assignedf.",
+      "d": "First source scalar.",
+      "e": "Second source scalar.",
+      "f": "Third source scalar."
+    }
+  },
+  "source/libbsam/nrutil.f90::swap_dm": {
+    "purpose": "Swap two conformable double-precision matrices using a temporary copy sized from the first operand.",
+    "arguments": {
+      "a": "First matrix, overwritten by second.",
+      "b": "Second matrix, overwritten by first."
+    }
+  },
+  "source/libbsam/minvrt.f90::tri_solve": {
+    "purpose": "Attempt in-place tridiagonal elimination/back-substitution. The implementation truncates each elimination multiplier with INT(a(i+1)/d(i)), and reads d/b despite INTENT(OUT), so it is not a reliable general tridiagonal solver as written.",
+    "arguments": {
+      "a": "Lower-diagonal storage; elementa(i+1) is used for rowi+1.",
+      "d": "Incoming main diagonal, overwritten during elimination despite output-only declaration.",
+      "c": "Upper-diagonal storage, withc(i) above the diagonal.",
+      "b": "Incoming right-hand side, overwritten by solution despite output-only declaration."
+    }
+  },
+  "source/libbsam/module3.f90::ibn_boundary_deallocate": {
+    "purpose": "Release allocated initial-jump and penetration-status arrays for one boundary, with allocation checks.",
+    "arguments": {
+      "boundary_id": "Boundary collection ID whose delta 0/penetrate_status arrays are freed."
+    }
+  },
+  "source/libbsam/connect_m2.f90::ibn_pen_deall": {
+    "purpose": "Release a boundary penalty system: sparse matrices, constitutive/material/coordinate arrays and conditionally allocated interface damage/fatigue histories.",
+    "arguments": {
+      "boundary_id": "Boundary collection ID owning the penalty system storage."
+    }
+  },
+  "source/libbsam/ibn_mkrs.f90::ibn_mkrs": {
+    "purpose": "Offset existing boundary function row markers by first_function-1 and set the trailing marker to total equation count.",
+    "arguments": {
+      "boundary_id": "Boundary owning the existing marker array.",
+      "first_function": "First global function/equation offset.",
+      "nequations": "Total global equations stored as the final marker."
+    }
+  },
+  "source/libbsam/ibn_load.f90::temperature_increment": {
+    "purpose": "Accumulate type 5 temperature boundary increments and assign the resulting uniform temperature to every node in the participating clusters.",
+    "arguments": {
+      "boundary_id": "Boundary collection ID.",
+      "reset": "If true, reset current scalar to previous temperature before adding the increment for each temperature condition.",
+      "nodal_temperature_prev": "Previously committed uniform temperature.",
+      "nodal_temperature_current": "In/out accumulated current uniform temperature.",
+      "ldstage": "Load-stage argument retained in signature; not used in shown body.",
+      "stage_step_load_increment": "Load increment multiplying each active type 5 boundary value."
+    }
+  },
+  "source/libbsam/crk_restart.f90::crk_restart": {
+    "purpose": "Load an out_key_step.crk restart file through the crack library and reconstruct nodal distance/zone and element normal data for type 101 definitions; set next crack output counter.",
+    "arguments": {
+      "type60begin": "Restart step/counter selecting the .crk filename and setting icr=counter+1."
+    }
+  },
+  "source/libbsam/clusterd.f90::cluster_i": {
+    "purpose": "With MPI, configure and execute selected phases of the MKL distributed sparse direct solver on root with matching non-root participation; serial fallback is an empty routine and does not produce a solution.",
+    "arguments": {
+      "n_eqn": "Number of equations, square matrix dimension.",
+      "n_coeffs": "Number of stored matrix coefficients.",
+      "ia": "Compressed-row offsets.",
+      "ja": "Column indices of stored matrix entries.",
+      "b": "Right-hand side storage for n_eqn*n_rhs values.",
+      "a": "Stored sparse matrix coefficients.",
+      "x": "Returned solution storage for n_eqn*n_rhs values in MPI implementation.",
+      "n_rhs": "Number of right-hand sides.",
+      "cluster_control": "Four integer phase/control flags interpreted by the MPI implementation."
+    }
+  },
+  "source/libbsam/clusterd.f90::non_root_cluster_i": {
+    "purpose": "Participate in a matching root-directed cluster sparse solver phase in MPI builds; empty serial fallback performs no solve.",
+    "arguments": {
+      "cluster_control": "Four integer flags communicating the selected solver phases."
+    }
+  },
+  "source/libbsam/clusterd.f90::non_root_solve_loop": {
+    "purpose": "Wait/participate in root-directed MPI cluster-solver work until completion; serial fallback is empty.",
+    "arguments": {}
+  },
+  "source/libbsam/sprmat.f90::sparse_mult_omp": {
+    "purpose": "Construct sparse product Ce=A*B using OpenMP row passes and sorted columns. Numeric workspace SVAL_private is declared INTEGER and receives double products, truncating fractional values before output; this implementation is not a reliable general real sparse product.",
+    "arguments": {
+      "ce": "Allocated result compressed-row sparse matrix.",
+      "a": "Left sparse factor.",
+      "b": "Right sparse factor; A column count must equal B row count."
+    }
+  },
+  "source/libbsam/ibn_penalty_interface.f90::special_mult_penalty_omp": {
+    "purpose": "Assemble the boundary penalty tangent into an existing sparse row structure using ACC transpose, normal/component mappings, quadrature weights and per-point cohesive tangents in parallel.",
+    "arguments": {
+      "boundary_id": "Boundary owning ACC, Pnor, PP and output Pmat sparse matrices.",
+      "t_d_storage": "12-by-point packed data: first 3 entries are tractions, remaining 9 contain point tangent components.",
+      "int_points": "Number of integration points, second extent of packed storage."
+    }
+  },
+  "source/libbsam/connect_m2_vtms.f90::connect_m2_vtms_omp": {
+    "purpose": "Build VTMS master/slave surface connection operators, integration data and boundary penalty-system matrices using parallel point searches and matrix assembly.",
+    "arguments": {
+      "boundary_id": "Boundary owning accumulated connection/penalty storage.",
+      "connection": "Master/slave cluster/set and connection-control record.",
+      "type60": "Legacy run/process flag retained in signature; not referenced in shown OpenMP body."
+    }
+  },
+  "source/libbsam/ibn_rc1.f90::ibn_rc1": {
+    "purpose": "Read or write step-named direct-access binary solution and sparsified pressure records; iflag 3 returns without file I/O.",
+    "arguments": {
+      "boundary_id": "Boundary ID contributing its name when multiple boundaries exist.",
+      "step_id": "Step counter embedded in filename.",
+      "iflag": "0 reads checkpoint;3 returns; other values write checkpoint.",
+      "nuw": "Number of equation entries available in solution/pressure buffers.",
+      "dnod": "Solution/displacement buffer with at least NUW entries despite dummy shape(1).",
+      "pressure": "Pressure buffer with at least NUW entries; write records only entries above 1e-12 magnitude.",
+      "unit": "Optional Fortran I/O unit, default 20; direct record length is 8."
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "validated_on": "2026-12-03",
+  "markdown_files": 367,
+  "local_links_checked": 4399,
+  "source_files": 318,
+  "procedure_definitions": 1607,
+  "fortran_interface_declarations": 29,
+  "argument_occurrences": 5328,
+  "unresolved_argument_declarations": 113,
+  "description_evidence": {
+    "curated from implementation": 766,
+    "source comment": 818,
+    "inferred": 23
+  },
+  "classifications": {
+    "BSAM-specific SHEFF interoperability source": 25,
+    "active solver/library source": 141,
+    "test/support source": 11,
+    "legacy: excluded by top-level libbsam CMake glob": 139,
+    "conditional compiler compatibility source": 1,
+    "license administration utility": 1
+  },
+  "parser_audit_files": 22,
+  "files_with_extraction_notes": 14,
+  "errors": [],
+  "independent_fortran_audit": {
+    "audit": "Independent Fortran statement grammar versus generated source catalogue",
+    "grammar_definitions": 1138,
+    "catalogued_definitions": 1138,
+    "missing": [],
+    "extra": []
+  },
+  "elastic_cube_checks_passed": 11,
+  "elastic_cube_input_sha256": "10c39639b021f3cb1c85db75dba15f1f7563dbfae48dca477576f41d111da8da",
+  "sharing": {
+    "repository": "uta-dasp/bsam-api-docs",
+    "visibility": "private",
+    "pages_enabled": false,
+    "site_build": "strict local MkDocs build passed; manual artifact build only"
+  }
+}

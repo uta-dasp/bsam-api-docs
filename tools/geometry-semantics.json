@@ -1,0 +1,136 @@
+{
+  "allocategroup": {
+    "purpose": "Allocate cluster node/element/selection/section storage, fixed label lookups through 999999, and initial result vectors; reset geometry counts and interpolation tolerances. This initializes storage but does not create mesh records or establish connectivity.",
+    "arguments": {
+      "group": "Finite-element group to initialize; pointer components are allocated and counters/defaults are changed.",
+      "nnodes": "Capacity for actual and generated node records; independent of the maximum node label.",
+      "nelems": "Capacity for actual and generated element records; independent of the maximum element label.",
+      "nsel": "Capacity/declared count of numbered selections, used by selection-to-DOF mapping.",
+      "nsect": "Capacity for layered section definitions."
+    }
+  },
+  "allocatenode": {
+    "purpose": "Allocate nodal coordinate, DOF, load, displacement, and stress/strain storage and initialize its state. The current implementation allocates field(10) and then nullifies its pointer, so arbitrary field use needs a separate validated allocation path.",
+    "arguments": {
+      "node": "Node record whose pointer arrays and initial state are created.",
+      "ndof": "Number of nodal translational DOFs; also sizes coordinate, loads, displacement and boundary arrays (normally 3).",
+      "nstr": "Number of stress/strain components to allocate (normally 6 for a 3D symmetric tensor).",
+      "twin": "Optional logical copied to local alltwin, default true; this local flag has no subsequent effect in this routine's shown body."
+    }
+  },
+  "allocateselection": {
+    "purpose": "Initialize an empty node-based numbered selection: zero its ID, membership count/capacity, named-set count and list sorting flag. It does not populate a selection or assign IDs to named node sets.",
+    "arguments": {"selection": "Selection record reset to its empty initial state."}
+  },
+  "allocateexclusion": {
+    "purpose": "Allocate a linked-list exclusion entry with BOX/INSIDE defaults, zero coordinates/distance and a null next pointer.",
+    "arguments": {"exclusion": "Pointer receiving a newly allocated exclusion entry; caller owns its lifetime."}
+  },
+  "allocatesection": {
+    "purpose": "Initialize a layered section and allocate per-layer material IDs and thickness entries; constant flag defaults false. Numerical layer values are assigned later by the section reader.",
+    "arguments": {
+      "section": "Section record to initialize.",
+      "nlayers": "Positive number of layers, setting the material/thickness array lengths.",
+      "direction": "Element thickness/stacking direction code stored on the section; current input reader supplies 3."
+    }
+  },
+  "fe_copygroup": {
+    "purpose": "Assign group2=group1 using intrinsic derived-type assignment. Pointer components retain pointer association to the same targets; this is not an independent deep copy of the mesh.",
+    "arguments": {
+      "group1": "Source finite-element group; its associated pointer targets are shared by the copied record.",
+      "group2": "Destination group record overwritten by assignment."
+    }
+  },
+  "fe_read_inputfile": {
+    "purpose": "Read the cluster FE command stream into group, including mesh records, sets, optional names/laws, transforms and crack-region controls; then assign preliminary DOF/equation sizes.",
+    "arguments": {
+      "cl_id": "Current 1-based cluster index used in parser diagnostics and mesh context.",
+      "iunit": "Already opened Fortran input file unit positioned at the cluster mesh commands.",
+      "group": "Finite-element group populated/mutated by the mesh reader.",
+      "orient_flag": "Optional logical receiving whether element-based orientation was specified; normal driver supplies it. Some downstream use is unguarded, so OPTIONAL is not proof omission is safe.",
+      "cluster_name": "Optional character value updated by *NAME; normal driver supplies storage. It is metadata for hierarchical references, not a file path.",
+      "cl_const": "Optional integer updated by *CONSTITUTIVE to identify the cluster's bulk constitutive definition; normal driver supplies it."
+    }
+  },
+  "fe_createtopology": {
+    "purpose": "Build node-to-element adjacency, unique segments/facets, their incidence lists, and connected surface records from an already resolved mesh. The implementation uses fixed hexahedral-sized work arrays and four-node facet assumptions; do not infer generic support for every tetrahedral/high-order element.",
+    "arguments": {"group": "Resolved FE group whose topology arrays/lists are allocated and populated; element inodes must already be valid."}
+  },
+  "make_surface": {
+    "purpose": "Recursively traverse neighboring facets through shared segments, assigning an existing surface ID to previously unassigned facets on other elements. Private helper of fe_topology.",
+    "arguments": {
+      "group": "Group supplying facet/segment incidence data.",
+      "facet": "Current facet from which neighboring facets are visited.",
+      "surf_id": "Surface identifier assigned to reached eligible facets."
+    }
+  },
+  "fe_flatten": {
+    "purpose": "Set z coordinates on two preidentified opposing mesh surfaces to 0 and thick, returning the surface chosen as z=0. Uses eight-node element/four-node facet conventions; independent of the parsed but unwired *TRANSFORM,FLATTEN input parameter.",
+    "arguments": {
+      "group": "Mesh group with populated topology/surfaces; its nodes' third coordinates are changed.",
+      "isurf1": "Index of first opposing surface in group%surfaces.",
+      "isurf2": "Index of second opposing surface in group%surfaces.",
+      "thick": "Target separation in model length units, assigned as the nonzero surface's z coordinate.",
+      "zerosurf": "Output surface index selected as the lower/zero surface using the first facet's element geometry."
+    }
+  },
+  "fe_solve2": {
+    "purpose": "Standalone FE-group PARDISO driver: copies group%stiff CSR storage and group%loads, performs symbolic/numeric/solve phases, writes group%disps, and releases solver memory. This testing-oriented helper is not the production IBN_DIS/root_solvers analysis driver.",
+    "arguments": {"group": "Group holding an assembled stiffness matrix and compatible load/displacement arrays; disps is overwritten with the linear solution."}
+  },
+  "fe_cfv_damage_element": {
+    "purpose": "Dispatch CFV-based damage/history update to the implementation for elem%etype. Supported cases are C3D8, Y3D8, X3D8, C3D4 and C3D10; LC3D8 is not listed in this dispatch.",
+    "arguments": {
+      "elem": "Working element whose integration-point damage/history may be changed.",
+      "output_id": "Index of output configuration supplying damage/fiber settings in element implementations.",
+      "fe_cfv_out": "Index of the CFV output/statistics record used for critical-volume thresholds; not a Boolean output flag."
+    }
+  },
+  "fe_element_results": {
+    "purpose": "Dispatch displacement-to-strain/stress evaluation to the implementation selected by elem%etype, using the given bulk constitutive ID, thermal increment and coordinate-system mode. Result fields are updated on the element.",
+    "arguments": {
+      "boundary_id": "Current boundary value problem index, forwarded to element types that consume boundary state.",
+      "elem": "Element whose stress/strain result fields are evaluated.",
+      "constit_id": "Integer index of the cluster's constitutive law, distinct from a material ID.",
+      "temp": "Thermal change/state parameter forwarded to the selected element constitutive calculation; units must match material thermal expansion data.",
+      "disps": "DOF-indexed displacement values, with model length units; actual required extent follows the group's current DOF mapping.",
+      "ksyst": "Coordinate-system/result mode forwarded to supporting element routines; inspect the selected element implementation for exact code meanings."
+    }
+  },
+  "fe_build_element_results": {
+    "purpose": "Loop over a group's elements: with Failure_calc false evaluate stresses/strains; with it true evaluate element failure measures. The loop uses OpenMP and mutates element result fields.",
+    "arguments": {
+      "boundary_id": "Boundary problem index forwarded to element calculations.",
+      "group": "Group supplying its elements and DOF-indexed displacements.",
+      "constit_id": "Constitutive-definition index used across the group's elements.",
+      "temp": "Thermal parameter passed to constitutive/result evaluation.",
+      "ksyst": "Coordinate-system/result mode passed to the stress/strain branch.",
+      "failure_calc": "False selects fe_element_results; true selects fe_element_failure_calc."
+    }
+  },
+  "fe_findnset": {
+    "purpose": "Search the linked list of named node sets case-insensitively and return its pointer, plus optional stored ID. The ID comes from nset%id and can represent a numbered selection mapping; do not assume list position.",
+    "arguments": {
+      "group": "Group whose linked node-set list is searched.",
+      "label": "Node-set name, compared in uppercase with the stored label.",
+      "nset": "Pointer to matching entry, null if traversal finds no match.",
+      "setid": "Optional output initialized to zero and changed to the matched nset%id; ID must have been established by a valid selection mapping."
+    }
+  },
+  "fe_findelset": {
+    "purpose": "Search a group's linked element-set list case-insensitively and return its pointer, optionally the stored element-set ID.",
+    "arguments": {
+      "group": "Group whose element-set list is searched.",
+      "label": "Element-set name to resolve.",
+      "elset": "Pointer to matching element set, null if no match exists.",
+      "setid": "Optional output for the matched stored elset%id, initialized to zero."
+    }
+  },
+  "connection_search_setup": {
+    "purpose": "Pack participating cluster counts, coordinates and element connectivities into C-interoperable arrays, optionally adding current displacements, and create a SHEFF connection-state handle.",
+    "arguments": {
+      "boundary_id": "Boundary problem whose selected clusters and defcoord flag determine the packed search mesh.",
+      "connection_state": "Output C_PTR opaque SHEFF connection-state handle; manage it with the matching SHEFF lifecycle API, not a Fortran derived-type cast."
+    }
+  }
+}
