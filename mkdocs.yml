@@ -1,5 +1,9 @@
 site_name: BSAM Reference
 site_description: Structural analysis solver input, implementation and physics reference.
+site_url: https://uta-dasp.github.io/bsam-api-docs/
+repo_url: https://github.com/uta-dasp/bsam-api-docs
+repo_name: uta-dasp/bsam-api-docs
+edit_uri: ""
 docs_dir: .site-source
 site_dir: .site
 use_directory_urls: true
@@ -92,5 +96,5 @@ nav:
       - Example validation: docs/appendices/example-validation.md
   - Maintaining:
       - Contributions: CONTRIBUTING.md
-      - Private hosting: HOSTING.md
+      - Hosting and sharing: HOSTING.md
       - Attribution: NOTICE.md

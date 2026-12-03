@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import re
 from collections import Counter
 from pathlib import Path
@@ -34,7 +35,11 @@ def main():
     args=ap.parse_args()
     root=Path(__file__).resolve().parents[1]
     generated={'.git','.site','.site-source','.venv','venv','__pycache__'}
-    pages=sorted(p for p in root.rglob('*.md') if not generated.intersection(p.relative_to(root).parts))
+    pages=[]
+    for directory, subdirectories, filenames in os.walk(root):
+        subdirectories[:]=sorted(name for name in subdirectories if name not in generated)
+        pages.extend(Path(directory)/name for name in filenames if name.lower().endswith('.md'))
+    pages.sort()
     errors=[];links=0
     page_text={p:p.read_text(encoding='utf-8-sig') for p in pages}
     page_anchors={p:anchors(t) for p,t in page_text.items()}

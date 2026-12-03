@@ -48,8 +48,11 @@ def stage() -> int:
         else:
             shutil.copyfile(source, target)
     shutil.copytree(ROOT / "site_assets", expected / "assets", dirs_exist_ok=True)
-    # Crawlers are discouraged, while real access control remains with the host.
-    (expected / "robots.txt").write_text("User-agent: *\nDisallow: /\n", encoding="utf-8")
+    (expected / "robots.txt").write_text(
+        "User-agent: *\nAllow: /\n"
+        "Sitemap: https://uta-dasp.github.io/bsam-api-docs/sitemap.xml\n",
+        encoding="utf-8",
+    )
     return len(sources)
 
 

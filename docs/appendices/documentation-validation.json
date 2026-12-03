@@ -1,7 +1,7 @@
 {
   "validated_on": "2026-12-03",
   "markdown_files": 367,
-  "local_links_checked": 4399,
+  "local_links_checked": 4400,
   "source_files": 318,
   "procedure_definitions": 1607,
   "fortran_interface_declarations": 29,
@@ -34,8 +34,9 @@
   "elastic_cube_input_sha256": "10c39639b021f3cb1c85db75dba15f1f7563dbfae48dca477576f41d111da8da",
   "sharing": {
     "repository": "uta-dasp/bsam-api-docs",
-    "visibility": "private",
-    "pages_enabled": false,
-    "site_build": "strict local MkDocs build passed; manual artifact build only"
+    "visibility": "public",
+    "pages_enabled": true,
+    "site_url": "https://uta-dasp.github.io/bsam-api-docs/",
+    "site_build": "Strict MkDocs build and GitHub Actions Pages deployment"
   }
 }

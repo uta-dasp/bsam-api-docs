@@ -1,22 +1,22 @@
 # Hosting and sharing the BSAM reference
 
-The selected sharing route is the **[private BSAM documentation repository](https://github.com/uta-dasp/bsam-api-docs)**. Colleagues read the Markdown through GitHub after accepting a repository invitation. An optional searchable website can also be built locally from the same Markdown, with navigation, full-text search, code copying and light/dark themes.
+The documentation is published at **[uta-dasp.github.io/bsam-api-docs](https://uta-dasp.github.io/bsam-api-docs/)**. Share this URL with colleagues; the website and [source repository](https://github.com/uta-dasp/bsam-api-docs) are public and require no invitation or sign-in.
 
-## Share the private repository
+## Automatic publication
 
-An administrator can invite colleagues under the repository's **Settings > Collaborators** (or **Collaborators and teams** for an organization). Use GitHub usernames or email addresses and grant read access where the account supports role selection. Personal repositories grant collaborator write access; organization repositories support a distinct Read role. See [personal repository permissions](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/repository-access-and-collaboration/permission-levels-for-a-personal-account-repository) and [organization roles](https://docs.github.com/en/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/repository-roles-for-an-organization). Invited colleagues must accept before private content is visible. Sharing a private repository URL alone does not grant access.
+The workflow in `.github/workflows/docs-build.yml` runs when a commit is pushed to `main`, or when an administrator starts it manually. It validates Markdown links and catalogue records, builds the searchable MkDocs site, uploads the `.site` directory as a GitHub Pages artifact, and deploys it through the `github-pages` environment.
 
-For this repository, open [Manage access and invitations](https://github.com/uta-dasp/bsam-api-docs/settings/access).
+The source is configured in **[Settings > Pages](https://github.com/uta-dasp/bsam-api-docs/settings/pages)** as **GitHub Actions**. The publishing workflow uses read-only repository access during the build and Pages/OIDC write permissions in the deployment job.
 
-GitHub search and the documentation's README and routine index work directly in the repository. No separate website deployment is required for this route.
+To update the published content:
 
-## Private access
+1. Edit the original Markdown, examples, navigation or styling.
+2. Validate and preview locally if needed.
+3. Commit and push the changes to `main`.
+4. Check **[Actions > Publish BSAM documentation](https://github.com/uta-dasp/bsam-api-docs/actions/workflows/docs-build.yml)** for a successful build and deployment.
+5. Share the website URL or a direct page link.
 
-A **private GitHub repository does not automatically make its GitHub Pages website private**. Privately published project sites require an organization using GitHub Enterprise Cloud. Readers must have read access to the source repository. These are GitHub's hosting requirements, not a setting implemented by the static site. See [GitHub's private Pages documentation](https://docs.github.com/en/enterprise-cloud@latest/pages/getting-started-with-github-pages/about-privately-published-github-pages-sites).
-
-The optional GitHub Actions workflow runs **manually only** and builds the site as an artifact. It has no Pages deployment permission or publishing step. It also requires the repository to be private. Private publication should be enabled only after the owner confirms that the repository's Pages visibility is private. A `robots.txt` file discourages indexing but supplies no authentication or access control.
-
-For a personal account or organization without private Pages entitlement, colleagues can still read the Markdown through an invited-collaborator private repository. A separate authenticated host is needed for the rendered website.
+To rebuild without editing, open the workflow above and select **Run workflow** for `main`. A failed validation/build prevents the deployment job from running.
 
 ## Build locally
 
@@ -27,18 +27,18 @@ python -m pip install -r tools/site-requirements.txt
 python tools/build_site.py
 ```
 
-The builder stages the documented content in `.site-source` and writes the deployable static output to `.site`. These generated directories are excluded from Git. Staging converts README links to index-page links without editing the original Markdown. It includes the synthetic example and referenced JSON evidence downloads; it excludes solver source, executables and original manuals.
+The builder stages content in `.site-source` and writes static output to `.site`. Both generated directories are excluded from Git. README links become index-page links in staging; the original Markdown remains suitable for browsing on GitHub. The site includes the synthetic example and referenced JSON evidence downloads.
 
-To preview privately on this computer:
+To preview on this computer:
 
 ```powershell
 python tools/build_site.py --serve
 ```
 
-Then open `http://127.0.0.1:8000`. The preview binds only to the loopback interface.
+Then open `http://127.0.0.1:8000`. The preview binds to the loopback interface.
 
-## Update the site
+## Site configuration
 
-Edit the original Markdown and rebuild. The source-file catalogue and alphabetical index are available through navigation and full-text search, including source pages omitted from the concise sidebar. The build checks Markdown links and generates a browser-local search index; it does not execute BSAM.
+`mkdocs.yml` defines the publication URL, navigation, search and light/dark themes. Styling is in `site_assets/stylesheets/bsam.css`. The site uses pinned [MkDocs](https://www.mkdocs.org/user-guide/configuration/) and [Material for MkDocs](https://squidfunk.github.io/mkdocs-material/) packages. The source-file catalogue and routine index are searchable even when their individual pages are omitted from the concise sidebar.
 
-The styling is in `site_assets/stylesheets/bsam.css` and the navigation in `mkdocs.yml`. The site uses pinned versions of [MkDocs](https://www.mkdocs.org/user-guide/configuration/) and [Material for MkDocs](https://squidfunk.github.io/mkdocs-material/). Deployment configuration and colleague access belong to the hosting account.
+The public site is configured for `https://uta-dasp.github.io/bsam-api-docs/`; update `site_url` and the generated sitemap URL if its host or project path changes. GitHub's [custom-workflow documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages) describes the Pages artifact and deployment requirements.

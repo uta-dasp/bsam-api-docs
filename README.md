@@ -2,7 +2,7 @@
 
 Reference documentation for **BSAM 2.4 / BSAM2020**, the structural analysis solver. This repository documents the solver's input language, physical parameters, executable interface, output files and Fortran/C++ implementation interfaces.
 
-Read and share the documentation in the [private GitHub repository](https://github.com/uta-dasp/bsam-api-docs). Access requires signing into GitHub with an account invited to the repository.
+Read and share the [BSAM documentation website](https://uta-dasp.github.io/bsam-api-docs/). The [GitHub repository](https://github.com/uta-dasp/bsam-api-docs) contains the Markdown and site build configuration. Both are public; readers do not need an invitation or GitHub account.
 
 Prepared 3 December 2026 from the locally available source, manuals and model decks. The source base commit is `9954027f1c325c63d58aeb836e8fec41a4b363af`; file hashes identify the actual inspected contents. This is an independently assembled reference, not an official release manual. Implementation behavior takes precedence over older examples and manual text.
 
@@ -45,6 +45,6 @@ The prose chapters explain the main user interface. The catalogues preserve sign
 
 ## Use this repository on GitHub
 
-All navigation uses relative Markdown links and works in GitHub without a documentation generator. The repository is private; invite colleagues through **Settings > Collaborators > Add people**, then share the repository link. GitHub Pages is not enabled: privately hosted Pages requires an eligible Enterprise Cloud organization, while a private repository alone does not make a Pages website private. See [GitHub's access-control requirements](https://docs.github.com/en/enterprise-cloud@latest/pages/getting-started-with-github-pages/about-privately-published-github-pages-sites).
+All navigation uses relative Markdown links and works in GitHub. Share the [public website](https://uta-dasp.github.io/bsam-api-docs/) for searchable navigation, or link directly to a Markdown page in the repository. Updates pushed to `main` are checked, built and deployed automatically through GitHub Actions. See [hosting and sharing](HOSTING.md) for the build and publication workflow.
 
 No executable, solver source, original manual or full project model is required to read it. [CONTRIBUTING.md](CONTRIBUTING.md) explains validation and regeneration. [NOTICE.md](NOTICE.md) records source attribution and redistribution boundaries.
